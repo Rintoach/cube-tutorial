@@ -18,17 +18,17 @@ FACE_INFO.forEach(f => {
   csNotationGrid.appendChild(div);
 });
 
-// Seven-stage table — title, formula, and a one-line reminder pulled
-// directly from STAGES (the same `desc` shown at the top of each stage
-// card on the main tutorial), so nothing here is authored twice.
+// Seven-stage table — title, formula and a one-line reminder, all from STAGES.
+// `sheetAlg`/`sheetNote` add what you need without the page in front of you:
+// how many times to repeat, and how to hold the cube.
 const csStageBody = document.getElementById('csStageBody');
 STAGES.forEach((data, i) => {
   const tr = document.createElement('tr');
   tr.innerHTML = `
     <td class="cs-num">${i + 1}</td>
     <td class="cs-title">${data.title}</td>
-    <td class="cs-alg">${data.alg}</td>
-    <td class="cs-desc">${data.desc}</td>`;
+    <td class="cs-alg">${data.sheetAlg || data.alg}</td>
+    <td class="cs-desc">${data.sheetNote || data.desc}</td>`;
   csStageBody.appendChild(tr);
 });
 

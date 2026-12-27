@@ -59,7 +59,7 @@
 .cs-stage-table tr:last-child td{ border-bottom:none; }
 .cs-num{ font-family:var(--font-mono); color:var(--accent); font-weight:700; width:24px; }
 .cs-title{ color:var(--text); font-weight:700; white-space:nowrap; }
-.cs-alg{ font-family:var(--font-mono); color:var(--text); white-space:nowrap; }
+.cs-alg{ font-family:var(--font-mono); color:var(--text); white-space:pre-line; min-width:240px; }
 .cs-desc{ font-size:12.3px; line-height:1.5; }
 
 .cs-rules-list{ margin:0; padding:0 0 0 20px; display:flex; flex-direction:column; gap:9px; }
@@ -77,6 +77,8 @@
 @media (max-width:640px){
   .cs-notation-grid{ grid-template-columns:repeat(3,1fr); }
   .cs-stage-table{ font-size:12px; }
+  .cs-title{ white-space:normal; }
+  .cs-alg{ min-width:0; }
   /* formula + name still fit; the full reminder is one tap away in the
      tutorial — hide both the column's cells AND its header together, or
      the header row keeps a 4th column's width and misaligns. */

@@ -86,9 +86,9 @@ function saveTrainerSpeed(speed){
   catch(e){ /* no-op */ }
 }
 
-function stepsForAlg(alg){
+function stepsForMoves(moves){
   const steps = [];
-  alg.split(' ').forEach(token=>{
+  moves.forEach(token=>{
     if(token.includes('2')){
       const face = token[0]; // bare face letter, no prime — see module note above
       steps.push({ move:face, token, part:1, of:2 });
@@ -215,7 +215,7 @@ class Trainer{
     this.stopPlaying();
     this.stageIndex = i;
     this.data = STAGES[i];
-    this.steps = stepsForAlg(this.data.alg);
+    this.steps = stepsForMoves(stageMoves(this.data));
     this.idx = 0;
 
     if(updateUrl){
@@ -326,7 +326,7 @@ class Trainer{
     if(this.idx >= this.steps.length){
       this.hideArrows();
       this.moveBadgeEl.innerHTML = '<b>Sequence complete</b>';
-      this.plainEl.textContent = 'Every move in this algorithm has been played.';
+      this.plainEl.textContent = 'Every move in this example has been played.';
       this.fingerEl.innerHTML = '';
       this.resultEl.innerHTML = `<strong>Expected result:</strong> ${this.data.desc}`;
       this.resultEl.classList.add('show');
@@ -337,7 +337,8 @@ class Trainer{
     }
     const step = this.steps[this.idx];
     const v = MOVE_VISUAL[step.move];
-    const partLabel = step.part ? ` <span class="part">turn ${step.part} of ${step.of} — ${step.token}</span>` : '';
+    const group = this.data.demo ? this.groupLabel(this.idx) : '';
+    const partLabel = group ? ` <span class="part">${group}</span>` : step.part ? ` <span class="part">turn ${step.part} of ${step.of} — ${step.token}</span>` : '';
     this.moveBadgeEl.innerHTML = `Move ${this.idx+1} of ${this.steps.length} — <b>${step.move}</b>${partLabel}`;
     this.plainEl.textContent = v.plain;
     const trick = FINGER_TRICKS[step.move];
@@ -352,6 +353,12 @@ class Trainer{
     this.showArrow(step.move, step.part ? `${step.move} (${step.part}/${step.of})` : step.move);
     this.resultEl.classList.remove('show');
     this.updateDots();
+  }
+
+  // Label of the demo group the given move belongs to (Stage 7's rounds).
+  groupLabel(i){
+    for(let k=i; k>=0; k--){ const l = demoLabelAt(this.data, k); if(l) return l; }
+    return '';
   }
 
   // Plays the CURRENT step's move forward, advancing idx on completion.

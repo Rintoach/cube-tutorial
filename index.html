@@ -2,7 +2,17 @@
 <html lang="en">
 <head>
 <meta charset="utf-8" />
-<title>Cube Solve Console</title>
+<title>Solve Your First Rubik's Cube — Cube Console</title>
+<meta name="description" content="A free, interactive Rubik's Cube tutorial for complete beginners. Seven small steps, with every move shown on a 3D cube." />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Solve Your First Rubik's Cube" />
+<meta property="og:description" content="A free, interactive Rubik's Cube tutorial for complete beginners. Seven small steps, with every move shown on a 3D cube." />
+<meta property="og:url" content="https://rintoach.github.io/cube-tutorial/" />
+<meta property="og:image" content="https://rintoach.github.io/cube-tutorial/og-image.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="A 3D Rubik's Cube next to the words Solve Your First Rubik's Cube" />
+<meta name="twitter:card" content="summary_large_image" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -33,7 +43,7 @@
     <div class="wrap">
       <span class="badge">● Beginner Method · 7 Stages</span>
       <h1 class="title">Solve the Cube, <span>One Layer at a Time</span></h1>
-      <p class="hero-sub">Learn every algorithm at your own pace — step through each move, see exactly which layer turns, and replay it as many times as you need.</p>
+      <p class="hero-sub">Never solved one before? Follow seven small steps and watch every move on a 3D cube, as slowly as you like.</p>
       <div class="hero-stage">
         <div class="hero-cube-box">
           <div class="cube-scene hero-spin" id="heroCube"></div>
@@ -58,12 +68,10 @@
     <section class="legend" id="cubebasics">
       <div class="legend-top"><span class="icon">◆</span><h2>Before You Start — Cube Basics</h2></div>
       <div class="legend-rules">
-        <div class="rule-chip"><span class="tag">WORDS WE USE</span><span>Three terms come up constantly below. A <b>color square</b> is one visible colored square — the smallest thing you can see. A <b>piece</b> is the physical plastic bit under those squares — most pieces show 2 or 3 color squares at once, since they sit on a corner or edge. A <b>face</b> is one whole 3&times;3 surface of the cube (9 color squares together). We'll say "face" for that, and only use "side" for simple directions like "right side."</span></div>
-        <div class="rule-chip"><span class="tag">PIECES</span><span>A cube has three kinds of piece. <b>Centers</b> (1 color square) never move relative to each other and tell you what color each face must become. <b>Edges</b> (2 color squares) sit between two centers. <b>Corners</b> (3 color squares) sit at the corners. You'll only ever be moving edges and corners — the centers are your fixed map.</span></div>
-        <div class="rule-chip"><span class="tag">TRUST THE CENTERS</span><span>Your cube's colors may not be arranged the same way as the demo's. Always match a piece to its <b>centers</b> — never to the colors shown here — since the centers are the one part of your cube that's already fixed and never moves.</span></div>
-        <div class="rule-chip"><span class="tag">DEFAULT HOLD</span><span>Unless a stage says otherwise, hold the cube with <b>white on the bottom, yellow on top</b>, and keep it that way — don't spin the whole cube around to "get a better angle" mid-stage, or you'll lose track of which layer is which. (Stage 7 is the one exception — it tells you exactly when to flip.)</span></div>
-        <div class="rule-chip"><span class="tag">TWO HANDS, ONE JOB</span><span>One hand anchors the cube and barely moves. The other hand (or its thumb/index finger) does the actual turning. If both hands are moving at once, you've probably rotated the whole cube by accident.</span></div>
-        <div class="rule-chip"><span class="tag">DON'T FORCE IT</span><span>If a stage's starting picture doesn't look like your cube, that's fine — it's just one example case. Re-read the "Hold it like this" box, match your cube's actual pattern to it as closely as you can, and the same moves will still get you there.</span></div>
+        <div class="rule-chip"><span class="tag">PIECES</span><span><b>Centers</b> have 1 color and never move. <b>Edges</b> have 2 colors. <b>Corners</b> have 3. You only ever move edges and corners.</span></div>
+        <div class="rule-chip"><span class="tag">TRUST THE CENTERS</span><span>The center tells you what color its face will be. Match every piece to your own cube's <b>centers</b>, not to the colors in the demo.</span></div>
+        <div class="rule-chip"><span class="tag">DEFAULT HOLD</span><span><b>White on the bottom, yellow on top.</b> Keep it like that until Stage 7, which tells you to turn the cube upside down. You may turn the whole cube left or right to face another side, but not in the middle of a formula.</span></div>
+        <div class="rule-chip"><span class="tag">YOUR CUBE WILL DIFFER</span><span>Each demo shows one example. Match the "Hold it like this" box, not the exact picture, and the same moves will work.</span></div>
       </div>
     </section>
 
@@ -76,7 +84,7 @@
         <div class="rule-chip"><span class="tag">ONE FLIPPED EDGE</span><span>Every other piece solved, but a single edge is flipped in place (its two colors swapped) — this can't happen from normal turns; it always takes at least two edges flipping together.</span></div>
         <div class="rule-chip"><span class="tag">ONE TWISTED CORNER</span><span>Every other piece solved, but a single corner is rotated in place — normal turns always twist corners in linked sets, never just one alone.</span></div>
         <div class="rule-chip"><span class="tag">ONE SWAPPED PAIR</span><span>Everything else solved, but exactly two pieces have traded places — normal turns can't do this to just one pair by itself either.</span></div>
-        <div class="rule-chip"><span class="tag">HOW TO RECOVER</span><span>Don't keep re-running a stage's formula — none of these three states can be undone by turning. Most cubes are built to come apart: gently pry out the one flipped edge, twisted corner, or either piece of the swapped pair (a fingernail or a flat, blunt edge under a corner usually pops it free), then push it straight back in facing the correct way. If you'd rather not take it apart, it's just as safe to scramble the whole cube by hand and restart this tutorial from Stage 1 on a cube you know is unaltered.</span></div>
+        <div class="rule-chip"><span class="tag">HOW TO RECOVER</span><span>Turning can't fix these, and neither can scrambling. A twisted corner can often be twisted back by hand. Otherwise, gently pry out the wrong piece (start with an edge) and push it back in the right way round. Not sure which piece is wrong? Take the cube apart, put it together <b>solved</b>, scramble it by turning, and restart this tutorial from Stage 1.</span></div>
       </div>
     </details>
 

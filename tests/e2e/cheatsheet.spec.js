@@ -18,7 +18,9 @@ test.describe('Quick reference / print page', () => {
     await expect(rows.nth(0)).toContainText('White Cross');
     await expect(rows.nth(0)).toContainText('F2');
     await expect(rows.nth(6)).toContainText('Orient Top Corners & Finish');
-    await expect(rows.nth(6)).toContainText("R' D' R D");
+    await expect(rows.nth(6)).toContainText("R U R' U'");
+    await expect(rows.nth(6)).toContainText('2 or 4 times');
+    await expect(rows.nth(2)).toContainText("U' L' U L U F U' F'"); // insert-left is on the sheet too
   });
 
   test('shows the 6-face notation glossary', async ({ page }) => {

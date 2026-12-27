@@ -222,22 +222,23 @@ const FACE_INFO = [
 //     or front-back line — confirmed it does NOT make progress, so getting
 //     the shape right but the rotation wrong really is a dead end, not just
 //     slow, and needs a re-diagnose rather than a repeat.
-//   Stage 5 (Match Top Edges) "no adjacent matching pair": simulated running
-//     the formula once from the two-opposite-matches case — confirmed it does
-//     NOT reliably resolve into the solvable back+right pattern, which is why
-//     the learner copy no longer promises that outcome.
+//   Stage 5 (Match Top Edges): over the four rotations of the top layer there
+//     is always one with 2 or 4 matching edges, so "no match" only ever means
+//     "keep turning". From two opposite matches, one run of the formula always
+//     leaves an adjacent pair after another turn of the top.
 //   Stage 6 (Position Top Corners) "no correct corners": verified by
 //     permutation-group analysis (and cross-checked against this engine) that
 //     the only "zero correctly placed" states reachable at this point in a
 //     legal solve are double-transpositions, and running the formula once
 //     from any of them always yields exactly one correctly-placed corner —
 //     never zero, never more than one.
-//   Stage 7 (Orient Top Corners) "two or four, never odd": verified against
-//     this engine that at odd repetition counts, the R' D' R D commutator's
-//     D turn actually swaps a *different* physical corner into the working
-//     slot — so an odd count isn't just "the wrong parity," it's checking a
-//     different piece entirely. Only even counts return the original target
-//     corner to that slot to be checked.
+//   Stage 7 (Orient Top Corners): with the cube upside down the formula must be
+//     R U R' U'. Its even repetitions change nothing in the bottom layer except
+//     the working corner, which is what makes turning D between corners safe.
+//     (R' D' R D, used here originally, disturbs the rest of the bottom layer
+//     and solves only the already-solved case out of 27. It is the right
+//     formula only for the version that does NOT flip the cube.)
+//     tests/engine.test.js checks all 27 corner cases.
 // Small top-view schematic for Stage 5's three diagnosis branches (adjacent /
 // opposite / no matching pair). Deliberately color-agnostic — a learner's own
 // cube can have any color arrangement, so "matched" is shown as a checkmark,
@@ -279,31 +280,29 @@ function edgeMatchDiagram(matched, caption){
 const STAGE5_DIAGRAMS = `
   <div class="edge-diagram-row">
     ${edgeMatchDiagram(new Set(['back','right']), 'Adjacent match — hold these two at back + right, then run the formula')}
-    ${edgeMatchDiagram(new Set(['front','back']), 'Opposite match — no direct placement yet: run once, then re-check')}
-    ${edgeMatchDiagram(new Set([]), 'No match yet — run once, then re-check')}
+    ${edgeMatchDiagram(new Set(['front','back']), 'Opposite match — run the formula once, then turn the top and look again')}
+    ${edgeMatchDiagram(new Set([]), 'No match, or only one — just keep turning the top layer')}
   </div>`;
 
-// Stage 7's bottom-view hold diagram: a view looking straight up at the
-// underside of the cube (yellow layer, post-flip). Only the front-right
-// corner is ever the "working slot" — the diagram exists to make that
-// physically unambiguous, and to visually back up the "only D turns
-// between corners, never spin the whole cube" rule with a same-face-stays-
-// down icon rather than just prose.
+// Stage 7's bottom-view hold diagram: the underside of the cube as you see it
+// when you tip the front edge up towards you. FRONT is therefore at the top of
+// the picture and right stays on the right. The front-right corner is the only
+// "working slot".
 const STAGE7_DIAGRAM = `
   <div class="edge-diagram-row">
     <figure class="edge-diagram">
-      <svg viewBox="0 0 132 132" role="img" aria-label="Bottom view: work on the front-right corner, yellow facing down">
+      <svg viewBox="-8 0 148 132" role="img" aria-label="Bottom view, front edge at the top of the picture: work on the front-right corner">
         <rect x="26" y="32" width="80" height="80" rx="6" fill="var(--c-core)" stroke="var(--border)" stroke-width="1.5"/>
         <line x1="66" y1="32" x2="66" y2="112" stroke="var(--border)" stroke-width="1.5"/>
         <line x1="26" y1="72" x2="106" y2="72" stroke="var(--border)" stroke-width="1.5"/>
-        <rect x="66" y="72" width="40" height="40" rx="4" fill="var(--good-soft)" stroke="var(--good)" stroke-width="2"/>
-        <text x="86" y="96" text-anchor="middle" font-size="11" font-weight="700" fill="var(--good)">HOLD</text>
-        <text x="66" y="24" text-anchor="middle" font-size="8" letter-spacing=".05em" fill="var(--text-faint)" font-family="var(--font-mono)">BACK</text>
-        <text x="66" y="126" text-anchor="middle" font-size="8" letter-spacing=".05em" fill="var(--text-faint)" font-family="var(--font-mono)">FRONT</text>
-        <text x="14" y="76" text-anchor="middle" font-size="8" letter-spacing=".05em" fill="var(--text-faint)" font-family="var(--font-mono)">LEFT</text>
-        <text x="118" y="76" text-anchor="middle" font-size="8" letter-spacing=".05em" fill="var(--text-faint)" font-family="var(--font-mono)">RIGHT</text>
+        <rect x="66" y="32" width="40" height="40" rx="4" fill="var(--good-soft)" stroke="var(--good)" stroke-width="2"/>
+        <text x="86" y="56" text-anchor="middle" font-size="11" font-weight="700" fill="var(--good)">HOLD</text>
+        <text x="66" y="24" text-anchor="middle" font-size="8" letter-spacing=".05em" fill="var(--text-faint)" font-family="var(--font-mono)">FRONT</text>
+        <text x="66" y="126" text-anchor="middle" font-size="8" letter-spacing=".05em" fill="var(--text-faint)" font-family="var(--font-mono)">BACK</text>
+        <text x="8" y="76" text-anchor="middle" font-size="8" letter-spacing=".05em" fill="var(--text-faint)" font-family="var(--font-mono)">LEFT</text>
+        <text x="124" y="76" text-anchor="middle" font-size="8" letter-spacing=".05em" fill="var(--text-faint)" font-family="var(--font-mono)">RIGHT</text>
       </svg>
-      <figcaption>Looking up at the bottom (yellow) layer — always work on the front-right corner, yellow facing down.</figcaption>
+      <figcaption>The bottom (yellow) layer, seen by tipping the front of the cube up. Always work on the front-right corner.</figcaption>
     </figure>
     <figure class="edge-diagram">
       <svg viewBox="0 0 132 132" role="img" aria-label="Between corners, turn only the bottom layer — never spin the whole cube">
@@ -313,7 +312,7 @@ const STAGE7_DIAGRAM = `
         <path d="M 40 104 l -8 -2 l 3 -8 z" fill="var(--accent)"/>
         <text x="66" y="96" text-anchor="middle" font-size="12" font-weight="700" fill="var(--accent)">D</text>
       </svg>
-      <figcaption>Between corners, turn only the bottom (D) layer to bring in the next one — never rotate the whole cube or touch the top layer.</figcaption>
+      <figcaption>Between corners, turn only the bottom (D) layer — never rotate the whole cube.</figcaption>
     </figure>
   </div>`;
 
@@ -336,82 +335,123 @@ const STAGE1_DIAGRAMS = `
     ${edgeMatchDiagram(new Set(['front','back','left','right']), 'Complete daisy — all four white edges up in the top layer, petals facing straight up around yellow')}
   </div>`;
 
+// Reverses a move list (last move first, each turn undone). Used to work out a
+// demo's opening position from the moves it is about to play.
+function invertMoves(moves){
+  return moves.slice().reverse().map(m => m.includes('2') ? m : m.includes("'") ? m[0] : m + "'");
+}
+
+// Stage 7 plays the whole routine on two corners, not one lone repetition: the
+// first corner needs 2 rounds, the second needs 4. It opens on a position a
+// learner can really have here (first two layers solved, two corners twisted).
+const RIGHTY = "R U R' U'";
+const STAGE7_DEMO = [
+  { label:"Corner 1 — round 1 of 2", moves:RIGHTY.split(' ') },
+  { label:"Corner 1 — round 2 of 2", moves:RIGHTY.split(' ') },
+  { label:"Corner 1 is done — bring in the next corner", moves:["D"] },
+  { label:"Corner 2 — round 1 of 4", moves:RIGHTY.split(' ') },
+  { label:"Corner 2 — round 2 of 4", moves:RIGHTY.split(' ') },
+  { label:"Corner 2 — round 3 of 4", moves:RIGHTY.split(' ') },
+  { label:"Corner 2 — round 4 of 4", moves:RIGHTY.split(' ') },
+  { label:"Line up the bottom layer", moves:["D'"] },
+];
+
+// Optional fields:
+//   demo      — labelled groups of moves to play instead of `alg` played once
+//   view      — 'left' turns the camera to show the left face (default: right)
+//   sheetAlg / sheetNote — wording for the one-page print reference
 const STAGES = [
-  { title:"White Cross", desc:"Solve the four white edges around the bottom center, matching each edge's side color to its center.",
+  { title:"White Cross", desc:"Put the four white edges around the white center, each one matching its side center.",
     alg:"F2 R2", before:"R2 F2 F D' F' D".split(' '),
-    // This stage isn't one fixed formula the way later stages are — it's a
-    // repeated goal (free an edge, then insert it) applied up to four times,
-    // from whichever face each edge happens to need. goalFlow gives that
-    // process its own headline above the demo; algNote stops the pill below
-    // from reading as "the" algorithm for the whole stage.
     goalFlow:["Build the Daisy", "Match each petal's outer color to its center", "Turn that face 180°", "Check the white cross"],
-    algNote:"This is just one petal's insert, shown for whichever face happens to need it here — not a fixed formula for the whole stage. You'll repeat the same idea (find, free, insert) from a different face for each of the other three petals.",
-    hold:"Hold the cube with white on the bottom and yellow on top — this is the orientation you'll keep all the way through Stage 6. The demo starts from a scrambled cross on purpose so you can see edges being placed, not just admired.",
+    algNote:"An example, not a fixed formula: two petals being turned down.",
+    sheetAlg:"Daisy, then F2 for each petal",
+    sheetNote:"White edges around the yellow center first. Match each petal's side color to its center, then turn that face twice.",
+    hold:"White center on the bottom, yellow center on top. Keep this hold until Stage 7.",
     diagramHTML: STAGE1_DIAGRAMS,
-    tip:'This stage is two habits, not one algorithm. <strong>First, build a daisy:</strong> find all four white edges, wherever they currently are, and bring each one up into the top layer so its white sticker points straight up — sitting next to the yellow center like the petals of a daisy. <strong>Then insert each petal:</strong> turn the top layer (<code>U</code>) until a petal\'s outer color lines up with its matching center below, then spin that face <code>180°</code> — the white edge flips down into the cross. Repeat for the other three petals in any order; inserting one never disturbs the others already placed.',
+    tip:'<strong>1. Build a daisy:</strong> bring all four white edges to the top layer, white facing up, around the yellow center. <strong>2. Turn each petal down:</strong> turn the top (<code>U</code>) until the petal\'s side color matches the center below it, then turn that face twice. Do this for all four.',
     cases:[
-      { title:"A white edge is buried in the middle layer, or sitting in the bottom layer but not matching its center", body:"Turn whichever face is <em>not</em> showing the white sticker — this frees the edge without a fixed sequence to memorize. It may take one or two turns of that face before white ends up facing up in the top layer. If it lands in the top layer with white facing sideways instead of up, give that same face one more quarter turn to pop it into a proper petal." },
+      { title:"Before you bring any edge up", body:"Turn the top layer (<code>U</code>) until the spot you are about to fill has <strong>no petal</strong> in it. Otherwise you will knock a finished petal out." },
+      { title:"The white edge is in the middle layer", body:"Hold it at the front-right. White on the <strong>front</strong>: turn <code>R</code>. White on the <strong>right</strong>: turn <code>F'</code>. It lands in the top layer with white facing up." },
+      { title:"The white edge is on the bottom, white facing down", body:"Hold it at the front, make sure the front spot on top is empty, and turn <code>F2</code>." },
+      { title:"The white edge is in the top or bottom layer, white facing sideways", body:"Hold it at the front. If it is on top, turn <code>F</code>. If it is on the bottom, first make sure the front spot on top is empty, then turn <code>F'</code>. The edge is now at the front-right with white on the front. Clear the right spot on top with <code>U</code>, then turn <code>R</code>." },
     ],
-    checklist:["All four white edges are on the bottom, forming a plus-sign cross", "Each cross edge's side color matches the center directly below it — not just any side, its own", "Yellow center is still on top; you haven't flipped or rotated the whole cube"] },
-  { title:"White Corners (First Layer)", desc:"Insert the four white corners to finish the entire first layer.",
-    alg:"R U R' U'", before:"U R U' R' U R U' L' U R' U' L".split(' '),
-    hold:"White layer stays on the <strong>bottom</strong> — the corners you're inserting start out loose in the top layer. Find a white corner sticker facing <strong>sideways</strong> (not straight up) in the top layer, rotate the top layer until it sits directly above its empty slot in the bottom layer, and hold the cube so that empty slot is at the front-right, on the bottom.",
-    tip:'Each corner goes above the slot <strong>between its other two colors</strong> — not just any empty slot: match the corner\'s two non-white stickers to the two centers they sit between, then position that corner directly above its correct slot. Repeat <code>R U R\' U\'</code> — the "righty" trigger — until the white sticker faces <strong>down</strong> into the bottom layer. <strong>Stop as soon as it does</strong> — white on the bottom with both side colors matching their centers means the corner is solved; running the trigger further just scrambles it again. Three things trip beginners up here: (1) if the white sticker faces <strong>straight up</strong> instead of sideways, hold that corner above any still-empty slot and run the trigger once anyway — it flips the white to the side without touching your cross; (2) if a corner is already in the right slot but twisted, run the trigger once to pop it back out, then treat it as a fresh piece; (3) if the piece is stuck in the bottom layer facing the wrong way, run the trigger once to kick it up into the top layer first.',
-    checklist:["The entire bottom face is solid white, no gaps", "On every side face, the top two rows both match that side's center color", "Yellow layer on top is untouched — first layer only, nothing above it has been solved yet"] },
-  { title:"Second Layer Edges", desc:"Slot the four non-yellow edges into the middle layer.",
+    checklist:["The bottom shows a white plus sign", "Each white edge's side color matches the center on that side", "The yellow center is still on top"] },
+  { title:"White Corners (First Layer)", desc:"Put in the four white corners to finish the first layer.",
+    alg:RIGHTY, before:"U R U' R' U R U' L' U R' U' L".split(' '),
+    sheetAlg:"R U R' U' — repeat until solved",
+    sheetNote:"Corner above its slot at the front-right. It takes 1, 3 or 5 rounds.",
+    hold:"White on the bottom. Hold the empty slot at the front-right, with its corner directly above it.",
+    tip:'Find a white corner in the top layer and look at its two other colors. Turn the top until the corner is above the slot <strong>between those two centers</strong>. Repeat <code>R U R\' U\'</code> until the corner is in its slot with <strong>white facing down</strong>, then stop. It takes 1, 3 or 5 rounds. The corner popping in and out along the way is normal.',
+    cases:[
+      { title:"No white corner in the top layer", body:"One is stuck in the bottom layer in the wrong slot or twisted. Hold it at the front-right and do <code>R U R' U'</code> once. It pops up to the top layer; now put it in as normal." },
+      { title:"White is facing straight up", body:"Nothing special to do. Hold the corner above its slot and keep repeating <code>R U R' U'</code>. This one takes 3 rounds." },
+    ],
+    checklist:["The whole bottom face is white", "On all four sides, the bottom row matches the center above it"] },
+  { title:"Second Layer Edges", desc:"Put four edges into the middle layer.",
     alg:"U R U' R' U' F' U F", before:"F' U' F U R U R' U' R U' L' U R' U' L U".split(' '),
-    hold:"White layer stays on the bottom, untouched, for this whole stage. Hold the cube with the target edge's slot at the front-right.",
-    tip:'Match the edge\'s front-facing color to the center below it, then run the full formula to insert it to the right.',
+    sheetAlg:"Right: U R U' R' U' F' U F\nLeft: U' L' U L U F U' F'",
+    sheetNote:"Match the edge's side color to the front center. Its top color tells you whether it goes right or left.",
+    hold:"White on the bottom. Hold the edge at the top-front. Its slot is at the front-right.",
+    tip:'Find a top edge with no yellow. Turn the top until its <strong>side color</strong> matches the center below, and face that side. Now look at its <strong>top color</strong>: it matches the right center, so the edge goes right.',
     variants:[
       { key:'right', label:'Insert right (default)',
         alg:"U R U' R' U' F' U F", before:"F' U' F U R U R' U' R U' L' U R' U' L U".split(' '),
-        hold:"White layer stays on the bottom, untouched, for this whole stage. Hold the cube with the target edge's slot at the front-right.",
-        tip:'Match the edge\'s front-facing color to the center below it, then run the full formula to insert it to the right.' },
-      { key:'left', label:'Insert left',
+        hold:"White on the bottom. Hold the edge at the top-front. Its slot is at the front-right.",
+        tip:'Find a top edge with no yellow. Turn the top until its <strong>side color</strong> matches the center below, and face that side. Now look at its <strong>top color</strong>: it matches the right center, so the edge goes right. If it matches the left center, choose "Insert left".' },
+      { key:'left', label:'Insert left', view:'left',
         alg:"U' L' U L U F U' F'", before:"F U F' U' L' U' L U R U' L' U R' U' L U".split(' '),
-        hold:"White layer stays on the bottom, untouched, for this whole stage. Hold the cube with the target edge's slot at the front-<strong>left</strong> this time — the mirror image of the default case.",
-        tip:'Same idea as the right-insert trigger, mirrored: match the edge\'s front-facing color to the center below it, then run the full formula to insert it to the left.' },
+        hold:"White on the bottom. Hold the edge at the top-front. Its slot is at the front-<strong>left</strong>.",
+        tip:'Same start: match the edge\'s <strong>side color</strong> to the front center. This time its <strong>top color</strong> matches the left center, so the edge goes left.' },
     ],
     cases:[
-      { title:"The edge needs to go left instead of right", body:'Use the mirror algorithm instead: <code>U\' L\' U L U F U\' F\'</code> — same idea, opposite side. Match the edge\'s front-facing color to the center below it, then run this to insert it to the left. Pick "Insert left" above to watch it played out.' },
-      { title:"No non-yellow edge is anywhere in the top layer", body:'A common stuck point — it means a wrong edge is already sitting in one of the middle slots. Run either insertion algorithm once (right or left, whichever slot is currently wrong) to eject that edge back up into the top layer, then insert it correctly using the matching algorithm above.' },
+      { title:"The edge needs to go left instead of right", body:'The edge\'s top color matches the left center. Use the mirror moves: <code>U\' L\' U L U F U\' F\'</code>. Choose "Insert left" above to watch it.' },
+      { title:"Every top edge has yellow, but the middle layer isn't finished", body:'An edge is in the wrong middle slot, or in the right slot the wrong way round. Hold it at the front-right and do the insert-right moves once. It comes up to the top; now put it in as normal.' },
     ],
-    checklist:["White face still complete — no corners knocked loose while inserting edges", "Middle row has no yellow stickers showing on any side face", "Side colors match their centers on all four side faces, in both the top two rows"] },
-  { title:"Yellow Cross", desc:"Form a yellow cross on top of the cube.",
+    checklist:["The white face is still complete", "On all four sides, the bottom two rows match the center"] },
+  { title:"Yellow Cross", desc:"Make a yellow cross on top.",
     alg:"F R U R' U' F'", before:"F U R U' R' F' U2".split(' '),
-    hold:"White layer and second layer stay on the bottom, unchanged since Stage 1 — you never actually flip the cube. Yellow is already facing up; this is the orientation you'll keep for the rest of the solve.",
-    tip:'Check your top layer against three shapes before you start — and get the <strong>rotation</strong> right, not just the shape. Spin only the top layer (never F or R) to line the pattern up: a <strong>dot</strong> (no yellow edges up at all) has no direction to match — run the formula once, then re-diagnose; an <strong>L-shape</strong> (two yellow edges touching, in a corner) needs those two yellow edges at the <strong>back and left</strong> specifically — spin the top until they land there, then run it <strong>twice</strong>; a straight <strong>line</strong> needs its two yellow edges running <strong>left-to-right</strong>, not front-to-back — spin into place, then run it just <strong>once</strong>. Getting the shape right but the rotation wrong is the single most common way this stage stalls — always re-check both the shape and its rotation after every run.',
-    checklist:["Top face shows a yellow plus-sign — all four top edges are yellow-up (side colors don't matter yet)", "First two layers are still fully intact underneath", "You never turned F or R by themselves here — only the top layer, plus the full formula"] },
-  { title:"Match Top Edges", desc:"Swap the front and left yellow edges so each one lines up with its matching side center (the cross stays a cross the whole time).",
+    sheetAlg:"F R U R' U' F'",
+    sheetNote:"Line held left-to-right: once. L held at back and left: twice. Dot: once, then treat it as an L.",
+    hold:"Yellow center on top. Turn the top layer to line up your shape first.",
+    tip:'Look only at the yellow edges on top. <strong>Line:</strong> hold it left-to-right and do the moves <strong>once</strong>. <strong>L-shape:</strong> hold it at the back and left and do the moves <strong>twice</strong>. <strong>Dot</strong> (no yellow edges): do the moves once, which gives you an L, then follow the L step. If you get stuck, check the direction of your shape.',
+    checklist:["The top shows a yellow plus sign (the corners don't matter yet)", "The bottom two layers are still solved"] },
+  { title:"Match Top Edges", desc:"Make each yellow edge match its side center.",
     alg:"R U R' U R U2 R' U", before:"U' R U2 R' U' R U' R' R U' L' U R' U' L U".split(' '),
-    hold:"Yellow layer on top. Spin the top layer until you find two edges that already match their center. Hold the cube so those two sit at the <strong>back</strong> and <strong>right</strong> — the two mismatched edges end up at the front and left, which is exactly what this formula swaps.",
+    sheetNote:"Turn the top until two or more edges match. Hold two neighbors at back and right. If they are opposite, do it once and look again.",
+    hold:"Yellow on top. Turn the top until at least two edges match their centers. Hold the two matching ones at the <strong>back</strong> and <strong>right</strong>.",
     diagramHTML: STAGE5_DIAGRAMS,
-    tip:'This trigger swaps only the <strong>front</strong> and <strong>left</strong> yellow edges and leaves back/right alone. If your two matching edges are already opposite each other rather than side-by-side, run it once, spin the top to re-diagnose which two now match, then run it again on whichever pair is still wrong.',
+    tip:'There is <strong>always</strong> a position of the top layer where two or four edges match, so keep turning until you find it. All four match? Go to Stage 6. Two neighbors match? Hold them at the back and right and do the moves once.',
     cases:[
-      { title:"No adjacent matching pair", body:'This algorithm is a single fixed swap: it always swaps whatever sits at front and left, and always leaves back and right exactly where they are — so it can only place two matches that are already sitting side-by-side. If you don\'t have that — zero matches, one match, or two matches directly opposite each other — there is no one-shot placement that solves it immediately. Run the formula once, then inspect the four side colors again before deciding what to do next.' },
+      { title:"No adjacent matching pair", body:"Your two matching edges are opposite each other. Do the moves once from any side. Then turn the top again: this time you will find two matching neighbors. Hold them at the back and right and do the moves once more." },
     ],
-    checklist:["Top still shows a solid yellow cross — this stage never breaks it", "All four top edges' side colors match their centers, not just the yellow cross shape", "First two layers untouched underneath"] },
-  { title:"Position Top Corners", desc:"Cycle the last-layer corners into their correct positions (orientation comes next — colors may still be twisted).",
+    checklist:["The yellow cross is still there", "All four top edges match the center on their side", "The bottom two layers are still solved"] },
+  { title:"Position Top Corners", desc:"Move each top corner to its correct place. It may still be twisted.",
     alg:"R U' L' U R' U' L U", before:"R U' L' U R' U' L U' L' U R U' L U R' U L' U R U' L U R' U' U' L' U R U' L U R'".split(' '),
-    hold:"Yellow layer on top. Look for any corner that's already in its correct spot (even if twisted) and hold the cube with that corner at the front-<strong>left</strong>-up.",
-    tip:'Keep the one correctly-placed corner at the front-left-up the whole time — this formula leaves that exact corner untouched and cycles the other three around it. Run it once, then check: if all three now match, you\'re done; if not, run it once more and it will.',
+    sheetNote:"Correct corner at the front-left. Do it once or twice. No correct corner: do it once, then look again.",
+    hold:"Yellow on top. Find a corner that is already in the right place and hold it at the <strong>front-left</strong>.",
+    tip:'A corner is in the right place when its three colors match the three centers around it, <strong>even if it is twisted</strong>. Keep that corner at the front-left. Do the moves once and check. If the others are not in place yet, do them once more.',
     cases:[
-      { title:"No correct corners", body:"Run the formula once from any angle, then inspect again. If you now have a correctly positioned corner, place it at front-left-up and continue as above. If not, run it once more and inspect again." },
+      { title:"No correct corners", body:"Do the moves once from any side. Exactly one corner will then be in the right place. Hold it at the front-left and continue." },
     ],
-    checklist:["Every top corner sits above the correct combination of its two side colors — it's fine if a corner still shows the wrong color on top, that's next stage", "Edges (top and below) are exactly as they were before this stage — this stage only ever moves corners", "Cube is still yellow-up; you haven't flipped it yet"] },
-  { title:"Orient Top Corners & Finish", desc:"Flip the cube over, then twist each remaining corner in place until every one shows yellow on the bottom.",
-    alg:"R' D' R D", before:"D' R' D R".split(' '), flip:true,
-    hold:"Flip the whole cube over — the solved white layer is now on top, yellow is on the bottom. Hold a wrong-way yellow corner at the front-right-<em>bottom</em> and never rotate anything except the right layer and (between corners) the bottom layer — the top layer doesn't turn again for the rest of the solve.",
+    checklist:["Each top corner has the same three colors as the centers around it (twisted is fine)", "The four top edges still match"] },
+  { title:"Orient Top Corners & Finish", desc:"Turn the cube upside down and twist the last corners until yellow faces down.",
+    alg:RIGHTY, demo:STAGE7_DEMO, before:invertMoves(STAGE7_DEMO.flatMap(g => g.moves)), flip:true,
+    algNote:"The same moves as Stage 2. Do them 2 or 4 times per corner.",
+    sheetAlg:"R U R' U' — 2 or 4 times per corner",
+    sheetNote:"Cube upside down, white on top. Twisted corner at front-right-bottom. Turn only D to bring in the next corner. Finish by lining up the bottom layer.",
+    hold:"Turn the whole cube upside down: white on top, yellow on the bottom. Hold a twisted corner at the front-right-<em>bottom</em>.",
     diagramHTML: STAGE7_DIAGRAM,
     workflow:[
-      "Hold the working corner at front-right-bottom, yellow facing down (not up).",
-      "Repeat <code>R' D' R D</code> — 2 times or 4 times, never an odd number — until that one corner shows yellow on the bottom.",
-      "Turn <strong>only the bottom (D) layer</strong> — never the whole cube, never the top — to bring the next wrong-way corner into that same front-right-bottom spot.",
-      "Repeat from step 1 for each remaining corner. The rest of the bottom layer may look scrambled in between corners — that's expected, it locks together once all four are fixed.",
-      "Once all four corners show yellow on the bottom, flip the whole cube back over to see it solved.",
+      "Hold a corner whose yellow is <strong>not</strong> facing down at the front-right-bottom.",
+      "Do <code>R U R' U'</code> <strong>2 times</strong>. Is yellow facing down now? If not, do it 2 more times. Always 2 or 4, never an odd number.",
+      "Turn <strong>only the bottom layer</strong> (<code>D</code>) to bring the next twisted corner to the front-right-bottom.",
+      "Repeat steps 2 and 3 until yellow faces down on all four corners.",
+      "Turn the bottom layer until its sides match the centers.",
+      "Turn the cube back over. It is solved!",
     ],
-    tip:'Look for <strong>yellow facing down</strong> at the front-right-bottom corner, not up — after the flip, yellow is the color finishing on the bottom, and it\'s easy to keep habitually checking for yellow on top out of muscle memory from every earlier stage. Repeat <code>R\' D\' R D</code> <strong>two or four times, never an odd number</strong>, on that corner until it shows yellow on the bottom: each repetition twists the corner one step around its three possible orientations, so depending on which way it started twisted, it needs either 2 or 4 reps to land yellow-down — if it\'s not solved after 2, it will be after 4. Then turn <em>only the bottom layer</em> to bring the next wrong corner into that same spot and repeat — never the top, or you\'ll undo corners you already fixed. The rest of the bottom layer may look scrambled in between corners — that\'s expected, it locks together once all four are fixed. Flip the cube back over at the end to see it solved.',
-    checklist:["Every corner shows yellow on the bottom (check all four before flipping back)", "Flipping the cube back over shows all six faces solid — no layer still looks scrambled", "If anything's still off after flipping back, don't force more turns — re-flip and recheck each corner before trying again"] },
+    tip:'<strong>The cube will look scrambled between corners. That is normal, so don\'t stop.</strong> Finish all four <code>R U R\' U\'</code> moves every round, and don\'t turn the whole cube until the end. The other layers come back when the last corner is done.',
+    checklist:["Yellow faces down on all four corners", "The bottom layer is lined up with the centers", "All six faces are one solid color"] },
 ];
 
 /* =====================================================================
@@ -447,13 +487,28 @@ const FINGER_TRICKS = {
   "F'": { hand:'Both hands', finger:'Thumbs',        cue:'Same steering-wheel motion in reverse, counter-clockwise — again, a good starting point rather than the fastest long-term technique.' },
 };
 
+// The moves a stage's demo plays: its labelled `demo` groups when it has them,
+// otherwise its formula once through.
+function stageMoves(data){
+  return data.demo ? data.demo.flatMap(g => g.moves) : data.alg.split(' ');
+}
+// Which demo group starts at move `i` (null if none does).
+function demoLabelAt(data, i){
+  let start = 0;
+  for(const g of (data.demo || [])){
+    if(start === i) return g.label;
+    start += g.moves.length;
+  }
+  return null;
+}
+
 class StageController{
   constructor(stageEl, data, index){
     this.el = stageEl;
     this.data = data;
     this.index = index;
     this.variantIdx = 0;
-    this.moves = this.activeAlg().split(' ');
+    this.moves = this.activeMoves();
     this.idx = 0;
     this.playing = false;
     this.animating = false;
@@ -472,6 +527,9 @@ class StageController{
   // rest of the class never has to branch on "does this stage have variants".
   activeVariant(){ return (this.data.variants && this.data.variants[this.variantIdx]) || null; }
   activeAlg(){ return (this.activeVariant() || this.data).alg; }
+  activeDemo(){ return (this.activeVariant() || this.data).demo; }
+  activeMoves(){ return stageMoves(this.activeVariant() || this.data); }
+  activeView(){ return (this.activeVariant() || this.data).view; }
   activeBefore(){ return (this.activeVariant() || this.data).before; }
   activeHold(){ return (this.activeVariant() || this.data).hold; }
   activeTip(){ return (this.activeVariant() || this.data).tip; }
@@ -485,7 +543,7 @@ class StageController{
     if(vi === this.variantIdx) return;
     this.playing = false; clearTimeout(this.timer); clearTimeout(this.halfTimer);
     this.variantIdx = vi;
-    this.moves = this.activeAlg().split(' ');
+    this.moves = this.activeMoves();
     this.idx = 0; this.animating = false;
     this.render();
     this.wire();
@@ -515,6 +573,7 @@ class StageController{
           ${this.data.variants.map((v,vi)=>`<button type="button" class="variant-opt${vi===this.variantIdx?' active':''}" data-variant="${vi}">${v.label}</button>`).join('')}
         </div>
       </div>` : ''}
+      ${this.activeHold() ? `<div class="hold-tip"><strong>&#9995; Hold it like this:</strong> ${this.activeHold()}</div>` : ''}
       <div class="console">
         <div class="cube-col">
           <div class="orient-badge${this.data.flip ? ' flip' : ''}">
@@ -523,7 +582,7 @@ class StageController{
               : '<span>White centre: BOTTOM &middot; Yellow centre: TOP</span>'}
           </div>
           <div class="cube-viewport">
-            <div class="cube-scene"></div>
+            <div class="cube-scene${this.activeView()==='left' ? ' view-left' : ''}"></div>
             <div class="move-arrow pos-top"><span class="arrow-glyph"></span><span class="move-badge"></span></div>
             <div class="move-arrow pos-bottom"><span class="arrow-glyph"></span><span class="move-badge"></span></div>
             <div class="move-arrow pos-left"><span class="arrow-glyph"></span><span class="move-badge"></span></div>
@@ -542,11 +601,10 @@ class StageController{
         </div>
         <div class="movelist-col">
           <div class="movelist-head"><span class="lbl">Move Sequence</span><span class="lbl">${this.moves.length} moves</span></div>
-          <div class="movelist"></div>
+          <div class="movelist${this.moves.length>10 ? ' long' : ''}"></div>
           <a class="ft-pill practice-link" href="finger-training.html?stage=${this.index+1}">&#9995; Practice this algorithm full-screen</a>
         </div>
       </div>
-      ${this.activeHold() ? `<div class="hold-tip"><strong>&#9995; Hold it like this:</strong> ${this.activeHold()}</div>` : ''}
       ${this.activeDiagram() || ''}
       ${this.activeWorkflow() && this.activeWorkflow().length ? `
       <div class="workflow-box">
@@ -555,7 +613,7 @@ class StageController{
           ${this.activeWorkflow().map(step => `<li>${step}</li>`).join('')}
         </ol>
       </div>` : ''}
-      <div class="guide-tip"><strong>Tip:</strong> ${this.activeTip()}</div>
+      <div class="guide-tip"><strong>How to do it:</strong> ${this.activeTip()}</div>
       ${this.data.cases && this.data.cases.length ? `
       <details class="cases-box">
         <summary>My cube doesn't look like the example — other starting cases</summary>
@@ -590,6 +648,13 @@ class StageController{
     };
     this.movelistEl = this.el.querySelector('.movelist');
     this.moves.forEach((m,i)=>{
+      const label = demoLabelAt(this.activeVariant() || this.data, i);
+      if(label){
+        const head = document.createElement('div');
+        head.className = 'move-group';
+        head.textContent = label;
+        this.movelistEl.appendChild(head);
+      }
       const v = MOVE_VISUAL[m];
       const row = document.createElement('div');
       row.className = 'move-row';
@@ -729,6 +794,12 @@ class StageController{
       row.classList.toggle('active', k===i);
       row.classList.toggle('played', k<i);
     });
+    // A long list scrolls inside its own box; keep the current move in sight
+    // without moving the page itself.
+    const row = this.movelistEl.querySelectorAll('.move-row')[Math.max(0, i)];
+    if(row && this.movelistEl.classList.contains('long')){
+      this.movelistEl.scrollTop = i < 0 ? 0 : row.offsetTop - this.movelistEl.clientHeight/2;
+    }
   }
 
   reset(){
@@ -835,7 +906,7 @@ if(typeof module !== 'undefined' && module.exports){
   module.exports = {
     rotVec, parseMove, applyMoveLogic, makeCubies,
     FACE_AXIS, FACE_ANGLE, FACE_LAYER, MOVE_VISUAL, ICON_GLYPH, FACE_INFO,
-    STAGES, SPEED_MS, GAP_MS, DOUBLE_PAUSE_MS, FINGER_TRICKS, WORKFLOW_HEAD_LABEL,
+    STAGES, stageMoves, demoLabelAt, invertMoves, SPEED_MS, GAP_MS, DOUBLE_PAUSE_MS, FINGER_TRICKS, WORKFLOW_HEAD_LABEL,
     prefersReducedMotion, motionTimings, totalMoveMs,
   };
 }

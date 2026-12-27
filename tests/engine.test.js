@@ -16,7 +16,7 @@ const assert = require('assert');
 const path = require('path');
 
 const {
-  rotVec, parseMove, applyMoveLogic, makeCubies, STAGES,
+  rotVec, parseMove, applyMoveLogic, makeCubies, STAGES, stageMoves,
 } = require(path.join(__dirname, '..', 'cube-engine.js'));
 
 let pass = 0, fail = 0;
@@ -156,7 +156,7 @@ STAGES.forEach((data, i) => {
       if(data.flip) flipX(cubies);
       const ref = clone(cubies);
       (data.before || []).forEach(m => applyMoveLogic(cubies, m));
-      data.alg.split(' ').forEach(m => applyMoveLogic(cubies, m));
+      stageMoves(data).forEach(m => applyMoveLogic(cubies, m));
       assert.ok(STAGE_GOALS[i](cubies, ref), `alg "${data.alg}" run after before "${(data.before||[]).join(' ')}" did not reach this stage's own goal`);
     });
     test(`Stage ${i+1} (${data.title}): before + alg does NOT end fully solved`, () => {
@@ -164,7 +164,7 @@ STAGES.forEach((data, i) => {
       if(data.flip) flipX(cubies);
       const ref = clone(cubies);
       (data.before || []).forEach(m => applyMoveLogic(cubies, m));
-      data.alg.split(' ').forEach(m => applyMoveLogic(cubies, m));
+      stageMoves(data).forEach(m => applyMoveLogic(cubies, m));
       assert.ok(!isFullySolved(cubies, ref), 'demo ended on a fully-solved cube — beginners would think this one stage solved everything');
     });
   } else {
@@ -173,7 +173,7 @@ STAGES.forEach((data, i) => {
       if(data.flip) flipX(cubies);
       const ref = clone(cubies);
       (data.before || []).forEach(m => applyMoveLogic(cubies, m));
-      data.alg.split(' ').forEach(m => applyMoveLogic(cubies, m));
+      stageMoves(data).forEach(m => applyMoveLogic(cubies, m));
       assert.ok(isFullySolved(cubies, ref), 'Stage 7 (the final stage) must end on a fully-solved cube');
     });
   }
@@ -229,6 +229,177 @@ STAGES.forEach((data, i) => {
     invert(data.alg.split(' ')).forEach(m => applyMoveLogic(cubies, m));
     assert.ok(statesEqual(cubies, reference), 'alg + invert(alg) did not return to solved');
   });
+});
+
+/* =====================================================================
+   THE WRITTEN INSTRUCTIONS THEMSELVES
+   The tests above only prove that each demo works. A demo can pass while the
+   instructions around it are wrong: Stage 7 once taught R' D' R D, whose
+   one-round demo ended solved although the full routine failed on 26 of the
+   27 corner cases. So the tests below follow the text the way a learner
+   does, using only what they can see.
+   ===================================================================== */
+console.log('\n=== following the written instructions ===');
+const SIDES = { front:'0,0,1', right:'1,0,0', back:'0,0,-1', left:'-1,0,0' };
+const TOP_EDGE = { front:'0,1,1', right:'1,1,0', back:'0,1,-1', left:'-1,1,0' };
+const doMoves = (cubies, seq) => seq.split(' ').filter(Boolean).forEach(m => applyMoveLogic(cubies, m));
+const centerColor = (cubies, side) => pieceAt(cubies, SIDES[side]).stickers[0].color;
+const colorAt = (cubies, posKey, normalKey) => stickerColor(pieceAt(cubies, posKey), normalKey);
+// Turn the whole cube to look at another side; white/yellow stay where they are.
+function turnCube(cubies){
+  cubies.forEach(c => {
+    c.pos = rotVec(c.pos, 'y', -90);
+    c.stickers = c.stickers.map(s => ({ normal: rotVec(s.normal, 'y', -90), color: s.color }));
+  });
+}
+// Same as matchesSolved, but against this cube's own centers, so it does not
+// matter which side the learner is currently facing.
+function inPlace(cubies, posKey){
+  return pieceAt(cubies, posKey).stickers.every(s => pieceAt(cubies, keyOf(s.normal)).stickers[0].color === s.color);
+}
+const hasColor = (cubie, color) => cubie.stickers.some(s => s.color === color);
+const solvedNow = cubies => cubies.every(c => inPlace(cubies, keyOf(c.pos)));
+const alg = i => STAGES[i].alg;
+function until(done, step, limit, what){
+  for(let n = 0; n <= limit; n++){ if(done()) return n; step(); }
+  throw new Error('gave up: ' + what);
+}
+
+const petal = (cubies, side) => colorAt(cubies, TOP_EDGE[side], '0,1,0') === 'white';
+const clearSpot = (cubies, side) => until(() => !petal(cubies, side), () => doMoves(cubies, 'U'), 4, 'no empty petal spot');
+function stage1(cubies){
+  until(() => Object.keys(TOP_EDGE).every(side => petal(cubies, side)), () => {
+    // face a white edge that is not a petal yet
+    const at = (pos, normal) => colorAt(cubies, pos, normal) === 'white';
+    const seen = () => at('1,0,1','0,0,1') || at('1,0,1','1,0,0') || at('0,-1,1','0,-1,0') || at('0,1,1','0,0,1') || at('0,-1,1','0,0,1');
+    until(seen, () => turnCube(cubies), 4, 'no white edge found');
+    const frontRight = () => { clearSpot(cubies, 'right'); doMoves(cubies, 'R'); };
+    if(at('1,0,1','0,0,1')) frontRight();
+    else if(at('1,0,1','1,0,0')){ clearSpot(cubies, 'front'); doMoves(cubies, "F'"); }
+    else if(at('0,-1,1','0,-1,0')){ clearSpot(cubies, 'front'); doMoves(cubies, 'F2'); }
+    else if(at('0,1,1','0,0,1')){ doMoves(cubies, 'F'); frontRight(); }
+    else { clearSpot(cubies, 'front'); doMoves(cubies, "F'"); frontRight(); }
+  }, 12, 'daisy');
+  for(let i = 0; i < 4; i++){
+    until(() => petal(cubies, 'front') && colorAt(cubies, TOP_EDGE.front, SIDES.front) === centerColor(cubies, 'front'),
+      () => doMoves(cubies, 'U'), 4, 'petal does not match');
+    doMoves(cubies, 'F2');
+    turnCube(cubies);
+  }
+  assert.ok(D_EDGE_IDS.every(id => inPlace(cubies, id)), 'Stage 1 did not end in a white cross');
+}
+function stage2(cubies){
+  const slot = '1,-1,1', above = '1,1,1';
+  until(() => D_CORNER_IDS.every(id => inPlace(cubies, id)), () => {
+    if(!U_CORNER_IDS.some(id => hasColor(pieceAt(cubies, id), 'white'))){
+      until(() => !inPlace(cubies, slot), () => turnCube(cubies), 4, 'no wrong corner');
+      doMoves(cubies, alg(1));
+      return;
+    }
+    const belongs = () => { const c = pieceAt(cubies, above); return hasColor(c, 'white') && hasColor(c, centerColor(cubies, 'front')) && hasColor(c, centerColor(cubies, 'right')); };
+    for(let side = 0; side < 4 && !belongs(); side++){
+      for(let u = 0; u < 4 && !belongs(); u++) doMoves(cubies, 'U');
+      if(!belongs()) turnCube(cubies);
+    }
+    const rounds = until(() => inPlace(cubies, slot), () => doMoves(cubies, alg(1)), 5, 'corner never solved');
+    assert.ok([1,3,5].includes(rounds), 'took ' + rounds + ' rounds, text says 1, 3 or 5');
+  }, 12, 'white corners');
+}
+function stage3(cubies){
+  until(() => M_EDGE_IDS.every(id => inPlace(cubies, id)), () => {
+    if(U_EDGE_IDS.every(id => hasColor(pieceAt(cubies, id), 'yellow'))){
+      until(() => !inPlace(cubies, '1,0,1'), () => turnCube(cubies), 4, 'no wrong edge');
+      doMoves(cubies, STAGES[2].variants[0].alg);
+      return;
+    }
+    const ready = () => !hasColor(pieceAt(cubies, TOP_EDGE.front), 'yellow') && colorAt(cubies, TOP_EDGE.front, SIDES.front) === centerColor(cubies, 'front');
+    for(let side = 0; side < 4 && !ready(); side++){
+      for(let u = 0; u < 4 && !ready(); u++) doMoves(cubies, 'U');
+      if(!ready()) turnCube(cubies);
+    }
+    const goesRight = colorAt(cubies, TOP_EDGE.front, '0,1,0') === centerColor(cubies, 'right');
+    doMoves(cubies, STAGES[2].variants[goesRight ? 0 : 1].alg);
+  }, 12, 'middle layer');
+}
+function stage4(cubies){
+  const up = () => Object.keys(TOP_EDGE).filter(e => colorAt(cubies, TOP_EDGE[e], '0,1,0') === 'yellow').sort().join('+');
+  const turnTo = shape => until(() => up() === shape, () => doMoves(cubies, 'U'), 4, 'shape ' + shape);
+  const run = () => doMoves(cubies, alg(3));
+  if(up() === ''){ run(); }
+  if(up().split('+').length === 4) return;
+  if(['front+back','left+right','back+front'].includes(up())){ turnTo('left+right'); run(); }
+  else { turnTo('back+left'); run(); run(); }
+  assert.strictEqual(up().split('+').length, 4, 'Stage 4 did not end in a yellow cross');
+}
+function stage5(cubies){
+  const matches = () => Object.keys(TOP_EDGE).filter(e => colorAt(cubies, TOP_EDGE[e], SIDES[e]) === centerColor(cubies, e)).sort().join('+');
+  const count = () => matches().split('+').filter(Boolean).length;
+  const run = () => doMoves(cubies, alg(4));
+  const findMatches = () => until(() => count() >= 2, () => doMoves(cubies, 'U'), 4, 'two matching edges');
+  findMatches();
+  if(count() === 4) return;
+  if(['back+front','left+right'].includes(matches())){ run(); findMatches(); }
+  until(() => matches() === 'back+right', () => turnCube(cubies), 4, 'neighbors at back and right');
+  run();
+  assert.strictEqual(count(), 4, 'Stage 5 did not match all four edges');
+}
+function stage6(cubies){
+  const placed = id => { const c = pieceAt(cubies, id); return id.split(',').every((v, axis) => { const n = [0,0,0]; n[axis] = Number(v); return hasColor(c, pieceAt(cubies, n.join(',')).stickers[0].color); }); };
+  const count = () => U_CORNER_IDS.filter(placed).length;
+  const run = () => doMoves(cubies, alg(5));
+  if(count() === 0){ run(); assert.strictEqual(count(), 1, 'text promises exactly one correct corner'); }
+  if(count() === 4) return;
+  until(() => placed('-1,1,1'), () => turnCube(cubies), 4, 'correct corner at front-left');
+  run(); if(count() < 4) run();
+  assert.strictEqual(count(), 4, 'Stage 6 did not place all corners');
+}
+function stage7(cubies){
+  flipX(cubies);
+  const facesDown = id => colorAt(cubies, id, '0,-1,0') === 'yellow';
+  until(() => D_CORNER_IDS.every(facesDown), () => {
+    until(() => !facesDown('1,-1,1'), () => doMoves(cubies, 'D'), 4, 'next twisted corner');
+    for(let twice = 0; twice < 2 && !facesDown('1,-1,1'); twice++){ doMoves(cubies, alg(6)); doMoves(cubies, alg(6)); }
+    assert.ok(facesDown('1,-1,1'), 'corner not solved after 4 rounds');
+  }, 5, 'yellow corners');
+  until(() => solvedNow(cubies), () => doMoves(cubies, 'D'), 4, 'lining up the bottom layer');
+}
+
+test('Stage 7 solves all 27 possible corner cases', () => {
+  // Twists two top corners in place. Deliberately not built from Stage 7's own formula.
+  const TWIST = "R U R' U R U2 R' L' U' L U' L' U2 L";
+  const seen = new Set();
+  let todo = [''];
+  while(todo.length){
+    const next = [];
+    todo.forEach(setup => {
+      const cubies = makeCubies(); doMoves(cubies, setup);
+      const id = JSON.stringify(normalize(cubies).map(c => c.stickers.map(s => s.color + keyOf(s.normal)).sort()));
+      if(seen.has(id)) return;
+      seen.add(id);
+      stage7(cubies);
+      [['',''],['U',"U'"],['U2','U2'],["U'",'U']].forEach(([a, b]) => next.push([setup, a, TWIST, b].join(' ')));
+    });
+    todo = next;
+  }
+  assert.strictEqual(seen.size, 27);
+});
+
+test('Stage 7 demo opens on a position a learner can really have', () => {
+  const cubies = makeCubies(); flipX(cubies);
+  STAGES[6].before.forEach(m => applyMoveLogic(cubies, m));
+  flipX(cubies);
+  assert.ok(topCornersPositioned(cubies, makeCubies()), 'Stage 6 is not complete at the start of the Stage 7 demo');
+});
+
+test('500 random scrambles are solved by following the written steps', () => {
+  let seed = 20260101;
+  const rand = n => { seed = (seed * 1103515245 + 12345) % 2147483648; return Math.floor(seed / 65536) % n; };
+  for(let n = 0; n < 500; n++){
+    const scramble = Array.from({ length:25 }, () => 'UDLRFB'[rand(6)] + ['', "'", '2'][rand(3)]).join(' ');
+    const cubies = makeCubies(); doMoves(cubies, scramble);
+    try { [stage1, stage2, stage3, stage4, stage5, stage6, stage7].forEach(stage => stage(cubies)); }
+    catch(err){ throw new Error(err.message + ' (scramble: ' + scramble + ')'); }
+  }
 });
 
 console.log(`\n${pass} passed, ${fail} failed`);

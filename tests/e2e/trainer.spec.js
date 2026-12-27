@@ -57,3 +57,14 @@ test.describe('Finger trainer — "2" move step count', () => {
     await expect(page.locator('#trMoveBadge')).toContainText('turn 1 of 2');
   });
 });
+
+test.describe('Finger trainer — Stage 7 plays the whole routine', () => {
+  test('26 turns, each labelled with its corner and round', async ({ page }) => {
+    await page.goto('/finger-training.html?stage=7');
+    await expect(page.locator('#trainerAlg')).toHaveText("R U R' U'");
+    await expect(page.locator('.tr-dot')).toHaveCount(26);
+    await expect(page.locator('#trMoveBadge')).toContainText('Corner 1 — round 1 of 2');
+    await page.evaluate(() => window.__trainer.jumpTo(10));
+    await expect(page.locator('#trMoveBadge')).toContainText('Corner 2 — round 1 of 4');
+  });
+});

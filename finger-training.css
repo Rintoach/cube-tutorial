@@ -81,7 +81,7 @@
   border-radius:22px;
 }
 .trainer-viewport .cube-scene{
-  transform: scale(2.05) rotateX(-22deg) rotateY(32deg);
+  transform: scale(2.05) rotateX(-22deg) rotateY(-32deg);
 }
 .trainer-viewport .arrow-glyph{ font-size:44px; }
 .trainer-viewport .move-badge{ font-size:13px; padding:4px 9px; }
@@ -185,5 +185,5 @@
 
 @media(max-width:720px){
   .trainer-viewport{ height:min(44vh, 380px); }
-  .trainer-viewport .cube-scene{ transform: scale(1.7) rotateX(-22deg) rotateY(32deg); }
+  .trainer-viewport .cube-scene{ transform: scale(1.7) rotateX(-22deg) rotateY(-32deg); }
 }

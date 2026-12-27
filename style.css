@@ -139,7 +139,7 @@
     from{ transform: rotateX(-22deg) rotateY(0deg); }
     to{ transform: rotateX(-22deg) rotateY(360deg); }
   }
-  @media (prefers-reduced-motion: reduce){ .hero-spin{ animation:none; transform:rotateX(-22deg) rotateY(32deg); } }
+  @media (prefers-reduced-motion: reduce){ .hero-spin{ animation:none; transform:rotateX(-22deg) rotateY(-32deg); } }
 
   /* ============ LEGEND ============ */
   .legend{
@@ -267,7 +267,14 @@
     border-radius:20px; padding:5px 12px;
   }
   .goal-flow-arrow{ color:var(--text-faint); font-weight:400; }
-  @media(max-width:640px){ .goal-flow{ font-size:11px; } }
+  @media(max-width:640px){
+    .goal-flow{ font-size:11px; }
+    /* title gets the full width; the formula and its note go underneath */
+    .stage-head{ flex-wrap:wrap; }
+    .stage-title{ flex:1 1 calc(100% - 61px); }
+    .stage-pill-col{ flex:1 1 100%; max-width:none; align-items:flex-start; }
+    .alg-note{ text-align:left; }
+  }
 
   .console{
     display:grid;
@@ -316,8 +323,12 @@
   .cube-scene{
     width:170px; height:170px; position:relative;
     transform-style:preserve-3d;
-    transform: rotateX(-22deg) rotateY(32deg);
+    /* Seen from the front-RIGHT: nearly every formula turns R, so the right
+       face has to be visible. .view-left is for the one demo that works on
+       the front-left slot. */
+    transform: rotateX(-22deg) rotateY(-32deg);
   }
+  .cube-scene.view-left{ transform: rotateX(-22deg) rotateY(32deg); }
   .cubie-layer{ position:absolute; inset:0; transform-style:preserve-3d; }
   .cubie{
     width:52px; height:52px; position:absolute; left:59px; top:59px;
@@ -424,6 +435,9 @@
   .movelist-head{ display:flex; align-items:baseline; justify-content:space-between; margin-bottom:10px; }
   .movelist-head .lbl{ font:700 11px var(--font-mono); letter-spacing:.1em; text-transform:uppercase; color:var(--text-faint); }
   .movelist{ display:flex; flex-direction:column; gap:6px; }
+  .movelist.long{ position:relative; max-height:430px; overflow-y:auto; padding-right:6px; }
+  .move-group{ font:700 11.5px var(--font-mono); color:var(--accent); margin:8px 2px 0; }
+  .move-group:first-child{ margin-top:0; }
   .practice-link{ margin-top:12px; width:100%; justify-content:center; }
   .move-row{
     display:flex; align-items:center; gap:12px;
@@ -462,7 +476,7 @@
   .guide-tip code{ font-family:var(--font-mono); background:rgba(255,255,255,.08); padding:1px 6px; border-radius:5px; }
 
   .hold-tip{
-    margin-top:12px;
+    margin:0 0 14px;
     background:var(--accent-soft);
     border-left:3.5px solid var(--accent);
     padding:12px 16px;

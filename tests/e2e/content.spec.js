@@ -62,8 +62,8 @@ test.describe('Finger trainer — reuses the main tutorial\'s cases panels', () 
     await expect(casesBox.locator('.case-title').first()).toContainText(/needs to go left instead of right/i);
   });
 
-  test('Stage 2 (has no cases) hides the cases panel entirely', async ({ page }) => {
-    await page.goto('/finger-training.html?stage=2');
+  test('Stage 4 (has no cases) hides the cases panel entirely', async ({ page }) => {
+    await page.goto('/finger-training.html?stage=4');
     await expect(page.locator('#tiCasesBox')).toBeHidden();
   });
 });

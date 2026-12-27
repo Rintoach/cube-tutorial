@@ -30,7 +30,7 @@ test.describe('Stage 7 — hold/turn diagram and corner workflow', () => {
     const box = stage.locator('.workflow-box');
     await expect(box).toBeVisible();
     const items = box.locator('.workflow-list li');
-    await expect(items).toHaveCount(5);
+    await expect(items).toHaveCount(6);
     await expect(items.nth(0)).toContainText(/front-right-bottom/i);
     await expect(items.nth(1)).toContainText(/never an odd number/i);
   });
@@ -45,7 +45,7 @@ test.describe('Stage 7 — hold/turn diagram and corner workflow', () => {
   test('finger trainer shows the same diagram and workflow for Stage 7, hides for other stages', async ({ page }) => {
     await page.goto('/finger-training.html?stage=7');
     await expect(page.locator('#tiDiagram .edge-diagram-row')).toBeVisible();
-    await expect(page.locator('#tiWorkflow .workflow-list li')).toHaveCount(5);
+    await expect(page.locator('#tiWorkflow .workflow-list li')).toHaveCount(6);
 
     await page.locator('.tr-stage-btn', { hasText: 'White Corners' }).click();
     await expect(page.locator('#tiDiagram')).toBeHidden();

@@ -24,7 +24,10 @@ test.describe('Stage 3 — Starting case picker (insert right / insert left)', (
     await expect(stage.locator('.stage-alg-pill')).toHaveText("U R U' R' U' F' U F");
     await expect(stage.locator('.hold-tip')).toContainText(/front-right/i);
 
+    // the camera shows the side being worked on
+    await expect(stage.locator('.cube-scene')).not.toHaveClass(/view-left/);
     await leftOpt.click();
+    await expect(stage.locator('.cube-scene')).toHaveClass(/view-left/);
 
     await expect(leftOpt).toHaveClass(/active/);
     await expect(rightOpt).not.toHaveClass(/active/);

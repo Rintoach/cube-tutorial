@@ -68,14 +68,17 @@ const STAGE_TITLES = [
 test.describe('Stage demos end on that stage\'s own goal, not a fully-solved cube (Stage 7 excepted)', () => {
   for(let i = 0; i < 7; i++){
     test(`Stage ${i+1} (${STAGE_TITLES[i]})`, async ({ page }) => {
+      test.setTimeout(60_000);
       await page.goto('/index.html');
+      // Stage 7 plays a full 26-move routine; Fast keeps the wait reasonable.
+      if(i === 6) await page.locator('#globalSpeedOpts [data-speed="fast"]').click();
       const stage = page.locator(`#stage-${i+1}`);
       await stage.scrollIntoViewIfNeeded();
       await stage.locator('[data-act="play"]').click();
       await page.waitForFunction((idx) => {
         const c = window.__controllers[idx];
         return c && !c.playing && c.idx === c.moves.length;
-      }, i, { timeout: 20_000 });
+      }, i, { timeout: 45_000 });
 
       const result = await page.evaluate(({ idx, predicateSrc, stageIdx }) => {
         // eslint-disable-next-line no-eval
