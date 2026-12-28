@@ -328,7 +328,8 @@ class Trainer{
       this.moveBadgeEl.innerHTML = '<b>Sequence complete</b>';
       this.plainEl.textContent = 'Every move in this example has been played.';
       this.fingerEl.innerHTML = '';
-      this.resultEl.innerHTML = `<strong>Expected result:</strong> ${this.data.desc}`;
+      this.resultEl.innerHTML = `<strong>Expected result:</strong> ${this.data.result}`;
+      showStageResult(this.sceneEl, this.cubies, this.stageIndex);
       this.resultEl.classList.add('show');
       this.playing = false; clearTimeout(this.timer);
       this.setPlayBtn('done');

@@ -11,16 +11,18 @@ const { test, expect } = require('@playwright/test');
    ===================================================================== */
 
 test.describe('Stage 1 — daisy-method diagram', () => {
-  test('main tutorial shows two labeled diagrams (in progress, complete)', async ({ page }) => {
+  test('main tutorial shows the daisy (in progress, complete) and the side-center match (no, yes)', async ({ page }) => {
     await page.goto('/index.html');
     const stage = page.locator('#stage-1');
     await stage.scrollIntoViewIfNeeded();
     const row = stage.locator('.edge-diagram-row');
     await expect(row).toBeVisible();
     const figures = row.locator('.edge-diagram');
-    await expect(figures).toHaveCount(2);
+    await expect(figures).toHaveCount(4);
     await expect(figures.nth(0)).toContainText(/daisy in progress/i);
     await expect(figures.nth(1)).toContainText(/complete daisy/i);
+    await expect(figures.nth(2)).toContainText(/no match.*keep turning/i);
+    await expect(figures.nth(3)).toContainText(/match.*turn this face twice/i);
     await expect(figures.nth(0).locator('svg')).toHaveAttribute('role', 'img');
   });
 

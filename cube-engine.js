@@ -58,6 +58,7 @@ function applyMoveLogic(cubies, move){
 
 /* ---------- DOM rendering ---------- */
 function buildCubeDOM(sceneEl){
+  sceneEl.classList.remove('show-result', 'view-under');
   sceneEl.innerHTML = '<div class="cubie-layer"></div>';
   const layer = sceneEl.querySelector('.cubie-layer');
   const cubies = makeCubies();
@@ -87,6 +88,33 @@ function renderCubie(c){
     const color = hit ? hit.color : 'core';
     c.el.querySelector('.'+slot).style.background = PALETTE[color];
   });
+}
+// The pieces a stage has just finished, as [cubie, sticker] tests. For Stage 1
+// that includes the side centers: the cross only counts when they match it.
+function isStageOutput(stageIndex, cubie, color){
+  const kind = cubie.stickers.length;
+  const white = cubie.stickers.some(s => s.color==='white'), yellow = cubie.stickers.some(s => s.color==='yellow');
+  switch(stageIndex){
+    case 0: return (kind===2 && white) || (kind===1 && !yellow);
+    case 1: return white && (kind===3 || color==='white');
+    case 2: return kind===2 && !white && !yellow;
+    case 3: return color==='yellow' && kind<3;
+    case 4: return kind===2 && yellow;
+    case 5: return kind===3 && yellow;
+    default: return true;
+  }
+}
+// End of a demo: outline what the stage finished and dim the rest. Stages 1 and 2
+// also tip the cube, because their result is on the bottom. Cleared by buildCubeDOM().
+function showStageResult(sceneEl, cubies, stageIndex){
+  cubies.forEach(c => Object.entries(SLOTS).forEach(([slot, n]) => {
+    const hit = c.stickers.find(s => s.normal.every((v, i) => v===n[i]));
+    const el = c.el.querySelector('.'+slot);
+    el.classList.toggle('core', !hit); // inner faces: hidden, or they cut into the outlined ones
+    el.classList.toggle('out', !!hit && isStageOutput(stageIndex, c, hit.color));
+  }));
+  sceneEl.classList.add('show-result');
+  sceneEl.classList.toggle('view-under', stageIndex < 2);
 }
 function resetCube(sceneEl, existing){
   return buildCubeDOM(sceneEl);
@@ -329,10 +357,33 @@ const WORKFLOW_HEAD_LABEL = "Repeat for each corner:";
 // freeing move, it's not knowing what a finished daisy is actually supposed
 // to look like, so showing an in-progress vs. complete pair matters more
 // here than for any other stage.
+// The side view that decides whether a petal may go down: its side color
+// against the center right below it.
+function petalMatchDiagram(petal, center, ok, caption){
+  const cell = (x, y, fill, extra='') => `<rect x="${x}" y="${y}" width="26" height="26" rx="4" fill="${fill}" ${extra}/>`;
+  const mark = ok ? 'var(--good)' : 'var(--warn)';
+  const blank = [[19,38],[75,38],[19,66],[75,66],[19,94],[47,94],[75,94]].map(([x,y]) => cell(x, y, 'var(--surface)')).join('');
+  return `
+    <figure class="edge-diagram petal-match">
+      <svg viewBox="0 0 120 132" role="img" aria-label="${caption.replace(/"/g,'&quot;')}">
+        <rect x="15" y="34" width="90" height="90" rx="7" fill="var(--c-core)" stroke="var(--border)" stroke-width="1.5"/>
+        ${blank}
+        <rect x="47" y="22" width="26" height="11" rx="3" fill="var(--c-white)"/>
+        <text x="60" y="15" text-anchor="middle" font-size="8" letter-spacing=".05em" fill="var(--text-faint)" font-family="var(--font-mono)">PETAL</text>
+        ${cell(47, 38, `var(--c-${petal})`, `stroke="${mark}" stroke-width="2.5"`)}
+        ${cell(47, 66, `var(--c-${center})`, `stroke="${mark}" stroke-width="2.5"`)}
+        <circle cx="98" cy="65" r="11" fill="${mark}"/>
+        <text x="98" y="69.5" text-anchor="middle" font-size="13" font-weight="800" fill="#001820">${ok ? '&#10003;' : '&#10007;'}</text>
+      </svg>
+      <figcaption>${caption}</figcaption>
+    </figure>`;
+}
 const STAGE1_DIAGRAMS = `
   <div class="edge-diagram-row">
     ${edgeMatchDiagram(new Set(['back','right']), 'Daisy in progress — two petals placed, two white edges still buried or facing sideways')}
     ${edgeMatchDiagram(new Set(['front','back','left','right']), 'Complete daisy — all four white edges up in the top layer, petals facing straight up around yellow')}
+    ${petalMatchDiagram('orange', 'red', false, 'No match — the petal\'s side color is different from the center below. Keep turning the top')}
+    ${petalMatchDiagram('red', 'red', true, 'Match — same color as the center below. Now turn this face twice')}
   </div>`;
 
 // Reverses a move list (last move first, each turn undone). Used to work out a
@@ -360,24 +411,36 @@ const STAGE7_DEMO = [
 //   demo      — labelled groups of moves to play instead of `alg` played once
 //   view      — 'left' turns the camera to show the left face (default: right)
 //   sheetAlg / sheetNote — wording for the one-page print reference
+// Stage 1 shows the part beginners miss: turn the top until the petal's side
+// color matches the center below it, and only then turn that face twice.
+const STAGE1_DEMO = [
+  { label:"Petal 1 — turn the top until its side color matches the front center", moves:["U"] },
+  { label:"It matches: turn the front twice", moves:["F2"] },
+  { label:"Petal 2 — turn the top until its side color matches the right center", moves:["U"] },
+  { label:"It matches: turn the right side twice", moves:["R2"] },
+];
+
+// `result` is shown when a stage's demo ends, next to the outlined pieces.
 const STAGES = [
-  { title:"White Cross", desc:"Put the four white edges around the white center, each one matching its side center.",
-    alg:"F2 R2", before:"R2 F2 F D' F' D".split(' '),
-    goalFlow:["Build the Daisy", "Match each petal's outer color to its center", "Turn that face 180°", "Check the white cross"],
-    algNote:"An example, not a fixed formula: two petals being turned down.",
-    sheetAlg:"Daisy, then F2 for each petal",
+  { title:"White Cross", result:'white cross on the bottom, and all four side colors match their centers.', desc:"Put the four white edges around the white center, each one matching its side center.",
+    alg:"U F2 U R2", demo:STAGE1_DEMO,
+    before:"R U R' U' L' U' L U F U2 F'".split(' ').concat(invertMoves(STAGE1_DEMO.flatMap(g => g.moves))),
+    goalFlow:["Build the Daisy", "Match each petal's side color to its side center", "Turn that face 180°", "Check the white cross"],
+    algNote:"An example, not a fixed formula: two petals being matched and turned down.",
+    sheetAlg:"Daisy, match the side center, then F2",
     sheetNote:"White edges around the yellow center first. Match each petal's side color to its center, then turn that face twice.",
     hold:"White center on the bottom, yellow center on top. Keep this hold until Stage 7.",
     diagramHTML: STAGE1_DIAGRAMS,
-    tip:'<strong>1. Build a daisy:</strong> bring all four white edges to the top layer, white facing up, around the yellow center. <strong>2. Turn each petal down:</strong> turn the top (<code>U</code>) until the petal\'s side color matches the center below it, then turn that face twice. Do this for all four.',
+    tip:'<strong>1. Build a daisy:</strong> bring all four white edges to the top layer, white facing up, around the yellow center. <strong>2. Turn each petal down:</strong> turn the top (<code>U</code>) until the petal\'s side color <strong>matches the side center right below it</strong>, then turn that face twice. Do this for all four. A white cross whose sides don\'t match the centers is not finished.',
     cases:[
       { title:"Before you bring any edge up", body:"Turn the top layer (<code>U</code>) until the spot you are about to fill has <strong>no petal</strong> in it. Otherwise you will knock a finished petal out." },
+      { title:"I have a white cross, but a side color doesn't match its center", body:"That white edge is in the wrong place. Turn its face twice to bring it back up as a petal. Do this for every edge that doesn't match, then turn the top until each one matches its side center and turn it down again." },
       { title:"The white edge is in the middle layer", body:"Hold it at the front-right. White on the <strong>front</strong>: turn <code>R</code>. White on the <strong>right</strong>: turn <code>F'</code>. It lands in the top layer with white facing up." },
       { title:"The white edge is on the bottom, white facing down", body:"Hold it at the front, make sure the front spot on top is empty, and turn <code>F2</code>." },
       { title:"The white edge is in the top or bottom layer, white facing sideways", body:"Hold it at the front. If it is on top, turn <code>F</code>. If it is on the bottom, first make sure the front spot on top is empty, then turn <code>F'</code>. The edge is now at the front-right with white on the front. Clear the right spot on top with <code>U</code>, then turn <code>R</code>." },
     ],
-    checklist:["The bottom shows a white plus sign", "Each white edge's side color matches the center on that side", "The yellow center is still on top"] },
-  { title:"White Corners (First Layer)", desc:"Put in the four white corners to finish the first layer.",
+    checklist:["The bottom shows a white plus sign", "Go around all four sides: each white edge's side color matches the center above it", "The yellow center is still on top"] },
+  { title:"White Corners (First Layer)", result:'the whole first layer is done, and the bottom row matches every side center.', desc:"Put in the four white corners to finish the first layer.",
     alg:RIGHTY, before:"U R U' R' U R U' L' U R' U' L".split(' '),
     sheetAlg:"R U R' U' — repeat until solved",
     sheetNote:"Corner above its slot at the front-right. It takes 1, 3 or 5 rounds.",
@@ -388,7 +451,7 @@ const STAGES = [
       { title:"White is facing straight up", body:"Nothing special to do. Hold the corner above its slot and keep repeating <code>R U R' U'</code>. This one takes 3 rounds." },
     ],
     checklist:["The whole bottom face is white", "On all four sides, the bottom row matches the center above it"] },
-  { title:"Second Layer Edges", desc:"Put four edges into the middle layer.",
+  { title:"Second Layer Edges", result:'the bottom two layers are done, all the way around.', desc:"Put four edges into the middle layer.",
     alg:"U R U' R' U' F' U F", before:"F' U' F U R U R' U' R U' L' U R' U' L U".split(' '),
     sheetAlg:"Right: U R U' R' U' F' U F\nLeft: U' L' U L U F U' F'",
     sheetNote:"Match the edge's side color to the front center. Its top color tells you whether it goes right or left.",
@@ -409,14 +472,14 @@ const STAGES = [
       { title:"Every top edge has yellow, but the middle layer isn't finished", body:'An edge is in the wrong middle slot, or in the right slot the wrong way round. Hold it at the front-right and do the insert-right moves once. It comes up to the top; now put it in as normal.' },
     ],
     checklist:["The white face is still complete", "On all four sides, the bottom two rows match the center"] },
-  { title:"Yellow Cross", desc:"Make a yellow cross on top.",
+  { title:"Yellow Cross", result:'a yellow cross on top. The corners don\'t matter yet.', desc:"Make a yellow cross on top.",
     alg:"F R U R' U' F'", before:"F U R U' R' F' U2".split(' '),
     sheetAlg:"F R U R' U' F'",
     sheetNote:"Line held left-to-right: once. L held at back and left: twice. Dot: once, then treat it as an L.",
     hold:"Yellow center on top. Turn the top layer to line up your shape first.",
     tip:'Look only at the yellow edges on top. <strong>Line:</strong> hold it left-to-right and do the moves <strong>once</strong>. <strong>L-shape:</strong> hold it at the back and left and do the moves <strong>twice</strong>. <strong>Dot</strong> (no yellow edges): do the moves once, which gives you an L, then follow the L step. If you get stuck, check the direction of your shape.',
     checklist:["The top shows a yellow plus sign (the corners don't matter yet)", "The bottom two layers are still solved"] },
-  { title:"Match Top Edges", desc:"Make each yellow edge match its side center.",
+  { title:"Match Top Edges", result:'all four top edges match their side centers.', desc:"Make each yellow edge match its side center.",
     alg:"R U R' U R U2 R' U", before:"U' R U2 R' U' R U' R' R U' L' U R' U' L U".split(' '),
     sheetNote:"Turn the top until two or more edges match. Hold two neighbors at back and right. If they are opposite, do it once and look again.",
     hold:"Yellow on top. Turn the top until at least two edges match their centers. Hold the two matching ones at the <strong>back</strong> and <strong>right</strong>.",
@@ -426,7 +489,7 @@ const STAGES = [
       { title:"No adjacent matching pair", body:"Your two matching edges are opposite each other. Do the moves once from any side. Then turn the top again: this time you will find two matching neighbors. Hold them at the back and right and do the moves once more." },
     ],
     checklist:["The yellow cross is still there", "All four top edges match the center on their side", "The bottom two layers are still solved"] },
-  { title:"Position Top Corners", desc:"Move each top corner to its correct place. It may still be twisted.",
+  { title:"Position Top Corners", result:'every top corner is in its place. Twisted is fine.', desc:"Move each top corner to its correct place. It may still be twisted.",
     alg:"R U' L' U R' U' L U", before:"R U' L' U R' U' L U' L' U R U' L U R' U L' U R U' L U R' U' U' L' U R U' L U R'".split(' '),
     sheetNote:"Correct corner at the front-left. Do it once or twice. No correct corner: do it once, then look again.",
     hold:"Yellow on top. Find a corner that is already in the right place and hold it at the <strong>front-left</strong>.",
@@ -435,7 +498,7 @@ const STAGES = [
       { title:"No correct corners", body:"Do the moves once from any side. Exactly one corner will then be in the right place. Hold it at the front-left and continue." },
     ],
     checklist:["Each top corner has the same three colors as the centers around it (twisted is fine)", "The four top edges still match"] },
-  { title:"Orient Top Corners & Finish", desc:"Turn the cube upside down and twist the last corners until yellow faces down.",
+  { title:"Orient Top Corners & Finish", result:'the cube is solved!', desc:"Turn the cube upside down and twist the last corners until yellow faces down.",
     alg:RIGHTY, demo:STAGE7_DEMO, before:invertMoves(STAGE7_DEMO.flatMap(g => g.moves)), flip:true,
     algNote:"The same moves as Stage 2. Do them 2 or 4 times per corner.",
     sheetAlg:"R U R' U' — 2 or 4 times per corner",
@@ -838,7 +901,7 @@ class StageController{
     if(this.animating) return;
     if(this.idx >= this.moves.length){
       this.playing=false; clearTimeout(this.timer);
-      this.setPlayBtn('done'); this.hideArrows(); this.statusEl.innerHTML = '<b>Sequence complete</b>';
+      this.setPlayBtn('done'); this.hideArrows(); this.showResult();
       // Finishing the demo does NOT mark the stage complete on its own — it
       // only proves the animation reached the goal, not that the learner's
       // own physical cube did. Completion is confirmed manually via the
@@ -866,7 +929,7 @@ class StageController{
       this.idx++;
       if(this.idx>=this.moves.length){
         this.hideArrows(); this.highlightRow(this.idx);
-        this.statusEl.innerHTML = '<b>Sequence complete</b>';
+        this.showResult();
         this.setPlayBtn('done'); this.playing=false; clearTimeout(this.timer);
         // See autoStep() above — the demo finishing doesn't mark the stage
         // done; only the manual "My cube matches this goal" checkbox does.
@@ -874,6 +937,11 @@ class StageController{
         this.hideArrows();
       }
     });
+  }
+
+  showResult(){
+    this.statusEl.innerHTML = `<b>Sequence complete</b> — <span class="result-text">${this.data.result}</span>`;
+    showStageResult(this.sceneEl, this.cubies, this.index);
   }
 
   stepBack(){
@@ -893,7 +961,7 @@ class StageController{
     this.idx = target;
     this.hideArrows();
     this.highlightRow(target-1);
-    if(target>=this.moves.length){ this.statusEl.innerHTML = '<b>Sequence complete</b>'; this.setPlayBtn('done'); }
+    if(target>=this.moves.length){ this.showResult(); this.setPlayBtn('done'); }
     else this.statusEl.innerHTML = `Ready — move <b>${target+1}/${this.moves.length}</b> next`;
   }
 }
@@ -906,7 +974,7 @@ if(typeof module !== 'undefined' && module.exports){
   module.exports = {
     rotVec, parseMove, applyMoveLogic, makeCubies,
     FACE_AXIS, FACE_ANGLE, FACE_LAYER, MOVE_VISUAL, ICON_GLYPH, FACE_INFO,
-    STAGES, stageMoves, demoLabelAt, invertMoves, SPEED_MS, GAP_MS, DOUBLE_PAUSE_MS, FINGER_TRICKS, WORKFLOW_HEAD_LABEL,
+    STAGES, isStageOutput, stageMoves, demoLabelAt, invertMoves, SPEED_MS, GAP_MS, DOUBLE_PAUSE_MS, FINGER_TRICKS, WORKFLOW_HEAD_LABEL,
     prefersReducedMotion, motionTimings, totalMoveMs,
   };
 }

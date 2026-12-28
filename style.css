@@ -329,6 +329,7 @@
     transform: rotateX(-22deg) rotateY(-32deg);
   }
   .cube-scene.view-left{ transform: rotateX(-22deg) rotateY(32deg); }
+  .cube-scene.view-under{ transform: scale(.88) rotateX(38deg) rotateY(-32deg); }
   .cubie-layer{ position:absolute; inset:0; transform-style:preserve-3d; }
   .cubie{
     width:52px; height:52px; position:absolute; left:59px; top:59px;
@@ -350,6 +351,16 @@
   .sticker.left   { transform: rotateY(-90deg) translateZ(26px); filter:brightness(.66); }
   .sticker.top    { transform: rotateX(90deg) translateZ(26px); filter:brightness(1.08); }
   .sticker.bottom { transform: rotateX(-90deg) translateZ(26px); filter:brightness(.6); }
+  /* End of a demo: what the stage finished is outlined, the rest is dimmed.
+     Set per sticker; a filter on a whole piece would flatten it. */
+  .cube-scene.show-result{ transition:transform .7s ease; }
+  .cube-scene.show-result .sticker{ filter:brightness(.42) saturate(.7); }
+  .cube-scene.show-result .sticker.core{ visibility:hidden; }
+  .cube-scene.show-result .sticker.out{
+    filter:none; border-color:#fff;
+    box-shadow:0 0 0 1px #fff, 0 0 10px 2px rgba(0,229,255,.75);
+  }
+  @media (prefers-reduced-motion:reduce){ .cube-scene.show-result{ transition:none; } }
   .turn-group{
     position:absolute; left:59px; top:59px; width:52px; height:52px;
     transform-style:preserve-3d; transform-origin:26px 26px 0px;
@@ -515,6 +526,10 @@
     background:var(--surface-2); border:1px solid var(--border-soft); border-radius:10px;
   }
   .edge-diagram{ flex:1 1 140px; max-width:180px; margin:0; text-align:center; }
+  @media (max-width:600px){
+    .edge-diagram-row{ gap:14px 12px; padding:12px; }
+    .edge-diagram{ flex:1 1 calc(50% - 6px); min-width:0; }
+  }
   .edge-diagram svg{ width:100%; height:auto; display:block; }
   .edge-diagram figcaption{
     margin-top:8px; font-size:11.5px; line-height:1.4; color:var(--text-dim);
