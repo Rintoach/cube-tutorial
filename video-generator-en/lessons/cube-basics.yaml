@@ -1,0 +1,112 @@
+# Each scene is a list of beats, played one after another:
+#   say     spoken line            caption  text at the bottom (stays until changed)
+#   turn    face turn(s), e.g. R   (say + turn in one beat start together)
+#   fast    seconds per turn       pause    seconds of quiet, e.g. "your turn"
+#   reset   true = put the cube back to the scene's starting position
+#   focus   center | edge | corner letter   face letter to highlight
+#   step    1-7 roadmap item; the cube shows how it looks once that step is done
+id: cube-basics
+output: 01-rubiks-cube-basics.mp4
+title: Rubik's Cube Basics
+subtitle: Pieces, hold, and how to read a move
+width: 1920
+height: 1080
+voice:
+  speaker: Aiden
+  language: English
+  instruction: Friendly, calm, patient tutorial narrator speaking to a complete beginner. Natural and unhurried, clear and encouraging.
+scenes:
+  - id: title
+    type: title
+    start: scrambled
+    beats:
+      - say: "A Rubik's Cube looks confusing at first. But you only need three things to begin."
+      - say: "What the pieces are. How to hold it. And how to read a move."
+  - id: pieces
+    type: pieces
+    beats:
+      - {say: "Let's start with the pieces. Centers have one color, and they never move.", focus: center, caption: "Centers: 1 color. They never move."}
+      - {say: "So the center tells you what color its whole face will be.", focus: center, caption: "The center sets the color of its face."}
+      - {say: "Edges have two colors.", focus: edge, caption: "Edges: 2 colors."}
+      - {say: "And corners have three.", focus: corner, caption: "Corners: 3 colors."}
+      - {say: "To find where a piece belongs, match its colors to the centers.", focus: center, caption: "Match every piece to the centers."}
+  - id: hold
+    type: hold
+    start: scrambled
+    beats:
+      - {say: "Now, the hold. Find the yellow center, and put it on top. White is then on the bottom.", caption: "Yellow center on top. White on the bottom."}
+      - {say: "Keep it like that until the very last step.", caption: "Keep this hold until step 7."}
+  - id: faces
+    type: faces
+    beats:
+      - {say: "Every face has a letter.", caption: "Every face has a letter."}
+      - {say: "R is right.", letter: R}
+      - {say: "L is left.", letter: L}
+      - {say: "U is up, the top.", letter: U}
+      - {say: "D is down, the bottom.", letter: D}
+      - {say: "F is front.", letter: F}
+      - {say: "And B is back.", letter: B}
+  - id: r-turn
+    type: move
+    show: [R]
+    beats:
+      - {say: "A letter on its own means one quarter turn, clockwise, as if you were looking straight at that face.", caption: "One letter = one quarter turn clockwise."}
+      - {say: "So this is R.", caption: "R = right face, clockwise."}
+      - {turn: R}
+      - {say: "Once more."}
+      - {reset: true, pause: 0.4}
+      - {turn: R}
+      - {say: "Now you try it.", caption: "Your turn: R"}
+      - {pause: 2.5}
+  - id: r-prime
+    type: move
+    show: ["R'"]
+    setup: [R]
+    beats:
+      - {say: "A small mark after the letter means the other way. We call it prime.", caption: "The mark ' means the other way."}
+      - {say: "This is R prime.", caption: "R' = right face, counter-clockwise."}
+      - {turn: "R'"}
+      - {say: "Your turn.", caption: "Your turn: R'"}
+      - {pause: 2.5}
+  - id: u-double
+    type: move
+    show: [U2]
+    beats:
+      - {say: "And a two means turn it twice. This is U two.", caption: "U2 = turn the top twice."}
+      - {turn: "U U"}
+      - {pause: 0.6}
+  - id: sequence
+    type: move
+    show: [R, U, "R'", "U'"]
+    beats:
+      - {say: "Put a few moves together, and you have an algorithm. Here is the most useful one.", caption: "An algorithm is a short list of moves."}
+      - {say: "First, R.", turn: R}
+      - {say: "Then U.", turn: U}
+      - {say: "Then R prime.", turn: "R'"}
+      - {say: "Then U prime.", turn: "U'"}
+      - {say: "You will use it in step two, and again to finish the cube.", caption: "Used in step 2 and step 7."}
+      - {say: "Here is a fun one. Do it six times on a solved cube, and it comes back to solved.", caption: "6 times = solved again!"}
+      - {turn: "R U R' U' R U R' U' R U R' U' R U R' U' R U R' U'", fast: 0.28}
+      - {pause: 1.2}
+  - id: roadmap
+    type: roadmap
+    start: scrambled
+    beats:
+      - {say: "Solving the whole cube takes seven small steps.", caption: "Seven small steps."}
+      - {say: "The white cross. Its sides must match the side centers.", step: 1}
+      - {say: "The white corners.", step: 2}
+      - {say: "The second layer edges.", step: 3}
+      - {say: "The yellow cross.", step: 4}
+      - {say: "Match the top edges.", step: 5}
+      - {say: "Position the top corners.", step: 6}
+      - {say: "Then turn it upside down, twist the last corners, and it's solved.", step: 7}
+  - id: end
+    type: end
+    beats:
+      - say: "That's everything you need to begin."
+      - say: "Grab your cube, and I'll see you at step one, the white cross."
+      - {pause: 1.5}
+    checklist:
+      - Yellow center on top, white on the bottom
+      - Match pieces to the centers
+      - Read moves from left to right

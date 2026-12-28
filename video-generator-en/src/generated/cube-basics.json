@@ -1,0 +1,506 @@
+{
+ "id": "cube-basics",
+ "output": "01-rubiks-cube-basics.mp4",
+ "title": "Rubik's Cube Basics",
+ "subtitle": "Pieces, hold, and how to read a move",
+ "width": 1920,
+ "height": 1080,
+ "track": "audio/cube-basics/narration.wav",
+ "duration": 141.63079199999999,
+ "scenes": [
+  {
+   "id": "title",
+   "type": "title",
+   "start": "scrambled",
+   "from": 0,
+   "duration": 10.929208999999998,
+   "cues": [
+    {
+     "at": 0.5,
+     "each": 1.1,
+     "moves": [],
+     "lead": 0
+    },
+    {
+     "at": 6.0907919999999995,
+     "each": 1.1,
+     "moves": [],
+     "lead": 0
+    }
+   ]
+  },
+  {
+   "id": "pieces",
+   "type": "pieces",
+   "from": 10.929208999999998,
+   "duration": 17.41475,
+   "cues": [
+    {
+     "at": 0.5,
+     "each": 1.1,
+     "moves": [],
+     "lead": 0,
+     "focus": "center",
+     "caption": "Centers: 1 color. They never move."
+    },
+    {
+     "at": 5.536667,
+     "each": 1.1,
+     "moves": [],
+     "lead": 0,
+     "focus": "center",
+     "caption": "The center sets the color of its face."
+    },
+    {
+     "at": 9.224625,
+     "each": 1.1,
+     "moves": [],
+     "lead": 0,
+     "focus": "edge",
+     "caption": "Edges: 2 colors."
+    },
+    {
+     "at": 10.900417,
+     "each": 1.1,
+     "moves": [],
+     "lead": 0,
+     "focus": "corner",
+     "caption": "Corners: 3 colors."
+    },
+    {
+     "at": 12.977917,
+     "each": 1.1,
+     "moves": [],
+     "lead": 0,
+     "focus": "center",
+     "caption": "Match every piece to the centers."
+    }
+   ]
+  },
+  {
+   "id": "hold",
+   "type": "hold",
+   "start": "scrambled",
+   "from": 28.343958999999998,
+   "duration": 9.172417,
+   "cues": [
+    {
+     "at": 0.5,
+     "each": 1.1,
+     "moves": [],
+     "lead": 0,
+     "caption": "Yellow center on top. White on the bottom."
+    },
+    {
+     "at": 6.095625,
+     "each": 1.1,
+     "moves": [],
+     "lead": 0,
+     "caption": "Keep this hold until step 7."
+    }
+   ]
+  },
+  {
+   "id": "faces",
+   "type": "faces",
+   "from": 37.516375999999994,
+   "duration": 11.376291,
+   "cues": [
+    {
+     "at": 0.5,
+     "each": 1.1,
+     "moves": [],
+     "lead": 0,
+     "caption": "Every face has a letter."
+    },
+    {
+     "at": 2.333958,
+     "each": 1.1,
+     "moves": [],
+     "lead": 0,
+     "letter": "R"
+    },
+    {
+     "at": 3.448416,
+     "each": 1.1,
+     "moves": [],
+     "lead": 0,
+     "letter": "L"
+    },
+    {
+     "at": 4.477583,
+     "each": 1.1,
+     "moves": [],
+     "lead": 0,
+     "letter": "U"
+    },
+    {
+     "at": 5.915083,
+     "each": 1.1,
+     "moves": [],
+     "lead": 0,
+     "letter": "D"
+    },
+    {
+     "at": 8.222291,
+     "each": 1.1,
+     "moves": [],
+     "lead": 0,
+     "letter": "F"
+    },
+    {
+     "at": 9.509124,
+     "each": 1.1,
+     "moves": [],
+     "lead": 0,
+     "letter": "B"
+    }
+   ]
+  },
+  {
+   "id": "r-turn",
+   "type": "move",
+   "show": [
+    "R"
+   ],
+   "from": 48.892666999999996,
+   "duration": 16.826834,
+   "cues": [
+    {
+     "at": 0.5,
+     "each": 1.1,
+     "moves": [],
+     "lead": 0,
+     "caption": "One letter = one quarter turn clockwise."
+    },
+    {
+     "at": 6.578749999999999,
+     "each": 1.1,
+     "moves": [],
+     "lead": 0,
+     "caption": "R = right face, clockwise."
+    },
+    {
+     "at": 7.947291999999999,
+     "each": 1.1,
+     "moves": [
+      "R"
+     ],
+     "lead": 0
+    },
+    {
+     "at": 9.397292,
+     "each": 1.1,
+     "moves": [],
+     "lead": 0
+    },
+    {
+     "at": 10.445542,
+     "each": 1.1,
+     "moves": [],
+     "lead": 0,
+     "reset": true
+    },
+    {
+     "at": 10.845542,
+     "each": 1.1,
+     "moves": [
+      "R"
+     ],
+     "lead": 0
+    },
+    {
+     "at": 12.295542000000001,
+     "each": 1.1,
+     "moves": [],
+     "lead": 0,
+     "caption": "Your turn: R"
+    },
+    {
+     "at": 13.976834,
+     "each": 1.1,
+     "moves": [],
+     "lead": 0
+    }
+   ]
+  },
+  {
+   "id": "r-prime",
+   "type": "move",
+   "show": [
+    "R'"
+   ],
+   "setup": [
+    "R"
+   ],
+   "from": 65.719501,
+   "duration": 11.356708,
+   "cues": [
+    {
+     "at": 0.5,
+     "each": 1.1,
+     "moves": [],
+     "lead": 0,
+     "caption": "The mark ' means the other way."
+    },
+    {
+     "at": 4.4186250000000005,
+     "each": 1.1,
+     "moves": [],
+     "lead": 0,
+     "caption": "R' = right face, counter-clockwise."
+    },
+    {
+     "at": 5.9405,
+     "each": 1.1,
+     "moves": [
+      "R'"
+     ],
+     "lead": 0
+    },
+    {
+     "at": 7.3905,
+     "each": 1.1,
+     "moves": [],
+     "lead": 0,
+     "caption": "Your turn: R'"
+    },
+    {
+     "at": 8.506708,
+     "each": 1.1,
+     "moves": [],
+     "lead": 0
+    }
+   ]
+  },
+  {
+   "id": "u-double",
+   "type": "move",
+   "show": [
+    "U2"
+   ],
+   "from": 77.07620899999999,
+   "duration": 7.998291999999999,
+   "cues": [
+    {
+     "at": 0.5,
+     "each": 1.1,
+     "moves": [],
+     "lead": 0,
+     "caption": "U2 = turn the top twice."
+    },
+    {
+     "at": 4.498292,
+     "each": 1.1,
+     "moves": [
+      "U",
+      "U"
+     ],
+     "lead": 0
+    },
+    {
+     "at": 7.048292,
+     "each": 1.1,
+     "moves": [],
+     "lead": 0
+    }
+   ]
+  },
+  {
+   "id": "sequence",
+   "type": "move",
+   "show": [
+    "R",
+    "U",
+    "R'",
+    "U'"
+   ],
+   "from": 85.074501,
+   "duration": 28.442958,
+   "cues": [
+    {
+     "at": 0.5,
+     "each": 1.1,
+     "moves": [],
+     "lead": 0,
+     "caption": "An algorithm is a short list of moves."
+    },
+    {
+     "at": 4.906083,
+     "each": 1.1,
+     "moves": [
+      "R"
+     ],
+     "lead": 0
+    },
+    {
+     "at": 6.356083,
+     "each": 1.1,
+     "moves": [
+      "U"
+     ],
+     "lead": 0
+    },
+    {
+     "at": 7.882583,
+     "each": 1.1,
+     "moves": [
+      "R'"
+     ],
+     "lead": 0
+    },
+    {
+     "at": 9.40925,
+     "each": 1.1,
+     "moves": [
+      "U'"
+     ],
+     "lead": 0
+    },
+    {
+     "at": 11.015792000000001,
+     "each": 1.1,
+     "moves": [],
+     "lead": 0,
+     "caption": "Used in step 2 and step 7."
+    },
+    {
+     "at": 15.174500000000002,
+     "each": 1.1,
+     "moves": [],
+     "lead": 0,
+     "caption": "6 times = solved again!"
+    },
+    {
+     "at": 20.942958,
+     "each": 0.28,
+     "moves": [
+      "R",
+      "U",
+      "R'",
+      "U'",
+      "R",
+      "U",
+      "R'",
+      "U'",
+      "R",
+      "U",
+      "R'",
+      "U'",
+      "R",
+      "U",
+      "R'",
+      "U'",
+      "R",
+      "U",
+      "R'",
+      "U'"
+     ],
+     "lead": 0
+    },
+    {
+     "at": 26.892958,
+     "each": 1.1,
+     "moves": [],
+     "lead": 0
+    }
+   ]
+  },
+  {
+   "id": "roadmap",
+   "type": "roadmap",
+   "start": "scrambled",
+   "from": 113.517459,
+   "duration": 19.997041000000003,
+   "cues": [
+    {
+     "at": 0.5,
+     "each": 1.1,
+     "moves": [],
+     "lead": 0,
+     "caption": "Seven small steps."
+    },
+    {
+     "at": 3.548458,
+     "each": 1.1,
+     "moves": [],
+     "lead": 0,
+     "step": 1
+    },
+    {
+     "at": 7.315166,
+     "each": 1.1,
+     "moves": [],
+     "lead": 0,
+     "step": 2
+    },
+    {
+     "at": 8.521874,
+     "each": 1.1,
+     "moves": [],
+     "lead": 0,
+     "step": 3
+    },
+    {
+     "at": 10.271666,
+     "each": 1.1,
+     "moves": [],
+     "lead": 0,
+     "step": 4
+    },
+    {
+     "at": 11.480208,
+     "each": 1.1,
+     "moves": [],
+     "lead": 0,
+     "step": 5
+    },
+    {
+     "at": 13.398833,
+     "each": 1.1,
+     "moves": [],
+     "lead": 0,
+     "step": 6
+    },
+    {
+     "at": 15.165666,
+     "each": 1.1,
+     "moves": [],
+     "lead": 0,
+     "step": 7
+    }
+   ]
+  },
+  {
+   "id": "end",
+   "type": "end",
+   "checklist": [
+    "Yellow center on top, white on the bottom",
+    "Match pieces to the centers",
+    "Read moves from left to right"
+   ],
+   "from": 133.5145,
+   "duration": 8.116292,
+   "cues": [
+    {
+     "at": 0.5,
+     "each": 1.1,
+     "moves": [],
+     "lead": 0
+    },
+    {
+     "at": 2.426792,
+     "each": 1.1,
+     "moves": [],
+     "lead": 0
+    },
+    {
+     "at": 6.266292,
+     "each": 1.1,
+     "moves": [],
+     "lead": 0
+    }
+   ]
+  }
+ ]
+}

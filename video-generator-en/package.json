@@ -1,0 +1,40 @@
+{
+  "name": "video-generator",
+  "version": "1.0.0",
+  "description": "My Remotion video",
+  "repository": {},
+  "license": "UNLICENSED",
+  "private": true,
+  "dependencies": {
+    "@babel/parser": "^8.0.4",
+    "@remotion/captions": "^4.0.515",
+    "@remotion/cli": "4.0.515",
+    "@remotion/media": "^4.0.515",
+    "@remotion/tailwind-v4": "4.0.515",
+    "@typescript-eslint/eslint-plugin": "^8.67.0",
+    "@typescript-eslint/parser": "^8.67.0",
+    "react": "19.2.3",
+    "react-dom": "19.2.3",
+    "remotion": "4.0.515",
+    "tailwindcss": "4.0.0",
+    "yaml": "^2.9.0"
+  },
+  "devDependencies": {
+    "@remotion/eslint-config-flat": "4.0.515",
+    "@types/react": "19.2.7",
+    "@types/web": "0.0.166",
+    "eslint": "9.19.0",
+    "prettier": "3.8.1",
+    "typescript": "5.9.3"
+  },
+  "scripts": {
+    "dev": "remotion studio",
+    "build": "remotion bundle",
+    "upgrade": "remotion upgrade",
+    "lint": "eslint src && tsc --noEmit",
+    "render": "node scripts/render-lesson.mjs"
+  },
+  "sideEffects": [
+    "*.css"
+  ]
+}

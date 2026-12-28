@@ -1,0 +1,41 @@
+# Portrait clip for LinkedIn, paced for people who have never solved a cube.
+# `solve: N` plays step N of src/generated/solve.json. `part: [a, b]` plays only
+# those moves (the key ones); the cube starts exactly where the real solve is then.
+# `fast` = seconds per turn. `done: true` outlines what the
+# step finished; `view` moves the camera to show it: under, top or around (one full
+# circle), for at least `hold` seconds. scripts/check-outputs.mjs validates them. Pieces that do not matter yet are dimmed.
+# `follow: true` carries straight on from the beat before, with no fade.
+id: linkedin-clip
+output: linkedin-clip-slow.mp4
+title: Solve your first Rubik's Cube
+width: 1080
+height: 1350
+voice:
+  speaker: Aiden
+  language: English
+  instruction: Friendly, calm and natural, like patiently showing a friend something fun. Clear and unhurried, not like an advert.
+scenes:
+  - id: clip
+    type: clip
+    start: solved
+    beats:
+      - {say: "Never solved a Rubik's Cube? You only need seven small steps.", solve: 0, part: [11, 18], fast: 0.55, headline: "Never solved a Rubik's Cube?", goal: "7 small steps"}
+      - {say: "Step one. First, make a daisy: white petals around the yellow center.", solve: 1, part: [5, 8], fast: 1.1, step: 1, daisy: true, goal: "First, build the daisy"}
+      - {say: "That's the daisy.", step: 1, daisy: true, done: true, view: top, hold: 3, pause: 0.4, goal: "✓ Daisy: white petals, yellow center"}
+      - {say: "Now match each petal to its side center. Then turn it down.", solve: 1, part: [13, 18], fast: 0.85, step: 1, goal: "Match the side center, then turn down"}
+      - {say: "There it is, the white cross. And all four sides match their centers.", step: 1, done: true, view: match, hold: 5.4, pause: 0.6, goal: "Done: cross matches all 4 side centers"}
+      - {say: "Step two. Add the four white corners.", solve: 2, part: [23, 31], fast: 0.6, step: 2, goal: "Add the 4 white corners"}
+      - {say: "Now the first layer is finished.", step: 2, done: true, view: under, hold: 3, pause: 0.6, goal: "Done: first layer"}
+      - {say: "Step three. Put four edges into the middle layer.", solve: 3, part: [9, 16], fast: 0.6, step: 3, goal: "Put 4 edges into the middle layer"}
+      - {say: "Two layers are finished, all the way around.", step: 3, done: true, view: around, hold: 3, pause: 0.6, goal: "Done: two full layers"}
+      - {say: "Step four. Make a yellow cross on top.", solve: 4, part: [0, 10], fast: 0.55, step: 4, goal: "Make a yellow cross on top"}
+      - {say: "There's the yellow cross.", step: 4, done: true, view: top, hold: 3, pause: 0.6, goal: "Done: yellow cross"}
+      - {say: "Step five. Match the top edges to the sides.", solve: 5, part: [2, 10], fast: 0.6, step: 5, goal: "Match the top edges to the sides"}
+      - {say: "Now the cross matches every side.", step: 5, done: true, view: around, hold: 3, pause: 0.6, goal: "Done: edges match all 4 sides"}
+      - {say: "Step six. Move the last corners to their places.", solve: 6, part: [9, 17], fast: 0.6, step: 6, goal: "Move each top corner to its place"}
+      - {say: "Every corner is in its place. Twisted is fine.", step: 6, done: true, view: around, hold: 3, pause: 0.6, goal: "Done: corners in place (twisted is OK)"}
+      - {say: "Step seven. Turn the cube upside down.", solve: 7, part: [0, 1], fast: 1.4, step: 7, goal: "Turn the cube upside down"}
+      - {say: "Then repeat the four moves from step two. It looks broken, but keep going.", solve: 7, part: [1, 27], follow: true, fast: 0.45, step: 7, goal: "Repeat R U R' U' and keep going"}
+      - {say: "And it's solved!", step: 7, done: true, view: around, hold: 3, pause: 0.6, goal: "Done: all 6 sides"}
+      - {say: "Now it's your turn. This was just a quick look. The free tutorial shows every move in detail, slowly, one at a time.", headline: "Your turn.", url: true, turn: x2, fast: 1.4}
+      - {pause: 2.5}

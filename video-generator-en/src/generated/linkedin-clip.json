@@ -1,0 +1,328 @@
+{
+ "id": "linkedin-clip",
+ "output": "linkedin-clip-slow.mp4",
+ "title": "Solve your first Rubik's Cube",
+ "width": 1080,
+ "height": 1350,
+ "track": "audio/linkedin-clip/narration.wav",
+ "duration": 105.670042,
+ "scenes": [
+  {
+   "id": "clip",
+   "type": "clip",
+   "start": "solved",
+   "from": 0,
+   "duration": 105.670042,
+   "cues": [
+    {
+     "at": 0.5,
+     "each": 0.55,
+     "moves": [
+      "L'",
+      "F'",
+      "B",
+      "F",
+      "L'",
+      "B2",
+      "F"
+     ],
+     "lead": 0,
+     "headline": "Never solved a Rubik's Cube?",
+     "goal": "7 small steps",
+     "jump": {
+      "step": 0,
+      "index": 11
+     }
+    },
+    {
+     "at": 6.021958,
+     "each": 1.1,
+     "moves": [
+      "F'",
+      "U'",
+      "R"
+     ],
+     "lead": 0.6,
+     "step": 1,
+     "daisy": true,
+     "goal": "First, build the daisy",
+     "jump": {
+      "step": 1,
+      "index": 5
+     }
+    },
+    {
+     "at": 10.910625,
+     "each": 1.1,
+     "moves": [],
+     "lead": 0,
+     "step": 1,
+     "daisy": true,
+     "done": true,
+     "view": "top",
+     "goal": "✓ Daisy: white petals, yellow center"
+    },
+    {
+     "at": 14.660625,
+     "each": 0.85,
+     "moves": [
+      "U",
+      "F2",
+      "y",
+      "U2",
+      "F2"
+     ],
+     "lead": 0.6,
+     "step": 1,
+     "goal": "Match the side center, then turn down",
+     "jump": {
+      "step": 1,
+      "index": 13
+     }
+    },
+    {
+     "at": 19.860625,
+     "each": 1.1,
+     "moves": [],
+     "lead": 0,
+     "step": 1,
+     "done": true,
+     "view": "match",
+     "goal": "Done: cross matches all 4 side centers"
+    },
+    {
+     "at": 26.210625,
+     "each": 0.6,
+     "moves": [
+      "R",
+      "U",
+      "R'",
+      "U'",
+      "R",
+      "U",
+      "R'",
+      "U'"
+     ],
+     "lead": 0.6,
+     "step": 2,
+     "goal": "Add the 4 white corners",
+     "jump": {
+      "step": 2,
+      "index": 23
+     }
+    },
+    {
+     "at": 31.960625,
+     "each": 1.1,
+     "moves": [],
+     "lead": 0,
+     "step": 2,
+     "done": true,
+     "view": "under",
+     "goal": "Done: first layer"
+    },
+    {
+     "at": 35.910625,
+     "each": 0.6,
+     "moves": [
+      "L'",
+      "U",
+      "L",
+      "U",
+      "F",
+      "U'",
+      "F'"
+     ],
+     "lead": 0.6,
+     "step": 3,
+     "goal": "Put 4 edges into the middle layer",
+     "jump": {
+      "step": 3,
+      "index": 9
+     }
+    },
+    {
+     "at": 41.060625,
+     "each": 1.1,
+     "moves": [],
+     "lead": 0,
+     "step": 3,
+     "done": true,
+     "view": "around",
+     "goal": "Done: two full layers"
+    },
+    {
+     "at": 45.010625000000005,
+     "each": 0.55,
+     "moves": [
+      "F",
+      "R",
+      "U",
+      "R'",
+      "U'",
+      "R",
+      "U",
+      "R'",
+      "U'",
+      "F'"
+     ],
+     "lead": 0.6,
+     "step": 4,
+     "goal": "Make a yellow cross on top",
+     "jump": {
+      "step": 4,
+      "index": 0
+     }
+    },
+    {
+     "at": 51.46062500000001,
+     "each": 1.1,
+     "moves": [],
+     "lead": 0,
+     "step": 4,
+     "done": true,
+     "view": "top",
+     "goal": "Done: yellow cross"
+    },
+    {
+     "at": 55.41062500000001,
+     "each": 0.6,
+     "moves": [
+      "R",
+      "U",
+      "R'",
+      "U",
+      "R",
+      "U2",
+      "R'",
+      "U"
+     ],
+     "lead": 0.6,
+     "step": 5,
+     "goal": "Match the top edges to the sides",
+     "jump": {
+      "step": 5,
+      "index": 2
+     }
+    },
+    {
+     "at": 61.16062500000001,
+     "each": 1.1,
+     "moves": [],
+     "lead": 0,
+     "step": 5,
+     "done": true,
+     "view": "around",
+     "goal": "Done: edges match all 4 sides"
+    },
+    {
+     "at": 65.11062500000001,
+     "each": 0.6,
+     "moves": [
+      "R",
+      "U'",
+      "L'",
+      "U",
+      "R'",
+      "U'",
+      "L",
+      "U"
+     ],
+     "lead": 0.6,
+     "step": 6,
+     "goal": "Move each top corner to its place",
+     "jump": {
+      "step": 6,
+      "index": 9
+     }
+    },
+    {
+     "at": 70.86062500000001,
+     "each": 1.1,
+     "moves": [],
+     "lead": 0,
+     "step": 6,
+     "done": true,
+     "view": "around",
+     "goal": "Done: corners in place (twisted is OK)"
+    },
+    {
+     "at": 75.69404200000001,
+     "each": 1.4,
+     "moves": [
+      "x2"
+     ],
+     "lead": 0.6,
+     "step": 7,
+     "goal": "Turn the cube upside down",
+     "jump": {
+      "step": 7,
+      "index": 0
+     }
+    },
+    {
+     "at": 78.902584,
+     "each": 0.45,
+     "moves": [
+      "R",
+      "U",
+      "R'",
+      "U'",
+      "R",
+      "U",
+      "R'",
+      "U'",
+      "D",
+      "R",
+      "U",
+      "R'",
+      "U'",
+      "R",
+      "U",
+      "R'",
+      "U'",
+      "R",
+      "U",
+      "R'",
+      "U'",
+      "R",
+      "U",
+      "R'",
+      "U'",
+      "D'"
+     ],
+     "lead": 0,
+     "follow": true,
+     "step": 7,
+     "goal": "Repeat R U R' U' and keep going"
+    },
+    {
+     "at": 90.952584,
+     "each": 1.1,
+     "moves": [],
+     "lead": 0,
+     "step": 7,
+     "done": true,
+     "view": "around",
+     "goal": "Done: all 6 sides"
+    },
+    {
+     "at": 94.902584,
+     "each": 1.4,
+     "moves": [
+      "x2"
+     ],
+     "lead": 0,
+     "headline": "Your turn.",
+     "url": true
+    },
+    {
+     "at": 102.820042,
+     "each": 1.1,
+     "moves": [],
+     "lead": 0
+    }
+   ]
+  }
+ ]
+}
