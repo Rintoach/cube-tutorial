@@ -52,3 +52,44 @@
 .website-sticker.rest{filter:brightness(.68)!important}
 .clip-bottom small{font-size:34px;color:#7fe3d8}
 .clip-offer,.clip-detail{margin:0;text-align:center}.clip-offer{font-size:66px;font-weight:800;color:#ffd83d;line-height:1}.clip-detail{font-size:42px;font-weight:600;color:#f4f7fb}
+
+/* ---- how to do the step: pattern or tip ---- */
+.clip .cube-stage{inset:180px 0 400px}.clip-bottom{gap:20px}
+.clip-how{height:76px;display:flex;align-items:center;justify-content:center;gap:10px}
+.clip-how em{font-style:normal;font-size:26px;font-weight:800;letter-spacing:.08em;color:#42c8ba;margin-right:8px}
+.clip-how b{min-width:70px;padding:9px 10px;text-align:center;font-size:42px;font-weight:800;line-height:1.1;color:#f4f7fb;background:#182b35;border:2px solid #35505d;border-radius:14px}
+.clip-how b.now{color:#071116;background:#ffd83d;border-color:#ffd83d}
+.how-tip{font-size:42px;font-weight:700;color:#7fe3d8}
+
+/* ---- every color stays visible; only the pieces to watch are outlined ---- */
+.website-sticker.rest{filter:brightness(.8)!important}
+.website-sticker.output,.focus-center .website-cubie.center .website-sticker,.focus-edge .website-cubie.edge .website-sticker,.focus-corner .website-cubie.corner .website-sticker{filter:none!important;border-color:#fff!important;box-shadow:0 0 0 2.5px #fff,0 0 13px 5px rgba(64,232,255,.95)!important;z-index:2}
+.focus-center .website-cubie:not(.center) .website-sticker,.focus-edge .website-cubie:not(.edge) .website-sticker,.focus-corner .website-cubie:not(.corner) .website-sticker{filter:brightness(.8)!important}
+
+/* ---- full lesson ---- */
+.lesson-top{position:absolute;top:44px;left:80px;right:80px;display:flex;align-items:center;gap:26px}.lesson-top h1{font-size:62px;font-weight:800;margin:0}
+.lesson-top b{display:grid;place-items:center;width:86px;height:86px;border-radius:22px;background:#42c8ba;color:#071116;font-size:52px;font-weight:800}.lesson-top b.ok{background:#ffd83d}
+.lesson-top .clip-dots{margin-left:auto;gap:12px}.lesson-top .clip-dots i{width:58px;height:12px}
+.lesson .cube-stage{inset:130px auto 215px 0;width:1130px}
+.lesson .website-sticker.bottom{filter:brightness(1)}.lesson .website-sticker.bottom.rest{filter:brightness(.8)!important}
+.lesson .move-cue.right{left:calc(50% + 345px);top:50%}.lesson .move-cue.left{left:calc(50% - 445px);top:50%}.lesson .move-cue.top{left:calc(50% + 255px);bottom:calc(50% + 225px)}
+.lesson .move-cue.bottom{left:calc(50% + 255px);top:calc(50% + 205px)}.lesson .move-cue.front{left:calc(50% - 395px);top:calc(50% - 300px)}
+.move-cue .round{fill:none;stroke:#42c8ba;stroke-width:15}
+.card{position:absolute;left:1150px;top:300px;width:690px;padding:38px 44px;border-radius:26px;background:#0d1c25e8;border:2px solid #2c4b59;border-left:10px solid #42c8ba}
+.card em{display:block;font-style:normal;font-size:30px;font-weight:800;letter-spacing:.08em;color:#42c8ba;margin-bottom:16px}.card p{margin:14px 0;font-size:39px;font-weight:700;line-height:1.28;color:#f4f7fb}
+.check-card{border-left-color:#ffd83d}.check-card em{color:#ffd83d}
+.lesson-bottom{position:absolute;left:0;right:0;bottom:42px;height:180px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:14px}
+.lesson-bottom>p{margin:0;font-size:46px;font-weight:800;color:#f4f7fb}
+.lesson-bottom .clip-how b{min-width:82px;font-size:48px}
+.recap{position:absolute;inset:170px 80px 50px;display:grid;gap:9px}
+.recap-row{display:grid;grid-template-columns:70px 470px 700px 1fr;align-items:center;gap:20px;padding:0 24px;border-radius:16px;background:#0d1c25}.recap-row b{font-size:42px;color:#42c8ba}.recap-row strong{font-size:38px}.recap-row span{font-size:34px;font-weight:700}.recap-row .alg{display:flex;gap:9px}
+.recap-row i{font-style:normal;min-width:66px;text-align:center;padding:7px 8px;border-radius:11px;background:#1b323e;font-size:38px;font-weight:800}.recap-row em{font-style:normal;font-size:29px;color:#b4c5cd}
+.finish>div:first-child{position:absolute;left:1000px;top:330px;width:860px}.finish h1{font-size:110px}.finish p{font-size:44px;margin:20px 0 40px;color:#f4f7fb}.finish .website-cube-scene{transform:scale(2.7) rotateX(-22deg) rotateY(-32deg)}.finish .cube-stage{width:1000px}
+.clip-url{white-space:nowrap;display:inline-block}.finish .clip-url{font-size:47px}
+
+/* ---- YouTube thumbnail ---- */
+.thumb{background:radial-gradient(circle at 70% 45%,#1d5563,#071018 68%)}.thumb-text{position:absolute;left:56px;top:92px;z-index:3}.thumb-text h1{font-size:122px;font-weight:800;line-height:1;margin:0 0 40px;text-shadow:0 6px 30px #000a}
+.thumb-text b{display:inline-block;font-size:72px;font-weight:800;color:#071116;background:#ffd83d;border-radius:22px;padding:14px 34px}
+.thumb-mixed,.thumb-solved{position:absolute}.thumb-mixed{left:690px;top:-30px;width:320px;height:400px;opacity:.95}.thumb-solved{left:800px;top:240px;width:460px;height:460px}
+.thumb .cube-stage{inset:0}.thumb-mixed .website-cube-scene{transform:scale(1.15) rotateX(-22deg) rotateY(-32deg)}.thumb-solved .website-cube-scene{transform:scale(1.95) rotateX(-22deg) rotateY(-32deg)}
+.thumb-mixed{left:680px;top:-75px}.thumb-mixed .website-cube-scene{transform:scale(.98) rotateX(-22deg) rotateY(-32deg)}.thumb-solved{left:800px;top:215px}.thumb-solved .website-cube-scene{transform:scale(1.75) rotateX(-22deg) rotateY(-32deg)}

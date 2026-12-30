@@ -1,0 +1,4337 @@
+{
+ "id": "cube-full",
+ "output": "solve-your-first-rubiks-cube.mp4",
+ "title": "Solve Your First Rubik's Cube",
+ "subtitle": "The complete beginner tutorial, in 7 steps",
+ "width": 1920,
+ "height": 1080,
+ "track": "audio/cube-full/narration.wav",
+ "duration": 831.838626,
+ "scenes": [
+  {
+   "id": "title",
+   "type": "title",
+   "chapter": "Introduction",
+   "start": "scrambled",
+   "from": 0,
+   "duration": 16.436833,
+   "cues": [
+    {
+     "at": 0.5,
+     "each": 1.1,
+     "moves": [],
+     "lead": 0
+    },
+    {
+     "at": 5.512083,
+     "each": 1.1,
+     "moves": [],
+     "lead": 0,
+     "start": []
+    },
+    {
+     "at": 12.238332999999999,
+     "each": 1.1,
+     "moves": [],
+     "lead": 0,
+     "start": [
+      "U2",
+      "R'",
+      "B2",
+      "R2",
+      "U2",
+      "L2",
+      "B",
+      "D",
+      "R'",
+      "L2",
+      "D",
+      "L'",
+      "F'",
+      "B",
+      "F",
+      "L'",
+      "B2",
+      "F"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pieces",
+   "type": "pieces",
+   "chapter": "The pieces and the hold",
+   "from": 16.436833,
+   "duration": 17.41475,
+   "cues": [
+    {
+     "at": 0.5,
+     "each": 1.1,
+     "moves": [],
+     "lead": 0,
+     "focus": "center",
+     "caption": "Centers: 1 color. They never move."
+    },
+    {
+     "at": 5.536667,
+     "each": 1.1,
+     "moves": [],
+     "lead": 0,
+     "focus": "center",
+     "caption": "The center sets the color of its face."
+    },
+    {
+     "at": 9.224625,
+     "each": 1.1,
+     "moves": [],
+     "lead": 0,
+     "focus": "edge",
+     "caption": "Edges: 2 colors."
+    },
+    {
+     "at": 10.900417,
+     "each": 1.1,
+     "moves": [],
+     "lead": 0,
+     "focus": "corner",
+     "caption": "Corners: 3 colors."
+    },
+    {
+     "at": 12.977917,
+     "each": 1.1,
+     "moves": [],
+     "lead": 0,
+     "focus": "center",
+     "caption": "Match every piece to the centers."
+    }
+   ]
+  },
+  {
+   "id": "hold",
+   "type": "hold",
+   "start": "scrambled",
+   "from": 33.851583000000005,
+   "duration": 9.172417,
+   "cues": [
+    {
+     "at": 0.5,
+     "each": 1.1,
+     "moves": [],
+     "lead": 0,
+     "caption": "Yellow center on top. White on the bottom."
+    },
+    {
+     "at": 6.095625,
+     "each": 1.1,
+     "moves": [],
+     "lead": 0,
+     "caption": "Keep this hold until step 7."
+    }
+   ]
+  },
+  {
+   "id": "faces",
+   "type": "faces",
+   "chapter": "How to read the moves",
+   "from": 43.024,
+   "duration": 11.376291,
+   "cues": [
+    {
+     "at": 0.5,
+     "each": 1.1,
+     "moves": [],
+     "lead": 0,
+     "caption": "Every face has a letter."
+    },
+    {
+     "at": 2.333958,
+     "each": 1.1,
+     "moves": [],
+     "lead": 0,
+     "letter": "R"
+    },
+    {
+     "at": 3.448416,
+     "each": 1.1,
+     "moves": [],
+     "lead": 0,
+     "letter": "L"
+    },
+    {
+     "at": 4.477583,
+     "each": 1.1,
+     "moves": [],
+     "lead": 0,
+     "letter": "U"
+    },
+    {
+     "at": 5.915083,
+     "each": 1.1,
+     "moves": [],
+     "lead": 0,
+     "letter": "D"
+    },
+    {
+     "at": 8.222291,
+     "each": 1.1,
+     "moves": [],
+     "lead": 0,
+     "letter": "F"
+    },
+    {
+     "at": 9.509124,
+     "each": 1.1,
+     "moves": [],
+     "lead": 0,
+     "letter": "B"
+    }
+   ]
+  },
+  {
+   "id": "r-turn",
+   "type": "move",
+   "show": [
+    "R"
+   ],
+   "from": 54.400291,
+   "duration": 16.826834,
+   "cues": [
+    {
+     "at": 0.5,
+     "each": 1.1,
+     "moves": [],
+     "lead": 0,
+     "caption": "One letter = one quarter turn clockwise."
+    },
+    {
+     "at": 6.578749999999999,
+     "each": 1.1,
+     "moves": [],
+     "lead": 0,
+     "caption": "R = right face, clockwise."
+    },
+    {
+     "at": 7.947291999999999,
+     "each": 1.1,
+     "moves": [
+      "R"
+     ],
+     "lead": 0
+    },
+    {
+     "at": 9.397292,
+     "each": 1.1,
+     "moves": [],
+     "lead": 0
+    },
+    {
+     "at": 10.445542,
+     "each": 1.1,
+     "moves": [],
+     "lead": 0,
+     "reset": true
+    },
+    {
+     "at": 10.845542,
+     "each": 1.1,
+     "moves": [
+      "R"
+     ],
+     "lead": 0
+    },
+    {
+     "at": 12.295542000000001,
+     "each": 1.1,
+     "moves": [],
+     "lead": 0,
+     "caption": "Your turn: R"
+    },
+    {
+     "at": 13.976834,
+     "each": 1.1,
+     "moves": [],
+     "lead": 0
+    }
+   ]
+  },
+  {
+   "id": "r-prime",
+   "type": "move",
+   "show": [
+    "R'"
+   ],
+   "setup": [
+    "R"
+   ],
+   "from": 71.227125,
+   "duration": 11.356708,
+   "cues": [
+    {
+     "at": 0.5,
+     "each": 1.1,
+     "moves": [],
+     "lead": 0,
+     "caption": "The mark ' means the other way."
+    },
+    {
+     "at": 4.4186250000000005,
+     "each": 1.1,
+     "moves": [],
+     "lead": 0,
+     "caption": "R' = right face, counter-clockwise."
+    },
+    {
+     "at": 5.9405,
+     "each": 1.1,
+     "moves": [
+      "R'"
+     ],
+     "lead": 0
+    },
+    {
+     "at": 7.3905,
+     "each": 1.1,
+     "moves": [],
+     "lead": 0,
+     "caption": "Your turn: R'"
+    },
+    {
+     "at": 8.506708,
+     "each": 1.1,
+     "moves": [],
+     "lead": 0
+    }
+   ]
+  },
+  {
+   "id": "u-double",
+   "type": "move",
+   "show": [
+    "U2"
+   ],
+   "from": 82.583833,
+   "duration": 7.998291999999999,
+   "cues": [
+    {
+     "at": 0.5,
+     "each": 1.1,
+     "moves": [],
+     "lead": 0,
+     "caption": "U2 = turn the top twice."
+    },
+    {
+     "at": 4.498292,
+     "each": 1.1,
+     "moves": [
+      "U",
+      "U"
+     ],
+     "lead": 0
+    },
+    {
+     "at": 7.048292,
+     "each": 1.1,
+     "moves": [],
+     "lead": 0
+    }
+   ]
+  },
+  {
+   "id": "roadmap",
+   "type": "roadmap",
+   "start": "scrambled",
+   "chapter": "The seven steps",
+   "from": 90.58212499999999,
+   "duration": 19.997041000000003,
+   "cues": [
+    {
+     "at": 0.5,
+     "each": 1.1,
+     "moves": [],
+     "lead": 0,
+     "caption": "Seven small steps."
+    },
+    {
+     "at": 3.548458,
+     "each": 1.1,
+     "moves": [],
+     "lead": 0,
+     "step": 1
+    },
+    {
+     "at": 7.315166,
+     "each": 1.1,
+     "moves": [],
+     "lead": 0,
+     "step": 2
+    },
+    {
+     "at": 8.521874,
+     "each": 1.1,
+     "moves": [],
+     "lead": 0,
+     "step": 3
+    },
+    {
+     "at": 10.271666,
+     "each": 1.1,
+     "moves": [],
+     "lead": 0,
+     "step": 4
+    },
+    {
+     "at": 11.480208,
+     "each": 1.1,
+     "moves": [],
+     "lead": 0,
+     "step": 5
+    },
+    {
+     "at": 13.398833,
+     "each": 1.1,
+     "moves": [],
+     "lead": 0,
+     "step": 6
+    },
+    {
+     "at": 15.165666,
+     "each": 1.1,
+     "moves": [],
+     "lead": 0,
+     "step": 7
+    }
+   ]
+  },
+  {
+   "id": "step-1",
+   "type": "lesson",
+   "chapter": "Step 1: White Cross",
+   "step": 1,
+   "from": 110.57916599999999,
+   "duration": 122.85779199999999,
+   "cues": [
+    {
+     "at": 0.5,
+     "each": 1.1,
+     "moves": [],
+     "lead": 0,
+     "done": true,
+     "view": "match",
+     "expect": "done 1",
+     "card": {
+      "head": "GOAL",
+      "lines": [
+       "A white plus on the bottom",
+       "Each side color matches its side center"
+      ]
+     },
+     "start": [
+      "R",
+      "U",
+      "R'",
+      "U'",
+      "L'",
+      "U'",
+      "L",
+      "U",
+      "F",
+      "U2",
+      "F'",
+      "R2",
+      "U'",
+      "F2",
+      "U'",
+      "U",
+      "F2",
+      "U",
+      "R2"
+     ]
+    },
+    {
+     "at": 10.508458,
+     "each": 1.1,
+     "moves": [],
+     "lead": 0,
+     "view": "top",
+     "expect": "petals 4",
+     "card": {
+      "head": "PART 1",
+      "lines": [
+       "Build a daisy on top",
+       "4 white petals, yellow center"
+      ]
+     },
+     "start": [
+      "R",
+      "U",
+      "R'",
+      "U'",
+      "L'",
+      "U'",
+      "L",
+      "U",
+      "F",
+      "U2",
+      "F'",
+      "R2",
+      "U'",
+      "F2",
+      "U'",
+      "U",
+      "F2",
+      "U",
+      "R2",
+      "y'",
+      "F2",
+      "y'",
+      "F2",
+      "y'",
+      "F2",
+      "y'",
+      "F2"
+     ],
+     "marks": [
+      "white-edges"
+     ]
+    },
+    {
+     "at": 16.666999999999998,
+     "each": 1.1,
+     "moves": [],
+     "lead": 0,
+     "expect": "petals 3",
+     "card": {
+      "head": "BRING IT UP",
+      "lines": [
+       "Edge in the middle layer:",
+       "white on the front → R",
+       "white on the right → F'"
+      ]
+     },
+     "start": [
+      "R",
+      "U",
+      "R'",
+      "U'",
+      "L'",
+      "U'",
+      "L",
+      "U",
+      "F",
+      "U2",
+      "F'",
+      "R2",
+      "U'",
+      "F2",
+      "U'",
+      "U",
+      "F2",
+      "U",
+      "R2",
+      "y'",
+      "F2",
+      "y'",
+      "F2",
+      "y'",
+      "F2",
+      "y'",
+      "F2",
+      "R'"
+     ],
+     "marks": [
+      "red+white"
+     ]
+    },
+    {
+     "at": 22.995541999999997,
+     "each": 1.4,
+     "moves": [
+      "R"
+     ],
+     "lead": 0,
+     "line": "White on the front: R",
+     "marks": [
+      "red+white"
+     ]
+    },
+    {
+     "at": 25.398749999999996,
+     "each": 1.1,
+     "moves": [],
+     "lead": 0,
+     "expect": "petals 3",
+     "start": [
+      "R",
+      "U",
+      "R'",
+      "U'",
+      "L'",
+      "U'",
+      "L",
+      "U",
+      "F",
+      "U2",
+      "F'",
+      "R2",
+      "U'",
+      "F2",
+      "U'",
+      "U",
+      "F2",
+      "U",
+      "R2",
+      "y'",
+      "F2",
+      "y'",
+      "F2",
+      "y'",
+      "F2",
+      "y'",
+      "F2",
+      "F"
+     ],
+     "marks": [
+      "blue+white"
+     ]
+    },
+    {
+     "at": 27.566082999999995,
+     "each": 1.4,
+     "moves": [
+      "F'"
+     ],
+     "lead": 0,
+     "line": "White on the right: F'",
+     "marks": [
+      "blue+white"
+     ]
+    },
+    {
+     "at": 30.447540999999994,
+     "each": 1.1,
+     "moves": [],
+     "lead": 0,
+     "expect": "petals 3",
+     "card": {
+      "head": "BRING IT UP",
+      "lines": [
+       "White facing down → F2"
+      ]
+     },
+     "start": [
+      "R",
+      "U",
+      "R'",
+      "U'",
+      "L'",
+      "U'",
+      "L",
+      "U",
+      "F",
+      "U2",
+      "F'",
+      "R2",
+      "U'",
+      "F2",
+      "U'",
+      "U",
+      "F2",
+      "U",
+      "R2",
+      "y'",
+      "F2",
+      "y'",
+      "F2",
+      "y'",
+      "F2",
+      "y'",
+      "F2",
+      "F2"
+     ],
+     "marks": [
+      "blue+white"
+     ]
+    },
+    {
+     "at": 35.166957999999994,
+     "each": 1,
+     "moves": [
+      "F",
+      "F"
+     ],
+     "lead": 0,
+     "line": "White facing down: F2",
+     "marks": [
+      "blue+white"
+     ]
+    },
+    {
+     "at": 37.516957999999995,
+     "each": 1.1,
+     "moves": [],
+     "lead": 0,
+     "card": {
+      "head": "BRING IT UP",
+      "lines": [
+       "White facing you:",
+       "top layer → F, bottom layer → F'",
+       "then clear the spot, and R"
+      ]
+     },
+     "start": [
+      "R",
+      "U",
+      "R'",
+      "U'",
+      "L'",
+      "U'",
+      "L",
+      "U",
+      "F",
+      "U2",
+      "F'",
+      "R2",
+      "U'",
+      "F2",
+      "U'",
+      "U",
+      "F2",
+      "U",
+      "R2",
+      "y'",
+      "F2",
+      "y'",
+      "F2",
+      "y'",
+      "F2",
+      "y'",
+      "F2",
+      "R'",
+      "U'",
+      "F'"
+     ],
+     "marks": [
+      "red+white"
+     ]
+    },
+    {
+     "at": 41.437082999999994,
+     "each": 1.3,
+     "moves": [
+      "F"
+     ],
+     "lead": 0,
+     "line": "Top layer, white facing you: F",
+     "marks": [
+      "red+white"
+     ]
+    },
+    {
+     "at": 43.432582999999994,
+     "each": 1.3,
+     "moves": [
+      "U"
+     ],
+     "lead": 0,
+     "line": "Clear the spot above it",
+     "marks": [
+      "red+white"
+     ]
+    },
+    {
+     "at": 45.75316599999999,
+     "each": 1.3,
+     "moves": [
+      "R"
+     ],
+     "lead": 0,
+     "line": "And bring it up: R",
+     "marks": [
+      "red+white"
+     ]
+    },
+    {
+     "at": 47.59008299999999,
+     "each": 1.1,
+     "moves": [],
+     "lead": 0,
+     "start": [
+      "R",
+      "U",
+      "R'",
+      "U'",
+      "L'",
+      "U'",
+      "L",
+      "U",
+      "F",
+      "U2",
+      "F'",
+      "R2",
+      "U'",
+      "F2",
+      "U'",
+      "U",
+      "F2",
+      "U",
+      "R2",
+      "y'",
+      "F2",
+      "y'",
+      "F2",
+      "y'",
+      "F2",
+      "y'",
+      "F2",
+      "R'",
+      "U'",
+      "F"
+     ],
+     "marks": [
+      "red+white"
+     ]
+    },
+    {
+     "at": 52.79333299999999,
+     "each": 1.1,
+     "moves": [
+      "F'",
+      "U",
+      "R"
+     ],
+     "lead": 0,
+     "line": "Bottom layer, white facing you: F'",
+     "marks": [
+      "red+white"
+     ]
+    },
+    {
+     "at": 56.44333299999999,
+     "each": 1.1,
+     "moves": [],
+     "lead": 0,
+     "expect": "petals 3",
+     "card": {
+      "head": "ONE RULE",
+      "lines": [
+       "The spot on top must be empty",
+       "Turn the top to clear it"
+      ]
+     },
+     "start": [
+      "R",
+      "U",
+      "R'",
+      "U'",
+      "L'",
+      "U'",
+      "L",
+      "U",
+      "F",
+      "U2",
+      "F'",
+      "R2",
+      "U'",
+      "F2",
+      "U'",
+      "U",
+      "F2",
+      "U",
+      "R2",
+      "y'",
+      "F2",
+      "y'",
+      "F2",
+      "y'",
+      "F2",
+      "y'",
+      "F2",
+      "R'",
+      "U'"
+     ],
+     "marks": [
+      "blue+white",
+      "red+white"
+     ]
+    },
+    {
+     "at": 64.36062499999998,
+     "each": 1.4,
+     "moves": [
+      "U",
+      "R"
+     ],
+     "lead": 0,
+     "line": "Clear the spot, then bring it up",
+     "marks": [
+      "blue+white",
+      "red+white"
+     ]
+    },
+    {
+     "at": 67.51062499999999,
+     "each": 1.1,
+     "moves": [],
+     "lead": 0,
+     "view": "top",
+     "expect": "petals 4",
+     "card": {
+      "head": "CHECK",
+      "lines": [
+       "✓ 4 white petals",
+       "✓ Yellow center in the middle"
+      ]
+     },
+     "start": [
+      "R",
+      "U",
+      "R'",
+      "U'",
+      "L'",
+      "U'",
+      "L",
+      "U",
+      "F",
+      "U2",
+      "F'",
+      "R2",
+      "U'",
+      "F2",
+      "U'",
+      "U",
+      "F2",
+      "U",
+      "R2",
+      "y'",
+      "F2",
+      "y'",
+      "F2",
+      "y'",
+      "F2",
+      "y'",
+      "F2"
+     ],
+     "marks": [
+      "white-edges"
+     ]
+    },
+    {
+     "at": 70.86062499999998,
+     "each": 1.1,
+     "moves": [],
+     "lead": 0,
+     "expect": "petals 4",
+     "card": {
+      "head": "PART 2",
+      "lines": [
+       "1. Match the side center",
+       "2. Turn that side twice"
+      ]
+     },
+     "start": [
+      "R",
+      "U",
+      "R'",
+      "U'",
+      "L'",
+      "U'",
+      "L",
+      "U",
+      "F",
+      "U2",
+      "F'",
+      "R2",
+      "U'",
+      "F2",
+      "U'",
+      "U",
+      "F2",
+      "U",
+      "R2",
+      "y'",
+      "F2",
+      "U2",
+      "y'",
+      "F2",
+      "U'",
+      "y'",
+      "F2",
+      "y'",
+      "F2",
+      "U2"
+     ],
+     "marks": [
+      "blue+white",
+      "blue"
+     ]
+    },
+    {
+     "at": 75.42733299999999,
+     "each": 1.2,
+     "moves": [
+      "U",
+      "U"
+     ],
+     "lead": 0,
+     "line": "Turn the top until the colors match",
+     "marks": [
+      "blue+white",
+      "blue"
+     ]
+    },
+    {
+     "at": 80.23412499999999,
+     "each": 1.1,
+     "moves": [
+      "F",
+      "F"
+     ],
+     "lead": 0,
+     "line": "Same color? Turn that side twice",
+     "marks": [
+      "blue+white",
+      "blue"
+     ]
+    },
+    {
+     "at": 84.48266699999999,
+     "each": 1.2,
+     "moves": [
+      "y"
+     ],
+     "lead": 0,
+     "line": "Turn the whole cube to the next side"
+    },
+    {
+     "at": 87.60166699999999,
+     "each": 0.8,
+     "moves": [
+      "F",
+      "F",
+      "y",
+      "U",
+      "F",
+      "F",
+      "y",
+      "U",
+      "U",
+      "F",
+      "F"
+     ],
+     "lead": 0,
+     "line": "Match, then turn down",
+     "marks": [
+      "white-edges"
+     ]
+    },
+    {
+     "at": 96.751667,
+     "each": 1.1,
+     "moves": [],
+     "lead": 0,
+     "done": true,
+     "view": "match",
+     "expect": "done 1",
+     "card": {
+      "head": "CHECK",
+      "lines": [
+       "✓ White plus on the bottom",
+       "✓ All 4 sides match their centers"
+      ]
+     }
+    },
+    {
+     "at": 103.60166699999999,
+     "each": 1.1,
+     "moves": [],
+     "lead": 0,
+     "card": {
+      "head": "IF A SIDE IS WRONG",
+      "lines": [
+       "Turn that side twice: it goes back up",
+       "Match it again, then turn it down"
+      ]
+     },
+     "start": [
+      "R",
+      "U",
+      "R'",
+      "U'",
+      "L'",
+      "U'",
+      "L",
+      "U",
+      "F",
+      "U2",
+      "F'",
+      "R2",
+      "U'",
+      "F2",
+      "U'",
+      "U",
+      "F2",
+      "U",
+      "R2",
+      "F2",
+      "y2",
+      "F2",
+      "U2",
+      "F2",
+      "y2",
+      "F2"
+     ],
+     "marks": [
+      "green+white",
+      "blue"
+     ]
+    },
+    {
+     "at": 110.16933399999999,
+     "each": 0.9,
+     "moves": [
+      "F",
+      "F",
+      "y2",
+      "F",
+      "F"
+     ],
+     "lead": 0,
+     "line": "Bring the wrong ones back up",
+     "marks": [
+      "green+white",
+      "blue"
+     ]
+    },
+    {
+     "at": 115.05779199999999,
+     "each": 0.9,
+     "moves": [
+      "U",
+      "U",
+      "F",
+      "F",
+      "y2",
+      "F",
+      "F"
+     ],
+     "lead": 0,
+     "line": "Match them, and turn them down again",
+     "marks": [
+      "white-edges"
+     ]
+    },
+    {
+     "at": 121.707792,
+     "each": 1.1,
+     "moves": [],
+     "lead": 0,
+     "expect": "done 1"
+    }
+   ]
+  },
+  {
+   "id": "step-2",
+   "type": "lesson",
+   "chapter": "Step 2: White Corners",
+   "step": 2,
+   "from": 233.43695799999998,
+   "duration": 79.01629199999999,
+   "cues": [
+    {
+     "at": 0.5,
+     "each": 1.1,
+     "moves": [],
+     "lead": 0,
+     "done": true,
+     "view": "under",
+     "expect": "done 2",
+     "card": {
+      "head": "GOAL",
+      "lines": [
+       "The whole white side",
+       "The bottom row matches every side center"
+      ]
+     },
+     "start": [
+      "U",
+      "R",
+      "U'",
+      "R'",
+      "U",
+      "R",
+      "U'",
+      "L'",
+      "U",
+      "R'",
+      "U'",
+      "L",
+      "R",
+      "U",
+      "R'",
+      "U'"
+     ]
+    },
+    {
+     "at": 5.85,
+     "each": 1.1,
+     "moves": [],
+     "lead": 0,
+     "card": {
+      "head": "FIND",
+      "lines": [
+       "A white corner in the top layer",
+       "Look at its two other colors"
+      ]
+     },
+     "start": [
+      "U",
+      "R",
+      "U'",
+      "R'",
+      "U",
+      "R",
+      "U'",
+      "L'",
+      "U",
+      "R'",
+      "U'",
+      "L",
+      "R",
+      "U",
+      "R'",
+      "U'",
+      "U",
+      "R",
+      "U'",
+      "R'",
+      "U'"
+     ],
+     "marks": [
+      "blue+red+white"
+     ]
+    },
+    {
+     "at": 10.097667,
+     "each": 1.6,
+     "moves": [
+      "U"
+     ],
+     "lead": 0,
+     "line": "Move it above its own place",
+     "marks": [
+      "blue+red+white"
+     ]
+    },
+    {
+     "at": 15.54375,
+     "each": 1.1,
+     "moves": [],
+     "lead": 0,
+     "line": "The corner sits between its two colors",
+     "marks": [
+      "blue+red+white",
+      "blue",
+      "red"
+     ]
+    },
+    {
+     "at": 21.550542,
+     "each": 1.1,
+     "moves": [],
+     "lead": 0,
+     "alg": "R U R' U'",
+     "card": {
+      "head": "THE PATTERN",
+      "lines": [
+       "4 moves, front right",
+       "Repeat until the corner is in"
+      ]
+     },
+     "marks": [
+      "blue+red+white"
+     ]
+    },
+    {
+     "at": 25.388667,
+     "each": 1.25,
+     "moves": [
+      "R"
+     ],
+     "lead": 0,
+     "alg": "R U R' U'",
+     "light": 0,
+     "line": "R = right side up",
+     "marks": [
+      "blue+red+white"
+     ]
+    },
+    {
+     "at": 26.988667000000003,
+     "each": 1.25,
+     "moves": [
+      "U"
+     ],
+     "lead": 0,
+     "alg": "R U R' U'",
+     "light": 1,
+     "line": "U = top to the left",
+     "marks": [
+      "blue+red+white"
+     ]
+    },
+    {
+     "at": 28.588667000000004,
+     "each": 1.25,
+     "moves": [
+      "R'"
+     ],
+     "lead": 0,
+     "alg": "R U R' U'",
+     "light": 2,
+     "line": "R' = right side down",
+     "marks": [
+      "blue+red+white"
+     ]
+    },
+    {
+     "at": 30.188667000000006,
+     "each": 1.25,
+     "moves": [
+      "U'"
+     ],
+     "lead": 0,
+     "alg": "R U R' U'",
+     "light": 3,
+     "line": "U' = top to the right",
+     "marks": [
+      "blue+red+white"
+     ]
+    },
+    {
+     "at": 31.788667000000007,
+     "each": 1.1,
+     "moves": [],
+     "lead": 0,
+     "expect": "done 2",
+     "line": "It is in, with white facing down",
+     "marks": [
+      "blue+red+white"
+     ]
+    },
+    {
+     "at": 35.30737500000001,
+     "each": 1.1,
+     "moves": [],
+     "lead": 0,
+     "start": [
+      "U",
+      "R",
+      "U'",
+      "R'",
+      "U",
+      "R",
+      "U'",
+      "L'",
+      "U",
+      "R'",
+      "U'",
+      "L",
+      "R",
+      "U",
+      "R'",
+      "U'",
+      "U",
+      "R",
+      "U'",
+      "R'",
+      "U",
+      "R",
+      "U'",
+      "R'",
+      "U",
+      "R",
+      "U'",
+      "R'"
+     ],
+     "marks": [
+      "blue+red+white"
+     ]
+    },
+    {
+     "at": 40.66312500000001,
+     "each": 0.75,
+     "moves": [
+      "R",
+      "U",
+      "R'",
+      "U'",
+      "R",
+      "U",
+      "R'",
+      "U'",
+      "R",
+      "U",
+      "R'",
+      "U'"
+     ],
+     "lead": 0,
+     "alg": "R U R' U'",
+     "line": "Repeat until the corner is in",
+     "marks": [
+      "blue+red+white"
+     ]
+    },
+    {
+     "at": 50.01312500000001,
+     "each": 1.1,
+     "moves": [],
+     "lead": 0,
+     "expect": "done 2",
+     "line": "White facing down: stop",
+     "marks": [
+      "blue+red+white"
+     ]
+    },
+    {
+     "at": 50.81312500000001,
+     "each": 1.1,
+     "moves": [],
+     "lead": 0,
+     "card": {
+      "head": "STUCK AT THE BOTTOM?",
+      "lines": [
+       "Do the 4 moves once",
+       "The corner comes up to the top",
+       "Then put it in as normal"
+      ]
+     },
+     "start": [
+      "U",
+      "R",
+      "U'",
+      "R'",
+      "U",
+      "R",
+      "U'",
+      "L'",
+      "U",
+      "R'",
+      "U'",
+      "L",
+      "R",
+      "U",
+      "R'",
+      "U'",
+      "U",
+      "R",
+      "U'",
+      "R'",
+      "U",
+      "R",
+      "U'",
+      "R'",
+      "U",
+      "R",
+      "U'",
+      "R'",
+      "U",
+      "R",
+      "U'",
+      "R'"
+     ],
+     "marks": [
+      "blue+red+white"
+     ]
+    },
+    {
+     "at": 58.96925,
+     "each": 0.95,
+     "moves": [
+      "R",
+      "U",
+      "R'",
+      "U'"
+     ],
+     "lead": 0,
+     "alg": "R U R' U'",
+     "line": "Once, to bring it up",
+     "marks": [
+      "blue+red+white"
+     ]
+    },
+    {
+     "at": 63.11925,
+     "each": 0.7,
+     "moves": [
+      "R",
+      "U",
+      "R'",
+      "U'",
+      "R",
+      "U",
+      "R'",
+      "U'",
+      "R",
+      "U",
+      "R'",
+      "U'"
+     ],
+     "lead": 0,
+     "alg": "R U R' U'",
+     "line": "Then put it in as normal",
+     "marks": [
+      "blue+red+white"
+     ]
+    },
+    {
+     "at": 71.86925,
+     "each": 1.1,
+     "moves": [],
+     "lead": 0,
+     "done": true,
+     "view": "under",
+     "expect": "done 2",
+     "card": {
+      "head": "CHECK",
+      "lines": [
+       "✓ The bottom is all white",
+       "✓ The bottom row matches all 4 centers"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "step-3",
+   "type": "lesson",
+   "chapter": "Step 3: Second Layer Edges",
+   "step": 3,
+   "from": 312.45324999999997,
+   "duration": 108.17091799999997,
+   "cues": [
+    {
+     "at": 0.5,
+     "each": 1.1,
+     "moves": [],
+     "lead": 0,
+     "done": true,
+     "view": "around",
+     "expect": "done 3",
+     "card": {
+      "head": "GOAL",
+      "lines": [
+       "Fill the middle layer",
+       "Two full layers, all the way around"
+      ]
+     },
+     "start": [
+      "F'",
+      "U'",
+      "F",
+      "U",
+      "R",
+      "U",
+      "R'",
+      "U'",
+      "R",
+      "U'",
+      "L'",
+      "U",
+      "R'",
+      "U'",
+      "L",
+      "U",
+      "U",
+      "R",
+      "U'",
+      "R'",
+      "U'",
+      "F'",
+      "U",
+      "F"
+     ]
+    },
+    {
+     "at": 6.988582999999999,
+     "each": 1.1,
+     "moves": [],
+     "lead": 0,
+     "card": {
+      "head": "FIND",
+      "lines": [
+       "A top edge with no yellow",
+       "Match its side color to the center"
+      ]
+     },
+     "start": [
+      "F'",
+      "U'",
+      "F",
+      "U",
+      "R",
+      "U",
+      "R'",
+      "U'",
+      "R",
+      "U'",
+      "L'",
+      "U",
+      "R'",
+      "U'",
+      "L",
+      "U",
+      "U",
+      "R",
+      "U'",
+      "R'",
+      "U'",
+      "F'",
+      "U",
+      "F",
+      "F'",
+      "U'",
+      "F",
+      "U",
+      "R",
+      "U",
+      "R'",
+      "U'",
+      "U'"
+     ],
+     "marks": [
+      "blue+red"
+     ]
+    },
+    {
+     "at": 10.832332999999998,
+     "each": 1.6,
+     "moves": [
+      "U"
+     ],
+     "lead": 0,
+     "line": "Match the side color to the center",
+     "marks": [
+      "blue+red"
+     ]
+    },
+    {
+     "at": 14.439165999999998,
+     "each": 1.1,
+     "moves": [],
+     "lead": 0,
+     "line": "The top color tells you where it goes",
+     "marks": [
+      "blue+red",
+      "red"
+     ]
+    },
+    {
+     "at": 20.594958,
+     "each": 1.1,
+     "moves": [],
+     "lead": 0,
+     "alg": "U R U' R' U' F' U F",
+     "card": {
+      "head": "GOES RIGHT",
+      "lines": [
+       "Top color = right center",
+       "8 moves"
+      ]
+     },
+     "marks": [
+      "blue+red"
+     ]
+    },
+    {
+     "at": 22.516499999999997,
+     "each": 1.25,
+     "moves": [
+      "U"
+     ],
+     "lead": 0,
+     "alg": "U R U' R' U' F' U F",
+     "light": 0,
+     "line": "U = top to the left",
+     "marks": [
+      "blue+red"
+     ]
+    },
+    {
+     "at": 24.1165,
+     "each": 1.25,
+     "moves": [
+      "R"
+     ],
+     "lead": 0,
+     "alg": "U R U' R' U' F' U F",
+     "light": 1,
+     "line": "R = right side up",
+     "marks": [
+      "blue+red"
+     ]
+    },
+    {
+     "at": 25.7165,
+     "each": 1.25,
+     "moves": [
+      "U'"
+     ],
+     "lead": 0,
+     "alg": "U R U' R' U' F' U F",
+     "light": 2,
+     "line": "U' = top to the right",
+     "marks": [
+      "blue+red"
+     ]
+    },
+    {
+     "at": 27.3165,
+     "each": 1.25,
+     "moves": [
+      "R'"
+     ],
+     "lead": 0,
+     "alg": "U R U' R' U' F' U F",
+     "light": 3,
+     "line": "R' = right side down",
+     "marks": [
+      "blue+red"
+     ]
+    },
+    {
+     "at": 28.916500000000003,
+     "each": 1.25,
+     "moves": [
+      "U'"
+     ],
+     "lead": 0,
+     "alg": "U R U' R' U' F' U F",
+     "light": 4,
+     "line": "U' = top to the right",
+     "marks": [
+      "blue+red"
+     ]
+    },
+    {
+     "at": 30.516500000000004,
+     "each": 1.25,
+     "moves": [
+      "F'"
+     ],
+     "lead": 0,
+     "alg": "U R U' R' U' F' U F",
+     "light": 5,
+     "line": "F' = front, counter-clockwise",
+     "marks": [
+      "blue+red"
+     ]
+    },
+    {
+     "at": 32.605167,
+     "each": 1.25,
+     "moves": [
+      "U"
+     ],
+     "lead": 0,
+     "alg": "U R U' R' U' F' U F",
+     "light": 6,
+     "line": "U = top to the left",
+     "marks": [
+      "blue+red"
+     ]
+    },
+    {
+     "at": 34.205167,
+     "each": 1.25,
+     "moves": [
+      "F"
+     ],
+     "lead": 0,
+     "alg": "U R U' R' U' F' U F",
+     "light": 7,
+     "line": "F = front, clockwise",
+     "marks": [
+      "blue+red"
+     ]
+    },
+    {
+     "at": 35.809292,
+     "each": 1.1,
+     "moves": [],
+     "lead": 0,
+     "expect": "done 3",
+     "line": "The edge is in",
+     "marks": [
+      "blue+red"
+     ]
+    },
+    {
+     "at": 38.159292,
+     "each": 1.1,
+     "moves": [],
+     "lead": 0,
+     "start": [
+      "F'",
+      "U'",
+      "F",
+      "U",
+      "R",
+      "U",
+      "R'",
+      "U'",
+      "R",
+      "U'",
+      "L'",
+      "U",
+      "R'",
+      "U'",
+      "L",
+      "U",
+      "U",
+      "R",
+      "U'",
+      "R'",
+      "U'",
+      "F'",
+      "U",
+      "F",
+      "F'",
+      "U'",
+      "F",
+      "U",
+      "R",
+      "U",
+      "R'",
+      "U'"
+     ],
+     "marks": [
+      "blue+red"
+     ]
+    },
+    {
+     "at": 40.477917,
+     "each": 0.75,
+     "moves": [
+      "U",
+      "R",
+      "U'",
+      "R'",
+      "U'",
+      "F'",
+      "U",
+      "F"
+     ],
+     "lead": 0,
+     "alg": "U R U' R' U' F' U F",
+     "line": "Edge to the right",
+     "marks": [
+      "blue+red"
+     ]
+    },
+    {
+     "at": 46.827917,
+     "each": 1.1,
+     "moves": [],
+     "lead": 0,
+     "view": "left",
+     "card": {
+      "head": "GOES LEFT",
+      "lines": [
+       "Top color = left center",
+       "The same idea, mirrored"
+      ]
+     },
+     "start": [
+      "F'",
+      "U'",
+      "F",
+      "U",
+      "R",
+      "U",
+      "R'",
+      "U'",
+      "R",
+      "U'",
+      "L'",
+      "U",
+      "R'",
+      "U'",
+      "L",
+      "U",
+      "U",
+      "R",
+      "U'",
+      "R'",
+      "U'",
+      "F'",
+      "U",
+      "F",
+      "F",
+      "U",
+      "F'",
+      "U'",
+      "L'",
+      "U'",
+      "L",
+      "U"
+     ],
+     "marks": [
+      "blue+orange",
+      "orange"
+     ]
+    },
+    {
+     "at": 53.781084,
+     "each": 1.25,
+     "moves": [
+      "U'"
+     ],
+     "lead": 0,
+     "alg": "U' L' U L U F U' F'",
+     "light": 0,
+     "line": "U' = top to the right",
+     "view": "left",
+     "marks": [
+      "blue+orange"
+     ]
+    },
+    {
+     "at": 55.381084,
+     "each": 1.25,
+     "moves": [
+      "L'"
+     ],
+     "lead": 0,
+     "alg": "U' L' U L U F U' F'",
+     "light": 1,
+     "line": "L' = left side up",
+     "view": "left",
+     "marks": [
+      "blue+orange"
+     ]
+    },
+    {
+     "at": 56.981084,
+     "each": 1.25,
+     "moves": [
+      "U"
+     ],
+     "lead": 0,
+     "alg": "U' L' U L U F U' F'",
+     "light": 2,
+     "line": "U = top to the left",
+     "view": "left",
+     "marks": [
+      "blue+orange"
+     ]
+    },
+    {
+     "at": 58.581084000000004,
+     "each": 1.25,
+     "moves": [
+      "L"
+     ],
+     "lead": 0,
+     "alg": "U' L' U L U F U' F'",
+     "light": 3,
+     "line": "L = left side down",
+     "view": "left",
+     "marks": [
+      "blue+orange"
+     ]
+    },
+    {
+     "at": 60.181084000000006,
+     "each": 1.25,
+     "moves": [
+      "U"
+     ],
+     "lead": 0,
+     "alg": "U' L' U L U F U' F'",
+     "light": 4,
+     "line": "U = top to the left",
+     "view": "left",
+     "marks": [
+      "blue+orange"
+     ]
+    },
+    {
+     "at": 61.78108400000001,
+     "each": 1.25,
+     "moves": [
+      "F"
+     ],
+     "lead": 0,
+     "alg": "U' L' U L U F U' F'",
+     "light": 5,
+     "line": "F = front, clockwise",
+     "view": "left",
+     "marks": [
+      "blue+orange"
+     ]
+    },
+    {
+     "at": 63.385209,
+     "each": 1.25,
+     "moves": [
+      "U'"
+     ],
+     "lead": 0,
+     "alg": "U' L' U L U F U' F'",
+     "light": 6,
+     "line": "U' = top to the right",
+     "view": "left",
+     "marks": [
+      "blue+orange"
+     ]
+    },
+    {
+     "at": 64.985209,
+     "each": 1.25,
+     "moves": [
+      "F'"
+     ],
+     "lead": 0,
+     "alg": "U' L' U L U F U' F'",
+     "light": 7,
+     "line": "F' = front, counter-clockwise",
+     "view": "left",
+     "marks": [
+      "blue+orange"
+     ]
+    },
+    {
+     "at": 67.073876,
+     "each": 1.1,
+     "moves": [],
+     "lead": 0,
+     "view": "left",
+     "expect": "done 3",
+     "line": "The edge is in",
+     "marks": [
+      "blue+orange"
+     ]
+    },
+    {
+     "at": 69.42387599999999,
+     "each": 1.1,
+     "moves": [],
+     "lead": 0,
+     "view": "left",
+     "start": [
+      "F'",
+      "U'",
+      "F",
+      "U",
+      "R",
+      "U",
+      "R'",
+      "U'",
+      "R",
+      "U'",
+      "L'",
+      "U",
+      "R'",
+      "U'",
+      "L",
+      "U",
+      "U",
+      "R",
+      "U'",
+      "R'",
+      "U'",
+      "F'",
+      "U",
+      "F",
+      "F",
+      "U",
+      "F'",
+      "U'",
+      "L'",
+      "U'",
+      "L",
+      "U"
+     ],
+     "marks": [
+      "blue+orange"
+     ]
+    },
+    {
+     "at": 71.74250099999999,
+     "each": 0.75,
+     "moves": [
+      "U'",
+      "L'",
+      "U",
+      "L",
+      "U",
+      "F",
+      "U'",
+      "F'"
+     ],
+     "lead": 0,
+     "alg": "U' L' U L U F U' F'",
+     "view": "left",
+     "line": "Edge to the left",
+     "marks": [
+      "blue+orange"
+     ]
+    },
+    {
+     "at": 78.09250099999998,
+     "each": 1.1,
+     "moves": [],
+     "lead": 0,
+     "card": {
+      "head": "STUCK IN THE MIDDLE?",
+      "lines": [
+       "Hold it at the front right",
+       "Do the right pattern once",
+       "It comes up: put it in as normal"
+      ]
+     },
+     "start": [
+      "F'",
+      "U'",
+      "F",
+      "U",
+      "R",
+      "U",
+      "R'",
+      "U'",
+      "R",
+      "U'",
+      "L'",
+      "U",
+      "R'",
+      "U'",
+      "L",
+      "U",
+      "U",
+      "R",
+      "U'",
+      "R'",
+      "U'",
+      "F'",
+      "U",
+      "F",
+      "F'",
+      "U'",
+      "F",
+      "U",
+      "R",
+      "U",
+      "R'",
+      "U'",
+      "U2",
+      "F'",
+      "U'",
+      "F",
+      "U",
+      "R",
+      "U",
+      "R'",
+      "U'"
+     ],
+     "marks": [
+      "blue+red"
+     ]
+    },
+    {
+     "at": 87.62091799999999,
+     "each": 0.75,
+     "moves": [
+      "U",
+      "R",
+      "U'",
+      "R'",
+      "U'",
+      "F'",
+      "U",
+      "F"
+     ],
+     "lead": 0,
+     "alg": "U R U' R' U' F' U F",
+     "line": "Once, to bring it up",
+     "marks": [
+      "blue+red"
+     ]
+    },
+    {
+     "at": 93.97091799999998,
+     "each": 0.9,
+     "moves": [
+      "U",
+      "U"
+     ],
+     "lead": 0,
+     "line": "Match it again",
+     "marks": [
+      "blue+red"
+     ]
+    },
+    {
+     "at": 96.12091799999999,
+     "each": 0.75,
+     "moves": [
+      "U",
+      "R",
+      "U'",
+      "R'",
+      "U'",
+      "F'",
+      "U",
+      "F"
+     ],
+     "lead": 0,
+     "alg": "U R U' R' U' F' U F",
+     "line": "And put it in",
+     "marks": [
+      "blue+red"
+     ]
+    },
+    {
+     "at": 102.47091799999998,
+     "each": 1.1,
+     "moves": [],
+     "lead": 0,
+     "done": true,
+     "view": "around",
+     "expect": "done 3",
+     "card": {
+      "head": "CHECK",
+      "lines": [
+       "✓ The white side is still complete",
+       "✓ Two rows match on all 4 sides"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "step-4",
+   "type": "lesson",
+   "chapter": "Step 4: Yellow Cross",
+   "step": 4,
+   "from": 420.62416799999994,
+   "duration": 76.912083,
+   "cues": [
+    {
+     "at": 0.5,
+     "each": 1.1,
+     "moves": [],
+     "lead": 0,
+     "done": true,
+     "view": "top",
+     "expect": "done 4",
+     "card": {
+      "head": "GOAL",
+      "lines": [
+       "A yellow plus on top",
+       "Corners do not matter yet"
+      ]
+     },
+     "start": [
+      "F",
+      "U",
+      "R",
+      "U'",
+      "R'",
+      "F'",
+      "U2",
+      "F",
+      "R",
+      "U",
+      "R'",
+      "U'",
+      "F'"
+     ]
+    },
+    {
+     "at": 7.148542,
+     "each": 1.1,
+     "moves": [],
+     "lead": 0,
+     "view": "top",
+     "expect": "shape line",
+     "card": {
+      "head": "LINE",
+      "lines": [
+       "Hold it left to right",
+       "Do the pattern 1 time"
+      ]
+     },
+     "start": [
+      "F",
+      "U",
+      "R",
+      "U'",
+      "R'",
+      "F'",
+      "U2",
+      "F",
+      "R",
+      "U",
+      "R'",
+      "U'",
+      "F'",
+      "F",
+      "U",
+      "R",
+      "U'",
+      "R'",
+      "F'"
+     ],
+     "marks": [
+      "yellow-up"
+     ]
+    },
+    {
+     "at": 11.944917,
+     "each": 1.1,
+     "moves": [],
+     "lead": 0,
+     "view": "top",
+     "expect": "shape L",
+     "card": {
+      "head": "L SHAPE",
+      "lines": [
+       "Hold it at the back and left",
+       "Do the pattern 2 times"
+      ]
+     },
+     "start": [
+      "F",
+      "U",
+      "R",
+      "U'",
+      "R'",
+      "F'",
+      "U2",
+      "F",
+      "R",
+      "U",
+      "R'",
+      "U'",
+      "F'",
+      "F",
+      "U",
+      "R",
+      "U'",
+      "R'",
+      "F'",
+      "F",
+      "U",
+      "R",
+      "U'",
+      "R'",
+      "F'"
+     ],
+     "marks": [
+      "yellow-up"
+     ]
+    },
+    {
+     "at": 15.294917,
+     "each": 1.1,
+     "moves": [],
+     "lead": 0,
+     "view": "top",
+     "expect": "shape dot",
+     "card": {
+      "head": "DOT",
+      "lines": [
+       "Do the pattern once",
+       "Now you have an L"
+      ]
+     },
+     "start": [
+      "F",
+      "U",
+      "R",
+      "U'",
+      "R'",
+      "F'",
+      "U2",
+      "F",
+      "R",
+      "U",
+      "R'",
+      "U'",
+      "F'",
+      "F",
+      "U",
+      "R",
+      "U'",
+      "R'",
+      "F'",
+      "F",
+      "U",
+      "R",
+      "U'",
+      "R'",
+      "F'",
+      "U2",
+      "F",
+      "U",
+      "R",
+      "U'",
+      "R'",
+      "F'"
+     ],
+     "marks": [
+      "yellow-up"
+     ]
+    },
+    {
+     "at": 18.644917,
+     "each": 1.1,
+     "moves": [],
+     "lead": 0,
+     "alg": "F R U R' U' F'",
+     "card": {
+      "head": "LINE",
+      "lines": [
+       "Hold it left to right",
+       "Do the pattern 1 time"
+      ]
+     },
+     "start": [
+      "F",
+      "U",
+      "R",
+      "U'",
+      "R'",
+      "F'",
+      "U2",
+      "F",
+      "R",
+      "U",
+      "R'",
+      "U'",
+      "F'",
+      "F",
+      "U",
+      "R",
+      "U'",
+      "R'",
+      "F'"
+     ],
+     "marks": [
+      "yellow-up"
+     ]
+    },
+    {
+     "at": 22.72325,
+     "each": 1.25,
+     "moves": [
+      "F"
+     ],
+     "lead": 0,
+     "alg": "F R U R' U' F'",
+     "light": 0,
+     "line": "F = front, clockwise",
+     "marks": [
+      "yellow-edges"
+     ]
+    },
+    {
+     "at": 24.327375,
+     "each": 1.25,
+     "moves": [
+      "R"
+     ],
+     "lead": 0,
+     "alg": "F R U R' U' F'",
+     "light": 1,
+     "line": "R = right side up",
+     "marks": [
+      "yellow-edges"
+     ]
+    },
+    {
+     "at": 25.927375,
+     "each": 1.25,
+     "moves": [
+      "U"
+     ],
+     "lead": 0,
+     "alg": "F R U R' U' F'",
+     "light": 2,
+     "line": "U = top to the left",
+     "marks": [
+      "yellow-edges"
+     ]
+    },
+    {
+     "at": 27.527375000000003,
+     "each": 1.25,
+     "moves": [
+      "R'"
+     ],
+     "lead": 0,
+     "alg": "F R U R' U' F'",
+     "light": 3,
+     "line": "R' = right side down",
+     "marks": [
+      "yellow-edges"
+     ]
+    },
+    {
+     "at": 29.127375000000004,
+     "each": 1.25,
+     "moves": [
+      "U'"
+     ],
+     "lead": 0,
+     "alg": "F R U R' U' F'",
+     "light": 4,
+     "line": "U' = top to the right",
+     "marks": [
+      "yellow-edges"
+     ]
+    },
+    {
+     "at": 30.727375000000006,
+     "each": 1.25,
+     "moves": [
+      "F'"
+     ],
+     "lead": 0,
+     "alg": "F R U R' U' F'",
+     "light": 5,
+     "line": "F' = front, counter-clockwise",
+     "marks": [
+      "yellow-edges"
+     ]
+    },
+    {
+     "at": 32.816042,
+     "each": 1.1,
+     "moves": [],
+     "lead": 0,
+     "view": "top",
+     "expect": "done 4",
+     "line": "The line becomes a cross",
+     "marks": [
+      "yellow-up"
+     ]
+    },
+    {
+     "at": 35.934792,
+     "each": 1.1,
+     "moves": [],
+     "lead": 0,
+     "view": "top",
+     "expect": "shape L",
+     "card": {
+      "head": "L SHAPE",
+      "lines": [
+       "Hold it at the back and left",
+       "Do the pattern 2 times"
+      ]
+     },
+     "start": [
+      "F",
+      "U",
+      "R",
+      "U'",
+      "R'",
+      "F'",
+      "U2",
+      "F",
+      "R",
+      "U",
+      "R'",
+      "U'",
+      "F'",
+      "F",
+      "U",
+      "R",
+      "U'",
+      "R'",
+      "F'",
+      "F",
+      "U",
+      "R",
+      "U'",
+      "R'",
+      "F'"
+     ],
+     "marks": [
+      "yellow-up"
+     ]
+    },
+    {
+     "at": 39.691417,
+     "each": 0.75,
+     "moves": [
+      "F",
+      "R",
+      "U",
+      "R'",
+      "U'",
+      "F'",
+      "F",
+      "R",
+      "U",
+      "R'",
+      "U'",
+      "F'"
+     ],
+     "lead": 0,
+     "alg": "F R U R' U' F'",
+     "line": "L shape: 2 times",
+     "marks": [
+      "yellow-edges"
+     ]
+    },
+    {
+     "at": 49.041417,
+     "each": 1.1,
+     "moves": [],
+     "lead": 0,
+     "view": "top",
+     "expect": "done 4",
+     "line": "Cross done",
+     "marks": [
+      "yellow-up"
+     ]
+    },
+    {
+     "at": 51.391417000000004,
+     "each": 1.1,
+     "moves": [],
+     "lead": 0,
+     "view": "top",
+     "expect": "shape dot",
+     "card": {
+      "head": "DOT",
+      "lines": [
+       "Do the pattern once",
+       "Turn the L to the back and left",
+       "Then 2 more times"
+      ]
+     },
+     "start": [
+      "F",
+      "U",
+      "R",
+      "U'",
+      "R'",
+      "F'",
+      "U2",
+      "F",
+      "R",
+      "U",
+      "R'",
+      "U'",
+      "F'",
+      "F",
+      "U",
+      "R",
+      "U'",
+      "R'",
+      "F'",
+      "F",
+      "U",
+      "R",
+      "U'",
+      "R'",
+      "F'",
+      "U2",
+      "F",
+      "U",
+      "R",
+      "U'",
+      "R'",
+      "F'"
+     ],
+     "marks": [
+      "yellow-up"
+     ]
+    },
+    {
+     "at": 54.028375000000004,
+     "each": 0.75,
+     "moves": [
+      "F",
+      "R",
+      "U",
+      "R'",
+      "U'",
+      "F'"
+     ],
+     "lead": 0,
+     "alg": "F R U R' U' F'",
+     "line": "Dot: once",
+     "marks": [
+      "yellow-edges"
+     ]
+    },
+    {
+     "at": 58.878375000000005,
+     "each": 0.9,
+     "moves": [
+      "U",
+      "U"
+     ],
+     "lead": 0,
+     "view": "top",
+     "line": "Turn the L to the back and left",
+     "marks": [
+      "yellow-up"
+     ]
+    },
+    {
+     "at": 62.16520800000001,
+     "each": 0.75,
+     "moves": [
+      "F",
+      "R",
+      "U",
+      "R'",
+      "U'",
+      "F'",
+      "F",
+      "R",
+      "U",
+      "R'",
+      "U'",
+      "F'"
+     ],
+     "lead": 0,
+     "alg": "F R U R' U' F'",
+     "expect": "shape L",
+     "line": "Then 2 more times",
+     "marks": [
+      "yellow-edges"
+     ]
+    },
+    {
+     "at": 71.515208,
+     "each": 1.1,
+     "moves": [],
+     "lead": 0,
+     "done": true,
+     "view": "top",
+     "expect": "done 4",
+     "card": {
+      "head": "CHECK",
+      "lines": [
+       "✓ A yellow plus on top",
+       "✓ The two bottom layers are still done"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "step-5",
+   "type": "lesson",
+   "chapter": "Step 5: Match Top Edges",
+   "step": 5,
+   "from": 497.53625099999994,
+   "duration": 82.75095699999999,
+   "cues": [
+    {
+     "at": 0.5,
+     "each": 1.1,
+     "moves": [],
+     "lead": 0,
+     "done": true,
+     "view": "around",
+     "expect": "done 5",
+     "card": {
+      "head": "GOAL",
+      "lines": [
+       "Keep the yellow cross",
+       "Match its 4 edges to the side centers"
+      ]
+     },
+     "start": [
+      "U'",
+      "R",
+      "U2",
+      "R'",
+      "U'",
+      "R",
+      "U'",
+      "R'",
+      "R",
+      "U'",
+      "L'",
+      "U",
+      "R'",
+      "U'",
+      "L",
+      "U",
+      "R",
+      "U",
+      "R'",
+      "U",
+      "R",
+      "U2",
+      "R'",
+      "U"
+     ]
+    },
+    {
+     "at": 7.948458,
+     "each": 1.1,
+     "moves": [],
+     "lead": 0,
+     "card": {
+      "head": "FIND",
+      "lines": [
+       "Turn the top",
+       "Stop when 2 or more edges match",
+       "All 4 match? Go to step 6"
+      ]
+     },
+     "start": [
+      "U'",
+      "R",
+      "U2",
+      "R'",
+      "U'",
+      "R",
+      "U'",
+      "R'",
+      "R",
+      "U'",
+      "L'",
+      "U",
+      "R'",
+      "U'",
+      "L",
+      "U",
+      "R",
+      "U",
+      "R'",
+      "U",
+      "R",
+      "U2",
+      "R'",
+      "U",
+      "U'",
+      "R",
+      "U2",
+      "R'",
+      "U'",
+      "R",
+      "U'",
+      "R'",
+      "U"
+     ],
+     "marks": [
+      "yellow-edges"
+     ]
+    },
+    {
+     "at": 14.515291,
+     "each": 1.5,
+     "moves": [
+      "U'"
+     ],
+     "lead": 0,
+     "line": "Turn the top until 2 edges match",
+     "marks": [
+      "yellow-edges"
+     ]
+    },
+    {
+     "at": 16.365291,
+     "each": 1.1,
+     "moves": [],
+     "lead": 0,
+     "view": "around",
+     "expect": "match back+right",
+     "line": "Two neighbors match: back and right",
+     "card": {
+      "head": "TWO NEIGHBORS",
+      "lines": [
+       "Hold them at the back and right",
+       "Do the pattern once"
+      ]
+     },
+     "marks": [
+      "green+yellow",
+      "green",
+      "red+yellow",
+      "red"
+     ]
+    },
+    {
+     "at": 22.215291,
+     "each": 1.1,
+     "moves": [],
+     "lead": 0,
+     "alg": "R U R' U R U2 R' U",
+     "marks": [
+      "yellow-edges"
+     ]
+    },
+    {
+     "at": 26.212416,
+     "each": 1.25,
+     "moves": [
+      "R"
+     ],
+     "lead": 0,
+     "alg": "R U R' U R U2 R' U",
+     "light": 0,
+     "line": "R = right side up",
+     "marks": [
+      "yellow-edges"
+     ]
+    },
+    {
+     "at": 27.812416000000002,
+     "each": 1.25,
+     "moves": [
+      "U"
+     ],
+     "lead": 0,
+     "alg": "R U R' U R U2 R' U",
+     "light": 1,
+     "line": "U = top to the left",
+     "marks": [
+      "yellow-edges"
+     ]
+    },
+    {
+     "at": 29.412416000000004,
+     "each": 1.25,
+     "moves": [
+      "R'"
+     ],
+     "lead": 0,
+     "alg": "R U R' U R U2 R' U",
+     "light": 2,
+     "line": "R' = right side down",
+     "marks": [
+      "yellow-edges"
+     ]
+    },
+    {
+     "at": 31.012416000000005,
+     "each": 1.25,
+     "moves": [
+      "U"
+     ],
+     "lead": 0,
+     "alg": "R U R' U R U2 R' U",
+     "light": 3,
+     "line": "U = top to the left",
+     "marks": [
+      "yellow-edges"
+     ]
+    },
+    {
+     "at": 32.612416,
+     "each": 1.25,
+     "moves": [
+      "R"
+     ],
+     "lead": 0,
+     "alg": "R U R' U R U2 R' U",
+     "light": 4,
+     "line": "R = right side up",
+     "marks": [
+      "yellow-edges"
+     ]
+    },
+    {
+     "at": 34.212416000000005,
+     "each": 0.9,
+     "moves": [
+      "U",
+      "U"
+     ],
+     "lead": 0,
+     "alg": "R U R' U R U2 R' U",
+     "light": 5,
+     "line": "U2 = top, twice",
+     "marks": [
+      "yellow-edges"
+     ]
+    },
+    {
+     "at": 36.362416,
+     "each": 1.25,
+     "moves": [
+      "R'"
+     ],
+     "lead": 0,
+     "alg": "R U R' U R U2 R' U",
+     "light": 6,
+     "line": "R' = right side down",
+     "marks": [
+      "yellow-edges"
+     ]
+    },
+    {
+     "at": 37.962416000000005,
+     "each": 1.25,
+     "moves": [
+      "U"
+     ],
+     "lead": 0,
+     "alg": "R U R' U R U2 R' U",
+     "light": 7,
+     "line": "U = top to the left",
+     "marks": [
+      "yellow-edges"
+     ]
+    },
+    {
+     "at": 39.562416000000006,
+     "each": 1.1,
+     "moves": [],
+     "lead": 0,
+     "view": "around",
+     "expect": "done 5",
+     "line": "All four match",
+     "marks": [
+      "yellow-edges"
+     ]
+    },
+    {
+     "at": 43.91241600000001,
+     "each": 1.1,
+     "moves": [],
+     "lead": 0,
+     "start": [
+      "U'",
+      "R",
+      "U2",
+      "R'",
+      "U'",
+      "R",
+      "U'",
+      "R'",
+      "R",
+      "U'",
+      "L'",
+      "U",
+      "R'",
+      "U'",
+      "L",
+      "U",
+      "R",
+      "U",
+      "R'",
+      "U",
+      "R",
+      "U2",
+      "R'",
+      "U",
+      "U'",
+      "R",
+      "U2",
+      "R'",
+      "U'",
+      "R",
+      "U'",
+      "R'"
+     ],
+     "marks": [
+      "yellow-edges"
+     ]
+    },
+    {
+     "at": 46.231041000000005,
+     "each": 0.75,
+     "moves": [
+      "R",
+      "U",
+      "R'",
+      "U",
+      "R",
+      "U2",
+      "R'",
+      "U"
+     ],
+     "lead": 0,
+     "alg": "R U R' U R U2 R' U",
+     "line": "Two neighbors: once",
+     "marks": [
+      "yellow-edges"
+     ]
+    },
+    {
+     "at": 52.581041000000006,
+     "each": 1.1,
+     "moves": [],
+     "lead": 0,
+     "view": "around",
+     "expect": "match left+right",
+     "card": {
+      "head": "ACROSS FROM EACH OTHER",
+      "lines": [
+       "Do the pattern once",
+       "Turn the top and look again",
+       "Now you have two neighbors"
+      ]
+     },
+     "start": [
+      "U'",
+      "R",
+      "U2",
+      "R'",
+      "U'",
+      "R",
+      "U'",
+      "R'",
+      "R",
+      "U'",
+      "L'",
+      "U",
+      "R'",
+      "U'",
+      "L",
+      "U",
+      "R",
+      "U",
+      "R'",
+      "U",
+      "R",
+      "U2",
+      "R'",
+      "U",
+      "U'",
+      "R",
+      "U2",
+      "R'",
+      "U'",
+      "R",
+      "U'",
+      "R'",
+      "y'",
+      "U'",
+      "U'",
+      "R",
+      "U2",
+      "R'",
+      "U'",
+      "R",
+      "U'",
+      "R'"
+     ],
+     "marks": [
+      "green+yellow",
+      "green",
+      "blue+yellow",
+      "blue"
+     ]
+    },
+    {
+     "at": 59.06412400000001,
+     "each": 0.75,
+     "moves": [
+      "R",
+      "U",
+      "R'",
+      "U",
+      "R",
+      "U2",
+      "R'",
+      "U"
+     ],
+     "lead": 0,
+     "alg": "R U R' U R U2 R' U",
+     "line": "Once, from any side",
+     "marks": [
+      "yellow-edges"
+     ]
+    },
+    {
+     "at": 65.414124,
+     "each": 1.3,
+     "moves": [
+      "U",
+      "y"
+     ],
+     "lead": 0,
+     "line": "Find the two neighbors, hold them back and right",
+     "marks": [
+      "yellow-edges"
+     ]
+    },
+    {
+     "at": 70.700957,
+     "each": 0.75,
+     "moves": [
+      "R",
+      "U",
+      "R'",
+      "U",
+      "R",
+      "U2",
+      "R'",
+      "U"
+     ],
+     "lead": 0,
+     "alg": "R U R' U R U2 R' U",
+     "expect": "match back+right",
+     "line": "And once more",
+     "marks": [
+      "yellow-edges"
+     ]
+    },
+    {
+     "at": 77.050957,
+     "each": 1.1,
+     "moves": [],
+     "lead": 0,
+     "done": true,
+     "view": "around",
+     "expect": "done 5",
+     "card": {
+      "head": "CHECK",
+      "lines": [
+       "✓ The yellow cross is still there",
+       "✓ All 4 top edges match"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "step-6",
+   "type": "lesson",
+   "chapter": "Step 6: Position Top Corners",
+   "step": 6,
+   "from": 580.287208,
+   "duration": 86.22137599999999,
+   "cues": [
+    {
+     "at": 0.5,
+     "each": 1.1,
+     "moves": [],
+     "lead": 0,
+     "done": true,
+     "view": "around",
+     "expect": "done 6",
+     "card": {
+      "head": "GOAL",
+      "lines": [
+       "Every top corner in its own place",
+       "Twisted is fine for now"
+      ]
+     },
+     "start": [
+      "R",
+      "U'",
+      "L'",
+      "U",
+      "R'",
+      "U'",
+      "L",
+      "U'",
+      "L'",
+      "U",
+      "R",
+      "U'",
+      "L",
+      "U",
+      "R'",
+      "U",
+      "L'",
+      "U",
+      "R",
+      "U'",
+      "L",
+      "U",
+      "R'",
+      "U'",
+      "U'",
+      "L'",
+      "U",
+      "R",
+      "U'",
+      "L",
+      "U",
+      "R'",
+      "R",
+      "U'",
+      "L'",
+      "U",
+      "R'",
+      "U'",
+      "L",
+      "U"
+     ]
+    },
+    {
+     "at": 7.228542,
+     "each": 1.1,
+     "moves": [],
+     "lead": 0,
+     "view": "left",
+     "expect": "corners front-left",
+     "card": {
+      "head": "FIND",
+      "lines": [
+       "One corner that is in its place",
+       "Hold it at the front left"
+      ]
+     },
+     "start": [
+      "R",
+      "U'",
+      "L'",
+      "U",
+      "R'",
+      "U'",
+      "L",
+      "U'",
+      "L'",
+      "U",
+      "R",
+      "U'",
+      "L",
+      "U",
+      "R'",
+      "U",
+      "L'",
+      "U",
+      "R",
+      "U'",
+      "L",
+      "U",
+      "R'",
+      "U'",
+      "U'",
+      "L'",
+      "U",
+      "R",
+      "U'",
+      "L",
+      "U",
+      "R'",
+      "R",
+      "U'",
+      "L'",
+      "U",
+      "R'",
+      "U'",
+      "L",
+      "U",
+      "U'",
+      "L'",
+      "U",
+      "R",
+      "U'",
+      "L",
+      "U",
+      "R'"
+     ],
+     "marks": [
+      "blue+orange+yellow",
+      "blue",
+      "orange"
+     ]
+    },
+    {
+     "at": 13.305250000000001,
+     "each": 1.1,
+     "moves": [],
+     "lead": 0,
+     "marks": [
+      "blue+orange+yellow"
+     ]
+    },
+    {
+     "at": 16.511542000000002,
+     "each": 1.1,
+     "moves": [],
+     "lead": 0,
+     "alg": "R U' L' U R' U' L U",
+     "card": {
+      "head": "THE PATTERN",
+      "lines": [
+       "Correct corner at the front left",
+       "Do it 1 or 2 times"
+      ]
+     },
+     "marks": [
+      "blue+orange+yellow"
+     ]
+    },
+    {
+     "at": 20.433084,
+     "each": 1.25,
+     "moves": [
+      "R"
+     ],
+     "lead": 0,
+     "alg": "R U' L' U R' U' L U",
+     "light": 0,
+     "line": "R = right side up",
+     "marks": [
+      "yellow-corners"
+     ]
+    },
+    {
+     "at": 22.033084000000002,
+     "each": 1.25,
+     "moves": [
+      "U'"
+     ],
+     "lead": 0,
+     "alg": "R U' L' U R' U' L U",
+     "light": 1,
+     "line": "U' = top to the right",
+     "marks": [
+      "yellow-corners"
+     ]
+    },
+    {
+     "at": 23.633084000000004,
+     "each": 1.25,
+     "moves": [
+      "L'"
+     ],
+     "lead": 0,
+     "alg": "R U' L' U R' U' L U",
+     "light": 2,
+     "line": "L' = left side up",
+     "marks": [
+      "yellow-corners"
+     ]
+    },
+    {
+     "at": 25.233084000000005,
+     "each": 1.25,
+     "moves": [
+      "U"
+     ],
+     "lead": 0,
+     "alg": "R U' L' U R' U' L U",
+     "light": 3,
+     "line": "U = top to the left",
+     "marks": [
+      "yellow-corners"
+     ]
+    },
+    {
+     "at": 26.833084000000007,
+     "each": 1.25,
+     "moves": [
+      "R'"
+     ],
+     "lead": 0,
+     "alg": "R U' L' U R' U' L U",
+     "light": 4,
+     "line": "R' = right side down",
+     "marks": [
+      "yellow-corners"
+     ]
+    },
+    {
+     "at": 28.433084000000008,
+     "each": 1.25,
+     "moves": [
+      "U'"
+     ],
+     "lead": 0,
+     "alg": "R U' L' U R' U' L U",
+     "light": 5,
+     "line": "U' = top to the right",
+     "marks": [
+      "yellow-corners"
+     ]
+    },
+    {
+     "at": 30.03308400000001,
+     "each": 1.25,
+     "moves": [
+      "L"
+     ],
+     "lead": 0,
+     "alg": "R U' L' U R' U' L U",
+     "light": 6,
+     "line": "L = left side down",
+     "marks": [
+      "yellow-corners"
+     ]
+    },
+    {
+     "at": 31.63308400000001,
+     "each": 1.25,
+     "moves": [
+      "U"
+     ],
+     "lead": 0,
+     "alg": "R U' L' U R' U' L U",
+     "light": 7,
+     "line": "U = top to the left",
+     "marks": [
+      "yellow-corners"
+     ]
+    },
+    {
+     "at": 33.23308400000001,
+     "each": 1.1,
+     "moves": [],
+     "lead": 0,
+     "view": "around",
+     "expect": "done 6",
+     "line": "All four are in place",
+     "marks": [
+      "yellow-corners"
+     ]
+    },
+    {
+     "at": 38.583084000000014,
+     "each": 1.1,
+     "moves": [],
+     "lead": 0,
+     "expect": "corners front-left",
+     "start": [
+      "R",
+      "U'",
+      "L'",
+      "U",
+      "R'",
+      "U'",
+      "L",
+      "U'",
+      "L'",
+      "U",
+      "R",
+      "U'",
+      "L",
+      "U",
+      "R'",
+      "U",
+      "L'",
+      "U",
+      "R",
+      "U'",
+      "L",
+      "U",
+      "R'",
+      "U'",
+      "U'",
+      "L'",
+      "U",
+      "R",
+      "U'",
+      "L",
+      "U",
+      "R'",
+      "R",
+      "U'",
+      "L'",
+      "U",
+      "R'",
+      "U'",
+      "L",
+      "U",
+      "U'",
+      "L'",
+      "U",
+      "R",
+      "U'",
+      "L",
+      "U",
+      "R'",
+      "U'",
+      "L'",
+      "U",
+      "R",
+      "U'",
+      "L",
+      "U",
+      "R'"
+     ],
+     "marks": [
+      "blue+orange+yellow"
+     ]
+    },
+    {
+     "at": 45.377251000000015,
+     "each": 0.75,
+     "moves": [
+      "R",
+      "U'",
+      "L'",
+      "U",
+      "R'",
+      "U'",
+      "L",
+      "U",
+      "R",
+      "U'",
+      "L'",
+      "U",
+      "R'",
+      "U'",
+      "L",
+      "U"
+     ],
+     "lead": 0,
+     "alg": "R U' L' U R' U' L U",
+     "line": "Up to 2 times",
+     "marks": [
+      "yellow-corners"
+     ]
+    },
+    {
+     "at": 57.72725100000002,
+     "each": 1.1,
+     "moves": [],
+     "lead": 0,
+     "view": "around",
+     "expect": "corners none",
+     "card": {
+      "head": "NO CORRECT CORNER?",
+      "lines": [
+       "Do the pattern once",
+       "Now one corner is right",
+       "Hold it at the front left, go again"
+      ]
+     },
+     "start": [
+      "R",
+      "U'",
+      "L'",
+      "U",
+      "R'",
+      "U'",
+      "L",
+      "U'",
+      "L'",
+      "U",
+      "R",
+      "U'",
+      "L",
+      "U",
+      "R'",
+      "U",
+      "L'",
+      "U",
+      "R",
+      "U'",
+      "L",
+      "U",
+      "R'",
+      "U'",
+      "U'",
+      "L'",
+      "U",
+      "R",
+      "U'",
+      "L",
+      "U",
+      "R'",
+      "R",
+      "U'",
+      "L'",
+      "U",
+      "R'",
+      "U'",
+      "L",
+      "U",
+      "U'",
+      "L'",
+      "U",
+      "R",
+      "U'",
+      "L",
+      "U",
+      "R'",
+      "y'",
+      "U'",
+      "L'",
+      "U",
+      "R",
+      "U'",
+      "L",
+      "U",
+      "R'"
+     ],
+     "marks": [
+      "yellow-corners"
+     ]
+    },
+    {
+     "at": 62.846001000000015,
+     "each": 0.75,
+     "moves": [
+      "R",
+      "U'",
+      "L'",
+      "U",
+      "R'",
+      "U'",
+      "L",
+      "U"
+     ],
+     "lead": 0,
+     "alg": "R U' L' U R' U' L U",
+     "line": "Once, from any side",
+     "marks": [
+      "yellow-corners"
+     ]
+    },
+    {
+     "at": 69.19600100000001,
+     "each": 1.3,
+     "moves": [
+      "y"
+     ],
+     "lead": 0,
+     "expect": "corners front-right",
+     "line": "Hold the correct corner at the front left",
+     "marks": [
+      "blue+orange+yellow"
+     ]
+    },
+    {
+     "at": 73.67137600000001,
+     "each": 0.75,
+     "moves": [
+      "R",
+      "U'",
+      "L'",
+      "U",
+      "R'",
+      "U'",
+      "L",
+      "U"
+     ],
+     "lead": 0,
+     "alg": "R U' L' U R' U' L U",
+     "expect": "corners front-left",
+     "line": "And go again",
+     "marks": [
+      "yellow-corners"
+     ]
+    },
+    {
+     "at": 80.021376,
+     "each": 1.1,
+     "moves": [],
+     "lead": 0,
+     "done": true,
+     "view": "around",
+     "expect": "done 6",
+     "card": {
+      "head": "CHECK",
+      "lines": [
+       "✓ Each corner has the right 3 colors",
+       "✓ The top edges still match"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "step-7",
+   "type": "lesson",
+   "chapter": "Step 7: Orient Top Corners & Finish",
+   "step": 7,
+   "from": 666.5085839999999,
+   "duration": 87.40845899999998,
+   "cues": [
+    {
+     "at": 0.5,
+     "each": 1.1,
+     "moves": [],
+     "lead": 0,
+     "expect": "done 6",
+     "card": {
+      "head": "GOAL",
+      "lines": [
+       "Twist the last corners",
+       "The whole cube is solved"
+      ]
+     },
+     "start": [
+      "x2",
+      "D",
+      "U",
+      "R",
+      "U'",
+      "R'",
+      "U",
+      "R",
+      "U'",
+      "R'",
+      "U",
+      "R",
+      "U'",
+      "R'",
+      "U",
+      "R",
+      "U'",
+      "R'",
+      "D'",
+      "U",
+      "R",
+      "U'",
+      "R'",
+      "U",
+      "R",
+      "U'",
+      "R'",
+      "x2"
+     ],
+     "marks": [
+      "yellow-corners"
+     ]
+    },
+    {
+     "at": 6.268542,
+     "each": 2,
+     "moves": [
+      "x2"
+     ],
+     "lead": 0,
+     "line": "Turn the whole cube upside down",
+     "card": {
+      "head": "NEW HOLD",
+      "lines": [
+       "White on top",
+       "Yellow on the bottom"
+      ]
+     }
+    },
+    {
+     "at": 13.315334,
+     "each": 1.1,
+     "moves": [],
+     "lead": 0,
+     "view": "under",
+     "line": "A twisted corner at the front right, on the bottom",
+     "marks": [
+      "green+red+yellow"
+     ]
+    },
+    {
+     "at": 18.683792,
+     "each": 1.1,
+     "moves": [],
+     "lead": 0,
+     "alg": "R U R' U'",
+     "card": {
+      "head": "THE PATTERN",
+      "lines": [
+       "The same 4 moves as step 2",
+       "2 or 4 times for each corner"
+      ]
+     },
+     "marks": [
+      "green+red+yellow"
+     ]
+    },
+    {
+     "at": 23.323292000000002,
+     "each": 1.25,
+     "moves": [
+      "R"
+     ],
+     "lead": 0,
+     "alg": "R U R' U'",
+     "light": 0,
+     "line": "R = right side up",
+     "marks": [
+      "green+red+yellow"
+     ]
+    },
+    {
+     "at": 24.923292000000004,
+     "each": 1.25,
+     "moves": [
+      "U"
+     ],
+     "lead": 0,
+     "alg": "R U R' U'",
+     "light": 1,
+     "line": "U = top to the left",
+     "marks": [
+      "green+red+yellow"
+     ]
+    },
+    {
+     "at": 26.523292000000005,
+     "each": 1.25,
+     "moves": [
+      "R'"
+     ],
+     "lead": 0,
+     "alg": "R U R' U'",
+     "light": 2,
+     "line": "R' = right side down",
+     "marks": [
+      "green+red+yellow"
+     ]
+    },
+    {
+     "at": 28.123292000000006,
+     "each": 1.25,
+     "moves": [
+      "U'"
+     ],
+     "lead": 0,
+     "alg": "R U R' U'",
+     "light": 3,
+     "line": "U' = top to the right",
+     "marks": [
+      "green+red+yellow"
+     ]
+    },
+    {
+     "at": 29.723292000000008,
+     "each": 0.95,
+     "moves": [
+      "R",
+      "U",
+      "R'",
+      "U'"
+     ],
+     "lead": 0,
+     "alg": "R U R' U'",
+     "line": "Always two rounds, then look",
+     "marks": [
+      "green+red+yellow"
+     ]
+    },
+    {
+     "at": 33.873292000000006,
+     "each": 1.1,
+     "moves": [],
+     "lead": 0,
+     "view": "under",
+     "line": "Yellow faces down: this corner is done",
+     "marks": [
+      "green+red+yellow"
+     ]
+    },
+    {
+     "at": 37.72329200000001,
+     "each": 1.1,
+     "moves": [],
+     "lead": 0,
+     "card": {
+      "head": "DO NOT WORRY",
+      "lines": [
+       "It looks broken: that is normal",
+       "Keep white on top",
+       "Do not turn the whole cube"
+      ]
+     }
+    },
+    {
+     "at": 44.995667000000005,
+     "each": 1.8,
+     "moves": [
+      "D"
+     ],
+     "lead": 0,
+     "line": "Only the bottom layer: D"
+    },
+    {
+     "at": 49.724125,
+     "each": 0.8,
+     "moves": [
+      "R",
+      "U",
+      "R'",
+      "U'",
+      "R",
+      "U",
+      "R'",
+      "U'"
+     ],
+     "lead": 0,
+     "alg": "R U R' U'",
+     "line": "Two rounds",
+     "marks": [
+      "green+orange+yellow"
+     ]
+    },
+    {
+     "at": 56.474125,
+     "each": 1.1,
+     "moves": [],
+     "lead": 0,
+     "view": "under",
+     "line": "Not yet? Two more",
+     "marks": [
+      "green+orange+yellow"
+     ]
+    },
+    {
+     "at": 59.913292,
+     "each": 0.8,
+     "moves": [
+      "R",
+      "U",
+      "R'",
+      "U'",
+      "R",
+      "U",
+      "R'",
+      "U'"
+     ],
+     "lead": 0,
+     "alg": "R U R' U'",
+     "line": "Two more rounds",
+     "marks": [
+      "green+orange+yellow"
+     ]
+    },
+    {
+     "at": 66.663292,
+     "each": 1.6,
+     "moves": [
+      "D'"
+     ],
+     "lead": 0,
+     "line": "Line up the bottom layer"
+    },
+    {
+     "at": 72.17979199999999,
+     "each": 1.1,
+     "moves": [],
+     "lead": 0,
+     "done": true,
+     "view": "around",
+     "expect": "done 7",
+     "card": {
+      "head": "SOLVED",
+      "lines": [
+       "✓ All 6 sides are done"
+      ]
+     }
+    },
+    {
+     "at": 77.52979199999999,
+     "each": 1.6,
+     "moves": [
+      "x2"
+     ],
+     "lead": 0,
+     "card": {
+      "head": "IF IT GOES WRONG",
+      "lines": [
+       "Finish all 4 moves, every round",
+       "Turn only the bottom between corners"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "recap",
+   "type": "recap",
+   "chapter": "All patterns on one page",
+   "from": 753.9170429999999,
+   "duration": 10.2,
+   "cues": [
+    {
+     "at": 0.5,
+     "each": 1.1,
+     "moves": [],
+     "lead": 0
+    }
+   ]
+  },
+  {
+   "id": "solve",
+   "type": "lesson",
+   "chapter": "One full solve",
+   "from": 764.117043,
+   "duration": 45.026667,
+   "cues": [
+    {
+     "at": 0.5,
+     "each": 1.1,
+     "moves": [],
+     "lead": 0,
+     "card": {
+      "head": "ONE FULL SOLVE",
+      "lines": [
+       "A real mixed cube",
+       "The same 7 steps"
+      ]
+     },
+     "start": [
+      "U2",
+      "R'",
+      "B2",
+      "R2",
+      "U2",
+      "L2",
+      "B",
+      "D",
+      "R'",
+      "L2",
+      "D",
+      "L'",
+      "F'",
+      "B",
+      "F",
+      "L'",
+      "B2",
+      "F"
+     ]
+    },
+    {
+     "at": 5.056667,
+     "each": 0.26,
+     "moves": [
+      "F'",
+      "U",
+      "F2",
+      "R",
+      "y2",
+      "F'",
+      "U'",
+      "R",
+      "U2",
+      "F2",
+      "y",
+      "F2",
+      "y",
+      "U",
+      "F2",
+      "y",
+      "U2",
+      "F2",
+      "y"
+     ],
+     "lead": 0,
+     "step": 1,
+     "marks": [
+      "white-edges"
+     ]
+    },
+    {
+     "at": 10.346667,
+     "each": 0.22,
+     "moves": [
+      "y",
+      "U2",
+      "R",
+      "U",
+      "R'",
+      "U'",
+      "y",
+      "R",
+      "U",
+      "R'",
+      "U'",
+      "y",
+      "U'",
+      "R",
+      "U",
+      "R'",
+      "U'",
+      "y",
+      "U2",
+      "R",
+      "U",
+      "R'",
+      "U'",
+      "R",
+      "U",
+      "R'",
+      "U'",
+      "R",
+      "U",
+      "R'",
+      "U'"
+     ],
+     "lead": 0,
+     "step": 2,
+     "marks": [
+      "white-corners"
+     ]
+    },
+    {
+     "at": 17.516666999999998,
+     "each": 0.26,
+     "moves": [
+      "y2",
+      "R",
+      "U'",
+      "R'",
+      "U'",
+      "F'",
+      "U",
+      "F",
+      "y2",
+      "L'",
+      "U",
+      "L",
+      "U",
+      "F",
+      "U'",
+      "F'"
+     ],
+     "lead": 0,
+     "step": 3,
+     "marks": [
+      "middle-edges"
+     ]
+    },
+    {
+     "at": 22.026666999999996,
+     "each": 0.3,
+     "moves": [
+      "F",
+      "R",
+      "U",
+      "R'",
+      "U'",
+      "R",
+      "U",
+      "R'",
+      "U'",
+      "F'"
+     ],
+     "lead": 0,
+     "step": 4,
+     "marks": [
+      "yellow-edges"
+     ]
+    },
+    {
+     "at": 25.376666999999998,
+     "each": 0.3,
+     "moves": [
+      "U2",
+      "y'",
+      "R",
+      "U",
+      "R'",
+      "U",
+      "R",
+      "U2",
+      "R'",
+      "U"
+     ],
+     "lead": 0,
+     "step": 5,
+     "marks": [
+      "yellow-edges"
+     ]
+    },
+    {
+     "at": 28.726667,
+     "each": 0.26,
+     "moves": [
+      "y",
+      "R",
+      "U'",
+      "L'",
+      "U",
+      "R'",
+      "U'",
+      "L",
+      "U",
+      "R",
+      "U'",
+      "L'",
+      "U",
+      "R'",
+      "U'",
+      "L",
+      "U"
+     ],
+     "lead": 0,
+     "step": 6,
+     "marks": [
+      "yellow-corners"
+     ]
+    },
+    {
+     "at": 33.496667,
+     "each": 0.24,
+     "moves": [
+      "x2",
+      "R",
+      "U",
+      "R'",
+      "U'",
+      "R",
+      "U",
+      "R'",
+      "U'",
+      "D",
+      "R",
+      "U",
+      "R'",
+      "U'",
+      "R",
+      "U",
+      "R'",
+      "U'",
+      "R",
+      "U",
+      "R'",
+      "U'",
+      "R",
+      "U",
+      "R'",
+      "U'",
+      "D'"
+     ],
+     "lead": 0,
+     "step": 7,
+     "marks": [
+      "yellow-corners"
+     ]
+    },
+    {
+     "at": 40.326667,
+     "each": 1.1,
+     "moves": [],
+     "lead": 0,
+     "done": true,
+     "view": "around",
+     "step": 7,
+     "expect": "done 7"
+    }
+   ]
+  },
+  {
+   "id": "end",
+   "type": "finish",
+   "from": 809.1437099999999,
+   "duration": 22.694916,
+   "cues": [
+    {
+     "at": 0.5,
+     "each": 1.1,
+     "moves": [],
+     "lead": 0
+    },
+    {
+     "at": 6.414874999999999,
+     "each": 1.1,
+     "moves": [],
+     "lead": 0
+    },
+    {
+     "at": 14.736457999999999,
+     "each": 1.1,
+     "moves": [],
+     "lead": 0
+    },
+    {
+     "at": 16.344915999999998,
+     "each": 1.1,
+     "moves": [],
+     "lead": 0
+    }
+   ]
+  }
+ ]
+}

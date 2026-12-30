@@ -13,6 +13,6 @@ const composition = await selectComposition({serveUrl, id});
 fs.mkdirSync(out, {recursive: true});
 const shots = lesson.scenes.flatMap((s) => s.cues.map((c, i) => ({name: `${s.id}-${String(i).padStart(2, '0')}`, t: s.from + c.at + (c.moves.length ? c.each * (Math.min(c.moves.length, 9) - 0.5) : 0.5)})));
 const work = [...shots.entries()];
-await Promise.all([1, 2, 3, 4].map(async () => { while (work.length) { const [n, s] = work.shift(); await renderStill({serveUrl, composition, frame: Math.min(composition.durationInFrames - 1, Math.round(s.t * 30)), output: path.join(out, `${String(n).padStart(3, '0')}-${s.name}.jpeg`), imageFormat: 'jpeg', scale: 0.4}); } }));
+await Promise.all([1, 2, 3, 4, 5, 6, 7, 8].map(async () => { while (work.length) { const [n, s] = work.shift(); await renderStill({serveUrl, composition, frame: Math.min(composition.durationInFrames - 1, Math.round(s.t * 30)), output: path.join(out, `${String(n).padStart(3, '0')}-${s.name}.jpeg`), imageFormat: 'jpeg', scale: 0.3}); } }));
 console.log(`${shots.length} stills`);
 process.exit(0);

@@ -1,0 +1,228 @@
+# The complete beginner tutorial for YouTube.
+# Beats work as in cube-basics.yaml, plus:
+#   setup   {done: n, undo: "..."}  the cube with step n finished, minus these moves
+#   teach   a pattern, one turn at a time, each spoken in plain words
+#   run     a pattern without stopping (times: how often)
+#   mark    pieces to outline: a place (top-front-right), a group (yellow-corners) or `same`
+#   card    the box on the right; it stays until the next card
+#   expect  what must be true before this beat's turns; scripts/check-lesson.mjs tests it
+# $NAMES are filled in from `patterns`.
+id: cube-full
+output: solve-your-first-rubiks-cube.mp4
+title: Solve Your First Rubik's Cube
+subtitle: The complete beginner tutorial, in 7 steps
+width: 1920
+height: 1080
+voice:
+  speaker: Aiden
+  language: English
+  instruction: Friendly, calm, patient tutorial narrator speaking to a complete beginner. Natural and unhurried, clear and encouraging.
+patterns:
+  FOUR: "R U R' U'"
+  RIGHT: "U R U' R' U' F' U F"
+  LEFT: "U' L' U L U F U' F'"
+  CROSS: "F R U R' U' F'"
+  EDGES: "R U R' U R U2 R' U"
+  PLACE: "R U' L' U R' U' L U"
+  DOWN: "F2 y F2 y F2 y F2 y"
+scenes:
+  - id: title
+    type: title
+    chapter: Introduction
+    start: scrambled
+    beats:
+      - {say: "By the end of this video, you can solve a Rubik's Cube. No experience needed."}
+      - {setup: {done: 0}, say: "We take it in seven steps. Each step has a goal, a short pattern, and a quick check before you move on."}
+      - {setup: {solve: 0}, say: "Pause whenever you like, and follow along with your own cube."}
+  - {include: pieces, chapter: "The pieces and the hold"}
+  - {include: hold}
+  - {include: faces, chapter: "How to read the moves"}
+  - {include: r-turn}
+  - {include: r-prime}
+  - {include: u-double}
+  - {include: roadmap, chapter: "The seven steps"}
+
+  - id: step-1
+    type: lesson
+    chapter: "Step 1: White Cross"
+    step: 1
+    beats:
+      - {setup: {done: 1}, done: true, view: match, hold: 7, expect: "done 1", say: "Step one, the white cross. Four white edges sit around the white center. And look at the sides: each edge also matches its side center.", card: {head: GOAL, lines: ["A white plus on the bottom", "Each side color matches its side center"]}}
+      - {setup: {done: 1, undo: "$DOWN"}, view: top, mark: white-edges, expect: "petals 4", say: "We do it in two parts. First, we build a daisy: four white petals around the yellow center.", card: {head: PART 1, lines: ["Build a daisy on top", "4 white petals, yellow center"]}}
+      - {setup: {done: 1, undo: "R $DOWN"}, mark: front-right, expect: "petals 3", say: "So look for an edge with white on it, and bring it up to the top. If it is in the middle layer, hold it at the front right.", card: {head: BRING IT UP, lines: ["Edge in the middle layer:", "white on the front → R", "white on the right → F'"]}}
+      - {turn: "R", fast: 1.4, mark: same, line: "White on the front: R", say: "White on the front? Turn the right side up."}
+      - {setup: {done: 1, undo: "F' $DOWN"}, mark: front-right, expect: "petals 3", say: "White on the right side instead?"}
+      - {turn: "F'", fast: 1.4, mark: same, line: "White on the right: F'", say: "Then turn the front, counter-clockwise."}
+      - {setup: {done: 1, undo: "F2 $DOWN"}, mark: bottom-front, expect: "petals 3", say: "If the edge is on the bottom, with white facing down, turn the front twice.", card: {head: BRING IT UP, lines: ["White facing down → F2"]}}
+      - {turn: "F F", fast: 1.0, mark: same, line: "White facing down: F2"}
+      - {setup: {done: 1, undo: "F U R $DOWN"}, mark: top-front, say: "If white faces you, on the top layer, turn the front once.", card: {head: BRING IT UP, lines: ["White facing you:", "top layer → F, bottom layer → F'", "then clear the spot, and R"]}}
+      - {turn: "F", fast: 1.3, mark: same, line: "Top layer, white facing you: F", say: "Now it is in the middle layer."}
+      - {turn: "U", fast: 1.3, mark: same, line: "Clear the spot above it", say: "Move the petal above it out of the way."}
+      - {turn: "R", fast: 1.3, mark: same, line: "And bring it up: R", say: "And turn the right side up."}
+      - {setup: {done: 1, undo: "F' U R $DOWN"}, mark: bottom-front, say: "White faces you on the bottom layer? Turn the front counter-clockwise, and do the same."}
+      - {turn: "F' U R", fast: 1.1, mark: same, line: "Bottom layer, white facing you: F'"}
+      - {setup: {done: 1, undo: "U R $DOWN"}, mark: "top-right, front-right", expect: "petals 3", say: "One rule. Before you bring an edge up, look at the spot above it. If there is already a petal, turn the top until the spot is empty.", card: {head: ONE RULE, lines: ["The spot on top must be empty", "Turn the top to clear it"]}}
+      - {turn: "U R", fast: 1.4, mark: same, line: "Clear the spot, then bring it up"}
+      - {setup: {done: 1, undo: "$DOWN"}, view: top, mark: white-edges, expect: "petals 4", hold: 3, say: "When all four petals are up, your daisy is done.", card: {head: CHECK, lines: ["✓ 4 white petals", "✓ Yellow center in the middle"]}}
+      - {setup: {done: 1, undo: "U2 F2 y F2 y U F2 y U2 F2 y"}, mark: "top-back, center-front", expect: "petals 4", say: "Part two. Turn each petal down. But match the side first.", card: {head: PART 2, lines: ["1. Match the side center", "2. Turn that side twice"]}}
+      - {turn: "U U", fast: 1.2, mark: same, line: "Turn the top until the colors match", say: "Turn the top, until the petal's side color is the same as the center below it."}
+      - {turn: "F F", fast: 1.1, mark: same, line: "Same color? Turn that side twice", say: "Same color, above and below? Then turn that side twice."}
+      - {turn: "y", fast: 1.2, line: "Turn the whole cube to the next side", say: "Now turn the whole cube, and do the next petal."}
+      - {turn: "F F y U F F y U U F F", fast: 0.8, mark: white-edges, line: "Match, then turn down", say: "Match it, then turn it down. Match it, then turn it down. Until all four are at the bottom."}
+      - {done: true, view: match, hold: 6.5, expect: "done 1", say: "That is the white cross. Go around the cube, and check that every side matches its center.", card: {head: CHECK, lines: ["✓ White plus on the bottom", "✓ All 4 sides match their centers"]}}
+      - {setup: {done: 1, undo: "F2 y2 F2 U2 F2 y2 F2"}, mark: "bottom-front, center-front", say: "Here is a common problem. The white cross is there, but a side color does not match its center.", card: {head: IF A SIDE IS WRONG, lines: ["Turn that side twice: it goes back up", "Match it again, then turn it down"]}}
+      - {turn: "F F y2 F F", fast: 0.9, mark: same, line: "Bring the wrong ones back up", say: "Turn that side twice, to bring the edge back up. Do that with every wrong one."}
+      - {turn: "U U F F y2 F F", fast: 0.9, mark: white-edges, line: "Match them, and turn them down again", say: "Then match them again, and turn them down."}
+      - {pause: 0.8, expect: "done 1"}
+
+  - id: step-2
+    type: lesson
+    chapter: "Step 2: White Corners"
+    step: 2
+    beats:
+      - {setup: {done: 2}, done: true, view: under, hold: 5, expect: "done 2", say: "Step two, the white corners. When these are in, the whole first layer is finished.", card: {head: GOAL, lines: ["The whole white side", "The bottom row matches every side center"]}}
+      - {setup: {done: 2, undo: "U $FOUR"}, mark: top-right-back, say: "Keep white on the bottom. In the top layer, look for a corner with white on it.", card: {head: FIND, lines: ["A white corner in the top layer", "Look at its two other colors"]}}
+      - {turn: "U", fast: 1.6, mark: same, line: "Move it above its own place", say: "Look at its two other colors, and turn the top until the corner is between those two centers."}
+      - {mark: "top-front-right, center-front, center-right", hold: 3.5, line: "The corner sits between its two colors", say: "Here, it has red and blue. So it goes between the red center and the blue center."}
+      - {say: "Now, your first pattern. Just four moves.", mark: top-front-right, alg: "$FOUR", card: {head: THE PATTERN, lines: ["4 moves, front right", "Repeat until the corner is in"]}}
+      - {teach: "$FOUR", mark: same}
+      - {mark: bottom-front-right, hold: 2.5, expect: "done 2", line: "It is in, with white facing down", say: "And the corner is in, with white facing down."}
+      - {setup: {done: 2, undo: "$FOUR $FOUR $FOUR"}, mark: top-front-right, say: "Often, one round is not enough. Then just repeat the same four moves."}
+      - {run: "$FOUR", times: 3, fast: 0.75, mark: same, line: "Repeat until the corner is in", say: "The corner pops in and out. That is normal. It takes one, three, or five rounds."}
+      - {pause: 0.8, mark: bottom-front-right, expect: "done 2", line: "White facing down: stop"}
+      - {setup: {done: 2, undo: "$FOUR $FOUR $FOUR $FOUR"}, mark: bottom-front-right, say: "What if a white corner is stuck at the bottom, twisted or in the wrong place? Hold it at the front right, and do the four moves once.", card: {head: STUCK AT THE BOTTOM?, lines: ["Do the 4 moves once", "The corner comes up to the top", "Then put it in as normal"]}}
+      - {run: "$FOUR", fast: 0.95, mark: same, line: "Once, to bring it up"}
+      - {run: "$FOUR", times: 3, fast: 0.7, mark: same, line: "Then put it in as normal", say: "It comes up to the top. Now put it in, as before."}
+      - {done: true, view: under, hold: 5, expect: "done 2", say: "Do this with all four corners. Then check: the whole white side is done, and the bottom row matches every side.", card: {head: CHECK, lines: ["✓ The bottom is all white", "✓ The bottom row matches all 4 centers"]}}
+
+  - id: step-3
+    type: lesson
+    chapter: "Step 3: Second Layer Edges"
+    step: 3
+    beats:
+      - {setup: {done: 3}, done: true, view: around, hold: 5, expect: "done 3", say: "Step three, the second layer. Four edges go into the middle, and then two full layers are done.", card: {head: GOAL, lines: ["Fill the middle layer", "Two full layers, all the way around"]}}
+      - {setup: {done: 3, undo: "U $RIGHT"}, mark: top-right, say: "Look at the top layer, and find an edge with no yellow on it.", card: {head: FIND, lines: ["A top edge with no yellow", "Match its side color to the center"]}}
+      - {turn: "U", fast: 1.6, mark: same, line: "Match the side color to the center", say: "Turn the top, until its side color matches the center below it."}
+      - {mark: "top-front, center-right", hold: 3.5, line: "The top color tells you where it goes", say: "Now look at its top color. It is the same as the center on the right. So this edge goes to the right."}
+      - {say: "This is the pattern for the right.", mark: top-front, alg: "$RIGHT", card: {head: GOES RIGHT, lines: ["Top color = right center", "8 moves"]}}
+      - {teach: "$RIGHT", mark: same}
+      - {mark: front-right, hold: 2, expect: "done 3", line: "The edge is in", say: "And the edge is in."}
+      - {setup: {done: 3, undo: "$RIGHT"}, mark: top-front, say: "Once more, without stopping."}
+      - {run: "$RIGHT", fast: 0.75, mark: same, line: "Edge to the right"}
+      - {setup: {done: 3, undo: "$LEFT"}, view: left, mark: "top-front, center-left", hold: 4, say: "Is the top color the same as the center on the left? Then the edge goes to the left. It is the same idea, mirrored.", card: {head: GOES LEFT, lines: ["Top color = left center", "The same idea, mirrored"]}}
+      - {teach: "$LEFT", view: left, mark: top-front}
+      - {view: left, mark: front-left, hold: 2, expect: "done 3", line: "The edge is in"}
+      - {setup: {done: 3, undo: "$LEFT"}, view: left, mark: top-front, say: "Once more, without stopping."}
+      - {run: "$LEFT", fast: 0.75, view: left, mark: same, line: "Edge to the left"}
+      - {setup: {done: 3, undo: "$RIGHT U2 $RIGHT"}, mark: front-right, say: "Sometimes every top edge has yellow, but the middle is not finished. Then an edge is in the wrong place, or flipped, like this one.", card: {head: STUCK IN THE MIDDLE?, lines: ["Hold it at the front right", "Do the right pattern once", "It comes up: put it in as normal"]}}
+      - {run: "$RIGHT", fast: 0.75, mark: same, line: "Once, to bring it up", say: "Hold it at the front right, and do the right pattern once. That brings it up to the top."}
+      - {turn: "U U", fast: 0.9, mark: same, line: "Match it again", say: "Match it again."}
+      - {run: "$RIGHT", fast: 0.75, mark: same, line: "And put it in", say: "And put it in."}
+      - {done: true, view: around, hold: 5, expect: "done 3", say: "Check that the bottom two rows match their center, on all four sides.", card: {head: CHECK, lines: ["✓ The white side is still complete", "✓ Two rows match on all 4 sides"]}}
+
+  - id: step-4
+    type: lesson
+    chapter: "Step 4: Yellow Cross"
+    step: 4
+    beats:
+      - {setup: {done: 4}, done: true, view: top, hold: 4, expect: "done 4", say: "Step four, a yellow cross on top. Look only at the yellow edges, and ignore the corners for now.", card: {head: GOAL, lines: ["A yellow plus on top", "Corners do not matter yet"]}}
+      - {setup: {done: 4, undo: "$CROSS"}, view: top, mark: yellow-up, expect: "shape line", hold: 3, say: "You will see one of three shapes. A line. Hold it from left to right.", card: {head: LINE, lines: ["Hold it left to right", "Do the pattern 1 time"]}}
+      - {setup: {done: 4, undo: "$CROSS $CROSS"}, view: top, mark: yellow-up, expect: "shape L", hold: 3, say: "An L shape. Hold it at the back and the left.", card: {head: L SHAPE, lines: ["Hold it at the back and left", "Do the pattern 2 times"]}}
+      - {setup: {done: 4, undo: "$CROSS U2 $CROSS $CROSS"}, view: top, mark: yellow-up, expect: "shape dot", hold: 3, say: "Or just the dot in the middle.", card: {head: DOT, lines: ["Do the pattern once", "Now you have an L"]}}
+      - {setup: {done: 4, undo: "$CROSS"}, mark: yellow-up, alg: "$CROSS", say: "One pattern solves all three. We start with the line.", card: {head: LINE, lines: ["Hold it left to right", "Do the pattern 1 time"]}}
+      - {teach: "$CROSS", mark: yellow-edges}
+      - {view: top, mark: yellow-up, hold: 2.5, expect: "done 4", line: "The line becomes a cross", say: "And the line becomes a cross."}
+      - {setup: {done: 4, undo: "$CROSS $CROSS"}, view: top, mark: yellow-up, expect: "shape L", say: "With the L, at the back and the left, do the pattern twice.", card: {head: L SHAPE, lines: ["Hold it at the back and left", "Do the pattern 2 times"]}}
+      - {run: "$CROSS", times: 2, fast: 0.75, mark: yellow-edges, line: "L shape: 2 times"}
+      - {view: top, mark: yellow-up, hold: 2, expect: "done 4", line: "Cross done"}
+      - {setup: {done: 4, undo: "$CROSS U2 $CROSS $CROSS"}, view: top, mark: yellow-up, expect: "shape dot", say: "With the dot, do it once. That gives you an L.", card: {head: DOT, lines: ["Do the pattern once", "Turn the L to the back and left", "Then 2 more times"]}}
+      - {run: "$CROSS", fast: 0.75, mark: yellow-edges, line: "Dot: once"}
+      - {turn: "U U", fast: 0.9, view: top, mark: yellow-up, line: "Turn the L to the back and left", say: "Turn the top, so the L is at the back and the left."}
+      - {run: "$CROSS", times: 2, fast: 0.75, mark: yellow-edges, expect: "shape L", line: "Then 2 more times", say: "And then do the pattern twice."}
+      - {done: true, view: top, hold: 4.5, expect: "done 4", say: "Check that you have a yellow plus on top. It is fine if the corners are still mixed.", card: {head: CHECK, lines: ["✓ A yellow plus on top", "✓ The two bottom layers are still done"]}}
+
+  - id: step-5
+    type: lesson
+    chapter: "Step 5: Match Top Edges"
+    step: 5
+    beats:
+      - {setup: {done: 5}, done: true, view: around, hold: 5.5, expect: "done 5", say: "Step five, match the top edges. The yellow cross is there. Now each of its edges must match the center on its side.", card: {head: GOAL, lines: ["Keep the yellow cross", "Match its 4 edges to the side centers"]}}
+      - {setup: {done: 5, undo: "U' $EDGES"}, mark: yellow-edges, say: "Turn the top, and watch the sides. There is always a position where two edges match, or all four.", card: {head: FIND, lines: ["Turn the top", "Stop when 2 or more edges match", "All 4 match? Go to step 6"]}}
+      - {turn: "U'", fast: 1.5, mark: same, line: "Turn the top until 2 edges match"}
+      - {view: around, mark: "top-back, center-back, top-right, center-right", expect: "match back+right", hold: 5.5, line: "Two neighbors match: back and right", say: "Here, two edges next to each other match. Hold them at the back, and at the right.", card: {head: TWO NEIGHBORS, lines: ["Hold them at the back and right", "Do the pattern once"]}}
+      - {say: "Now the pattern. Only the right side and the top move.", mark: yellow-edges, alg: "$EDGES"}
+      - {teach: "$EDGES", mark: yellow-edges}
+      - {view: around, mark: yellow-edges, hold: 4, expect: "done 5", line: "All four match", say: "And now all four edges match."}
+      - {setup: {done: 5, undo: "$EDGES"}, mark: yellow-edges, say: "Once more, without stopping."}
+      - {run: "$EDGES", fast: 0.75, mark: same, line: "Two neighbors: once"}
+      - {setup: {done: 5, undo: "$EDGES U y $EDGES"}, view: around, mark: "top-left, center-left, top-right, center-right", expect: "match left+right", hold: 5, say: "What if the two matching edges are across from each other? Then do the pattern once, from any side.", card: {head: ACROSS FROM EACH OTHER, lines: ["Do the pattern once", "Turn the top and look again", "Now you have two neighbors"]}}
+      - {run: "$EDGES", fast: 0.75, mark: yellow-edges, line: "Once, from any side"}
+      - {turn: "U y", fast: 1.3, mark: yellow-edges, line: "Find the two neighbors, hold them back and right", say: "Turn the top, and look again. Now there are two neighbors. Hold them at the back and the right."}
+      - {run: "$EDGES", fast: 0.75, mark: yellow-edges, expect: "match back+right", line: "And once more", say: "And do the pattern once more."}
+      - {done: true, view: around, hold: 5, expect: "done 5", say: "Check all four sides. Each top edge matches its center.", card: {head: CHECK, lines: ["✓ The yellow cross is still there", "✓ All 4 top edges match"]}}
+
+  - id: step-6
+    type: lesson
+    chapter: "Step 6: Position Top Corners"
+    step: 6
+    beats:
+      - {setup: {done: 6}, done: true, view: around, hold: 6, expect: "done 6", say: "Step six, put the top corners in their places. They can still be twisted. We fix that in the last step.", card: {head: GOAL, lines: ["Every top corner in its own place", "Twisted is fine for now"]}}
+      - {setup: {done: 6, undo: "$PLACE"}, view: left, mark: "top-front-left, center-front, center-left", expect: "corners front-left", hold: 5, say: "A corner is in the right place when it has the same colors as the centers around it, even if it is twisted.", card: {head: FIND, lines: ["One corner that is in its place", "Hold it at the front left"]}}
+      - {mark: top-front-left, say: "Find one corner like that, and hold it at the front left."}
+      - {say: "This pattern moves the other three, and leaves that one alone.", mark: top-front-left, alg: "$PLACE", card: {head: THE PATTERN, lines: ["Correct corner at the front left", "Do it 1 or 2 times"]}}
+      - {teach: "$PLACE", mark: yellow-corners}
+      - {view: around, mark: yellow-corners, hold: 5, expect: "done 6", line: "All four are in place", say: "Look at each corner again. Here, all four are in their places."}
+      - {setup: {done: 6, undo: "$PLACE $PLACE"}, mark: top-front-left, expect: "corners front-left", say: "If they are not all in place yet, keep the same corner at the front left, and do the pattern once more."}
+      - {run: "$PLACE", times: 2, fast: 0.75, mark: yellow-corners, line: "Up to 2 times"}
+      - {setup: {done: 6, undo: "$PLACE y $PLACE"}, view: around, mark: yellow-corners, expect: "corners none", hold: 4.5, say: "And if no corner is in the right place? Do the pattern once, from any side.", card: {head: NO CORRECT CORNER?, lines: ["Do the pattern once", "Now one corner is right", "Hold it at the front left, go again"]}}
+      - {run: "$PLACE", fast: 0.75, mark: yellow-corners, line: "Once, from any side"}
+      - {turn: "y", fast: 1.3, mark: top-front-right, expect: "corners front-right", line: "Hold the correct corner at the front left", say: "Now one corner is right. Turn the cube, so it is at the front left."}
+      - {run: "$PLACE", fast: 0.75, mark: yellow-corners, expect: "corners front-left", line: "And go again", say: "And do the pattern again."}
+      - {done: true, view: around, hold: 5.5, expect: "done 6", say: "Check every corner. The colors are right, even when the corner is twisted.", card: {head: CHECK, lines: ["✓ Each corner has the right 3 colors", "✓ The top edges still match"]}}
+
+  - id: step-7
+    type: lesson
+    chapter: "Step 7: Orient Top Corners & Finish"
+    step: 7
+    beats:
+      - {setup: {undo: "x2 $FOUR $FOUR D $FOUR $FOUR $FOUR $FOUR D' x2"}, mark: yellow-corners, expect: "done 6", say: "Step seven, the last one. We twist the corners, and then the cube is solved.", card: {head: GOAL, lines: ["Twist the last corners", "The whole cube is solved"]}}
+      - {turn: "x2", fast: 2, line: "Turn the whole cube upside down", say: "First, turn the whole cube upside down. White is on top now, and yellow is on the bottom.", card: {head: NEW HOLD, lines: ["White on top", "Yellow on the bottom"]}}
+      - {view: under, mark: bottom-front-right, hold: 4.5, line: "A twisted corner at the front right, on the bottom", say: "Hold a corner that is still twisted at the front right, on the bottom. Yellow is not facing down yet."}
+      - {say: "You already know the pattern. It is the same four moves as in step two.", mark: bottom-front-right, alg: "$FOUR", card: {head: THE PATTERN, lines: ["The same 4 moves as step 2", "2 or 4 times for each corner"]}}
+      - {teach: "$FOUR", mark: same}
+      - {run: "$FOUR", fast: 0.95, mark: same, line: "Always two rounds, then look", say: "Always do it two times, and then look."}
+      - {view: under, mark: bottom-front-right, hold: 3.5, line: "Yellow faces down: this corner is done", say: "Yellow is facing down. This corner is done."}
+      - {hold: 3, say: "The rest of the cube looks broken now. That is normal. Do not stop, and do not turn the whole cube.", card: {head: DO NOT WORRY, lines: ["It looks broken: that is normal", "Keep white on top", "Do not turn the whole cube"]}}
+      - {turn: "D", fast: 1.8, line: "Only the bottom layer: D", say: "Turn only the bottom layer, until the next twisted corner is at the front right."}
+      - {run: "$FOUR", times: 2, fast: 0.8, mark: bottom-front-right, line: "Two rounds", say: "Two rounds again."}
+      - {view: under, mark: bottom-front-right, hold: 3, line: "Not yet? Two more", say: "Yellow is not facing down yet. So we do two more."}
+      - {run: "$FOUR", times: 2, fast: 0.8, mark: same, line: "Two more rounds"}
+      - {turn: "D'", fast: 1.6, line: "Line up the bottom layer", say: "When yellow faces down on every corner, turn the bottom layer until the sides match."}
+      - {done: true, view: around, hold: 5, expect: "done 7", say: "And that's it. Your cube is solved!", card: {head: SOLVED, lines: ["✓ All 6 sides are done"]}}
+      - {turn: "x2", fast: 1.6, hold: 5, say: "Still mixed up at the end? The usual reason is that the last of the four moves was missed. Always finish all four, every time.", card: {head: IF IT GOES WRONG, lines: ["Finish all 4 moves, every round", "Turn only the bottom between corners"]}}
+
+  - id: recap
+    type: recap
+    chapter: "All patterns on one page"
+    beats:
+      - {say: "Here is everything on one page. Pause the video here, and keep it next to you while you practice.", hold: 9}
+  - id: solve
+    type: lesson
+    chapter: "One full solve"
+    beats:
+      - {setup: {solve: 0}, say: "Now watch one full solve, with the same seven steps.", card: {head: ONE FULL SOLVE, lines: ["A real mixed cube", "The same 7 steps"]}}
+      - {solve: 1, fast: 0.26, mark: white-edges, step: 1}
+      - {solve: 2, fast: 0.22, mark: white-corners, step: 2}
+      - {solve: 3, fast: 0.26, mark: middle-edges, step: 3}
+      - {solve: 4, fast: 0.3, mark: yellow-edges, step: 4}
+      - {solve: 5, fast: 0.3, mark: yellow-edges, step: 5}
+      - {solve: 6, fast: 0.26, mark: yellow-corners, step: 6}
+      - {solve: 7, fast: 0.24, mark: yellow-corners, step: 7}
+      - {done: true, view: around, hold: 4, step: 7, expect: "done 7", say: "Solved."}
+  - id: end
+    type: finish
+    beats:
+      - {say: "Your first solve can take a while, and that is fine. Take it one step at a time."}
+      - {say: "On the free website, you can practice every move in 3D, at your own speed, and print the patterns. The link is in the description."}
+      - {say: "Have fun with your cube!"}
+      - {pause: 6}
